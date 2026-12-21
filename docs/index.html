@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@1,600;1,800&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff' stroke='%23111' stroke-width='3'/%3E%3Cpath d='M16 9l6 4.4-2.3 7h-7.4L10 13.4z' fill='%23111'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header class="kopf">
@@ -41,30 +41,49 @@
       <text x="100" y="27.5" text-anchor="middle" class="schild">START</text>
     </g>
     <!-- Schlieren -->
-    <g stroke="url(#schliere)" stroke-width="2.5" stroke-linecap="round">
+    <g stroke="url(#schliere)" stroke-width="2.5" stroke-linecap="round" transform="translate(22 0)">
       <line x1="230" y1="42" x2="372" y2="42"/><line x1="268" y1="52" x2="376" y2="52"/><line x1="214" y1="61" x2="370" y2="61"/><line x1="290" y1="70" x2="380" y2="70"/>
     </g>
     <!-- Schotter -->
-    <g fill="#b79f7c" opacity=".9">
+    <g fill="#b79f7c" opacity=".9" transform="translate(48 0)">
       <path d="M378 80l5-3 3 4-4 3z"/><path d="M366 74l4-2 2 3-3 2z"/><path d="M352 82l3-2 2 3-3 1z"/><path d="M372 86l4-1 1 3-4 1z"/><path d="M340 77l3-1 1 2-3 1z"/>
     </g>
-    <g fill="#e6dccb" opacity=".35"><ellipse cx="380" cy="80" rx="26" ry="7"/><ellipse cx="350" cy="78" rx="18" ry="5"/></g>
-    <!-- Rallyeauto -->
+    <g fill="#e6dccb" opacity=".35" transform="translate(48 0)"><ellipse cx="380" cy="80" rx="26" ry="7"/><ellipse cx="350" cy="78" rx="18" ry="5"/></g>
+    <!-- Rallyeauto: kompakter Rallye-Hatchback -->
     <g class="auto">
-      <ellipse cx="482" cy="89" rx="102" ry="3.5" fill="#000" opacity=".35"/>
-      <path d="M382 79 L385 63 Q389 56 402 54 L432 51 L454 37 Q460 33 471 33 L511 33 Q522 33 530 39 L551 51 L573 54 Q585 56 587 64 L589 79 Z" fill="url(#lack)" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M386 66 L588 66 L589 72 L384 72 Z" fill="#f08c00"/>
-      <path d="M386 72 L589 72 L589 75 L385 75 Z" fill="#1c7ed6"/>
-      <path d="M457 39 L467 36 L494 36 L494 50 L446 50 Z" fill="#1b2a38"/>
-      <path d="M500 36 L512 36 Q519 37 526 42 L537 50 L500 50 Z" fill="#1b2a38"/>
-      <path d="M466 37 L472 36 L460 50 L454 50 Z" fill="#fff" opacity=".25"/>
-      <path d="M380 48 L404 48 L404 52 L380 52 Z" fill="#111"/><path d="M392 52 L392 56" stroke="#111" stroke-width="2.5"/>
-      <path d="M478 31 L498 31 L496 34 L480 34 Z" fill="#111"/>
-      <rect x="455" y="54" width="30" height="10" rx="2" fill="#fff" stroke="#111" stroke-width="1"/>
-      <text x="470" y="62.5" text-anchor="middle" class="nummer">RRR</text>
-      <path d="M575 58 L586 59 L587 63 L576 62 Z" fill="#ffe066" stroke="#111" stroke-width=".8"/>
-      <g class="rad"><circle cx="420" cy="79" r="11.5" fill="#111"/><circle cx="420" cy="79" r="6.5" fill="#adb5bd"/><circle cx="420" cy="79" r="2" fill="#495057"/></g>
-      <g class="rad"><circle cx="553" cy="79" r="11.5" fill="#111"/><circle cx="553" cy="79" r="6.5" fill="#adb5bd"/><circle cx="553" cy="79" r="2" fill="#495057"/></g>
+      <ellipse cx="490" cy="89" rx="78" ry="3.5" fill="#000" opacity=".4"/>
+      <!-- Auspuff-Flamme -->
+      <path class="flamme" d="M418 79 L404 76 L410 79 L400 81 L418 82 Z" fill="#ff922b"/>
+      <path d="M418 79.5 L409 79 L418 81.5 Z" fill="#ffe066"/>
+      <!-- Heckflügel -->
+      <path d="M424 52 L428 40 M436 52 L438 40" stroke="#111" stroke-width="3"/>
+      <path d="M410 34 L446 35 L445 41 L412 40 Z" fill="#111"/>
+      <rect x="408" y="31" width="4" height="12" rx="1" fill="#f08c00"/>
+      <!-- Karosserie -->
+      <path d="M420 82 L419 60 Q420 52 430 49 L446 46 L456 33 Q459 30 466 30 L500 30 Q507 30 512 35 L530 50 L556 55 Q567 57 569 64 L571 82 Z" fill="url(#lack)" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+      <!-- Livery -->
+      <path d="M420 66 L470 66 L500 54 L520 54 L490 66 L570 66 L570.5 71 L420 71 Z" fill="#f08c00"/>
+      <path d="M420 71 L570.5 71 L571 75 L420 75 Z" fill="#1c7ed6"/>
+      <!-- Fenster -->
+      <path d="M460 34 L466 33 L486 33 L486 47 L450 47 Z" fill="#1b2a38"/>
+      <path d="M491 33 L500 33 Q505 33 509 37 L520 47 L491 47 Z" fill="#1b2a38"/>
+      <path d="M468 34 L474 34 L462 47 L456 47 Z" fill="#fff" opacity=".25"/>
+      <!-- Dachhutze -->
+      <path d="M472 30 L476 25 L492 25 L494 30 Z" fill="#111"/>
+      <!-- Startnummer -->
+      <circle cx="503" cy="61" r="7.5" fill="#fff" stroke="#111" stroke-width="1.2"/>
+      <text x="503" y="64.5" text-anchor="middle" class="nummer">14</text>
+      <!-- Zusatzscheinwerfer -->
+      <rect x="553" y="58" width="16" height="7" rx="2" fill="#111"/>
+      <circle cx="557" cy="61.5" r="2.6" fill="#ffe066"/><circle cx="565" cy="61.5" r="2.6" fill="#ffe066"/>
+      <!-- Kotflügel-Verbreiterungen -->
+      <path d="M429 82 A17 17 0 0 1 463 82" fill="none" stroke="#111" stroke-width="5"/>
+      <path d="M528 82 A17 17 0 0 1 562 82" fill="none" stroke="#111" stroke-width="5"/>
+      <!-- Schmutzfänger -->
+      <rect x="463" y="76" width="4" height="10" fill="#f08c00" stroke="#111" stroke-width=".8"/>
+      <rect x="563" y="76" width="4" height="9" fill="#f08c00" stroke="#111" stroke-width=".8"/>
+      <g class="rad"><circle cx="446" cy="78" r="12.5" fill="#111"/><circle cx="446" cy="78" r="7.5" fill="#e9ecef"/><path d="M446 71v14M439 78h14" stroke="#868e96" stroke-width="2"/><circle cx="446" cy="78" r="2.2" fill="#111"/></g>
+      <g class="rad"><circle cx="545" cy="78" r="12.5" fill="#111"/><circle cx="545" cy="78" r="7.5" fill="#e9ecef"/><path d="M545 71v14M538 78h14" stroke="#868e96" stroke-width="2"/><circle cx="545" cy="78" r="2.2" fill="#111"/></g>
     </g>
     <!-- Ball -->
     <g class="ball2">
@@ -98,6 +117,6 @@
   <p>RAQ = Gesamtrang am Referenzspieltag ÷ aktueller Gesamtrang. Verbesserung ab 1,00; eine Verschlechterung wird als negativer Kehrwert gezeigt (Rang verdoppelt = −2,00).</p>
   <p>Daten: kicker Managerspiel Interactive, automatisch abgerufen. <a href="https://github.com/markooth/rrr">Projekt auf GitHub</a></p>
 </footer>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

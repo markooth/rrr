@@ -205,3 +205,7 @@ h3 { font-size: 22px; margin: 0 0 8px; }
 .wechsel.zu li::marker { content: "▲ "; color: #2b8a3e; }
 .wechsel.ab li::marker { content: "▼ "; color: #c92a2a; }
 @media (max-width: 600px) { .trikot { width: 84px; } .trikot .nm { font-size: 11.5px; } }
+
+.strecke .flamme { transform-origin: 418px 80px; animation: flackern .12s steps(2) infinite alternate; }
+@keyframes flackern { from { transform: scaleX(1); opacity: 1; } to { transform: scaleX(.6); opacity: .7; } }
+@media (prefers-reduced-motion: reduce) { .strecke .flamme { animation: none; } }
