@@ -14,8 +14,8 @@ const SVG = "http://www.w3.org/2000/svg";
 /* RAQ-Farbskala nach den bisherigen Stufen: 1,5 2 3 4 5 7 10 20 50 */
 const STUFEN = [1.5, 2, 3, 4, 5, 7, 10, 20, 50];
 // Index 0 = knapp über/unter 1 (zartes Grün/Rot), danach die Stufen 1,5 … 50
-const GRUEN_L = [94, 88, 82, 75, 68, 60, 52, 44, 36, 28];
-const ROT_L = [95, 90, 84, 77, 70, 63, 56, 49, 42, 35];
+const GRUEN_L = [88, 82, 76, 70, 63, 56, 49, 42, 35, 27];
+const ROT_L = [90, 85, 79, 73, 67, 61, 55, 48, 41, 34];
 function stufe(v) {
   const a = Math.abs(v);
   let s = 0;
@@ -28,10 +28,10 @@ function raqStil(v) {
   const s = stufe(v); // 0 = zwischen 1 und 1,5
   if (v > 0) {
     const weiss = s >= 5; // ab 5 weiße Schrift
-    return `background:hsl(130 48% ${GRUEN_L[s]}%);color:${weiss ? "#fff" : "#10240f"}`;
+    return `background:hsl(130 ${s ? 48 : 60}% ${GRUEN_L[s]}%);color:${weiss ? "#fff" : "#10240f"}`;
   }
   const weiss = s >= 4; // Rot früher auf Weiß
-  return `background:hsl(0 62% ${ROT_L[s]}%);color:${weiss ? "#fff" : "#2a0d0d"}`;
+  return `background:hsl(0 ${s ? 62 : 75}% ${ROT_L[s]}%);color:${weiss ? "#fff" : "#2a0d0d"}`;
 }
 
 /* ---------- Zustand ---------- */

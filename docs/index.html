@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff' stroke='%23111' stroke-width='3'/%3E%3Cpath d='M16 9l6 4.4-2.3 7h-7.4L10 13.4z' fill='%23111'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="kopf">
@@ -36,6 +36,58 @@
     </label>
   </div>
   <p class="stand" id="stand"></p>
+  <svg class="strecke" viewBox="0 0 1000 86" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Rallyeauto fährt vom Start Richtung Tor">
+    <!-- Fahrbahn -->
+    <path d="M40 74H960" stroke="#fff" stroke-width="3" stroke-dasharray="18 14" opacity=".8"/>
+    <!-- Start -->
+    <g class="start">
+      <rect x="22" y="22" width="6" height="56" fill="#fff" stroke="#111" stroke-width="2.5"/>
+      <rect x="104" y="22" width="6" height="56" fill="#fff" stroke="#111" stroke-width="2.5"/>
+      <rect x="14" y="8" width="104" height="24" rx="4" fill="#ffd43b" stroke="#111" stroke-width="3"/>
+      <text x="66" y="27" text-anchor="middle" class="schild">START</text>
+    </g>
+    <!-- Staub und Speedlines -->
+    <g fill="#fff" stroke="#111" stroke-width="2.5">
+      <circle cx="380" cy="66" r="9"/><circle cx="364" cy="58" r="6"/><circle cx="396" cy="72" r="6"/><circle cx="350" cy="68" r="4"/>
+    </g>
+    <g stroke="#111" stroke-width="3" stroke-linecap="round">
+      <line x1="300" y1="40" x2="350" y2="40"/><line x1="315" y1="50" x2="380" y2="50"/><line x1="290" y1="30" x2="330" y2="30"/>
+    </g>
+    <!-- Rallyeauto -->
+    <g class="auto">
+      <path d="M402 62 Q400 44 420 40 L452 38 Q462 22 484 20 L520 20 Q536 22 546 38 L566 42 Q582 46 582 62 Z" fill="#e8590c" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M462 38 Q470 26 486 25 L498 25 L498 38 Z" fill="#a5d8ff" stroke="#111" stroke-width="2.5"/>
+      <path d="M504 25 L518 25 Q530 27 538 38 L504 38 Z" fill="#a5d8ff" stroke="#111" stroke-width="2.5"/>
+      <rect x="406" y="28" width="22" height="6" rx="2" fill="#111"/>
+      <path d="M416 34v6" stroke="#111" stroke-width="3"/>
+      <circle cx="496" cy="50" r="9" fill="#fff" stroke="#111" stroke-width="2.5"/>
+      <text x="496" y="54" text-anchor="middle" class="nummer">1</text>
+      <rect x="560" y="46" width="12" height="6" rx="2" fill="#ffd43b" stroke="#111" stroke-width="2"/>
+      <g class="rad"><circle cx="434" cy="64" r="12" fill="#222" stroke="#111" stroke-width="3"/><circle cx="434" cy="64" r="5" fill="#adb5bd"/><path d="M434 54v20M424 64h20" stroke="#adb5bd" stroke-width="2"/></g>
+      <g class="rad"><circle cx="550" cy="64" r="12" fill="#222" stroke="#111" stroke-width="3"/><circle cx="550" cy="64" r="5" fill="#adb5bd"/><path d="M550 54v20M540 64h20" stroke="#adb5bd" stroke-width="2"/></g>
+    </g>
+    <!-- Ball vor dem Auto -->
+    <g class="ball2">
+      <circle cx="640" cy="64" r="11" fill="#fff" stroke="#111" stroke-width="3"/>
+      <path d="M640 58.5l5.2 3.8-2 6.2h-6.4l-2-6.2z" fill="#111"/>
+    </g>
+    <!-- Tor mit Ziel -->
+    <g class="tor">
+      <path d="M880 76V30H966V76" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M880 76V30H966V76" fill="none" stroke="#111" stroke-width="1.5" transform="translate(2 2)" opacity=".5"/>
+      <g stroke="#fff" stroke-width="1" opacity=".75">
+        <path d="M892 30v46M904 30v46M916 30v46M928 30v46M940 30v46M952 30v46"/>
+        <path d="M880 42h86M880 54h86M880 66h86"/>
+      </g>
+      <rect x="872" y="4" width="102" height="22" rx="4" fill="#fff" stroke="#111" stroke-width="3"/>
+      <rect x="875" y="7" width="96" height="16" fill="url(#karo)"/>
+      <rect x="896" y="7" width="54" height="16" fill="#fff"/>
+      <text x="923" y="22" text-anchor="middle" class="schild">ZIEL</text>
+    </g>
+    <defs>
+      <pattern id="karo" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><rect width="4" height="4" fill="#111"/><rect x="4" y="4" width="4" height="4" fill="#111"/></pattern>
+    </defs>
+  </svg>
   <nav class="tabs" id="tabs">
     <a href="#/raq" data-tab="raq">RAQ-Tabelle</a>
     <a href="#/verlauf" data-tab="verlauf">Verlauf</a>
@@ -50,6 +102,6 @@
   <p>RAQ = Gesamtrang am Referenzspieltag ÷ aktueller Gesamtrang. Verbesserung ab 1,00; eine Verschlechterung wird als negativer Kehrwert gezeigt (Rang verdoppelt = −2,00).</p>
   <p>Daten: kicker Managerspiel Interactive, automatisch abgerufen. <a href="https://github.com/markooth/rrr">Projekt auf GitHub</a></p>
 </footer>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
