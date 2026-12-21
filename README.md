@@ -24,7 +24,4 @@ eine Verschlechterung wird als negativer Kehrwert gezeigt (Rang verdoppelt = −
 ## Autos
 
 Jeder Spieler bekommt ein prozedural erzeugtes, einmaliges Rallyeauto (`docs/auto.js`).
-Bis zum Rückrundenstart kann jeder auf seiner Spielerseite mit „Neues Auto“ andere Wagen
-durchprobieren und mit „Dieses nehmen“ eine Zeile wie `RRR-Auto: name (id) = Wagen 7` kopieren.
-Die Wagennummer wird in `data/spieler.csv` in der Spalte `auto` eingetragen (leer = Grundauto).
-Nach dem Rückrundenstart verschwindet der Knopf.
+Über die Spalte `auto` in `data/spieler.csv` lässt sich bei Bedarf ein anderer Wagen festlegen (Zahl = Variante, leer = Grundauto).

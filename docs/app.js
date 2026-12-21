@@ -385,11 +385,6 @@ function renderSpieler(el, d, rr, id) {
   el.innerHTML = `<section class="karte">
     <div class="spieler-garage-box">
       <div class="spieler-garage" id="garage">${garageBild(p, akt)}</div>
-      ${autoWaehlbar(d, rr) ? `<div class="garage-knoepfe">
-        <button type="button" id="auto-neu" title="Erzeugt ein neues, einmaliges Auto. Wählbar bis zum Rückrundenstart.">↻ Neues Auto</button>
-        <button type="button" id="auto-zurueck" hidden>Zurück</button>
-        <button type="button" id="auto-nehmen" hidden>Dieses nehmen</button>
-      </div><div class="garage-info" id="garage-info"></div>` : ""}
     </div>
     <div class="spieler-kopf">
       <h2>${esc(anzeigeName(p))}${p.liga ? "" : '<span class="badge">Extra</span>'}</h2>
@@ -417,7 +412,6 @@ function renderSpieler(el, d, rr, id) {
       <td style="${raqStil(v)}">${n > ref ? raqText(v) : ""}</td><td>${p.pos[k] ?? ""}</td></tr>`; }).join("")}</tbody></table></div></section>`;
 
   bindeTeam(el, d, p);
-  bindeGarage(d, p, akt);
   linienDiagramm($("#d-rang"), alleRunden.map(n => ({ x: n, y: p.rang[String(n)] })), { log: true, invertiert: true, ref, format: zahl, titel: "Gesamtrang" });
   balkenDiagramm($("#d-punkte"), alleRunden.map(n => ({ x: n, y: p.st_punkte[String(n)] })).filter(v => v.y != null), { ref });
 }
