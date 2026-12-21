@@ -268,3 +268,26 @@ tr.ruhm-trenner span { display: inline-block; margin-left: 6px; font: 15px/22px 
 .jahr-name { font: 18px/1.1 "Bebas Neue", Impact, sans-serif; letter-spacing: 1px; }
 .jahr-raq { font: 28px/1.2 "Bebas Neue", Impact, sans-serif; margin: 4px 0; padding: 0 6px; border-radius: 4px; display: inline-block; min-width: 60px; }
 .jahr-info { font-size: 12px; color: var(--text-2); }
+/* Ruhmeshalle-Seite */
+.ruhm-karte { background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(255,212,59,.25), transparent 70%), linear-gradient(170deg, #1c1c1c, #0c0c0c); color: #fff; }
+.ruhm-kopf { text-align: center; margin-bottom: 16px; }
+.ruhm-kopf h2 { font-size: 46px; color: #ffd43b; margin: 4px 0; text-shadow: 0 2px 18px rgba(255,212,59,.35); }
+.ruhm-kopf p { color: #ced4da; margin: 0 0 12px; }
+.ruhm-zahlen { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; }
+.ruhm-zahlen div { display: flex; flex-direction: column; align-items: center; }
+.ruhm-zahlen b { font: 34px/1 "Bebas Neue", Impact, sans-serif; color: #ffd43b; font-weight: 400; }
+.ruhm-zahlen span { font-size: 12px; color: #adb5bd; }
+.ehren { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.ehre { display: block; text-decoration: none; color: #fff; text-align: center; padding: 10px 10px 12px; border-radius: 10px;
+  background: linear-gradient(170deg, #145a32, #0a3019); border: 2px solid #c99700; box-shadow: 0 0 0 1px #000, 0 6px 18px rgba(0,0,0,.5); transition: transform .15s; }
+.ehre:hover { transform: translateY(-3px); }
+.ehre-1 { border-color: #ffd43b; box-shadow: 0 0 0 1px #000, 0 0 24px rgba(255,212,59,.45); }
+.ehre-name { font: 24px/1.1 "Bebas Neue", Impact, sans-serif; letter-spacing: 1px; margin-top: 4px; }
+.ehre-sterne { color: #ffd43b; font-size: 18px; letter-spacing: 2px; }
+.ehre-liste { list-style: none; margin: 8px 0 0; padding: 0; font-size: 13px; }
+.ehre-liste li { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 3px 0; border-top: 1px solid rgba(255,255,255,.12); }
+.ehre-liste b { font: 17px/1.2 "Bebas Neue", Impact, sans-serif; font-weight: 400; padding: 0 6px; border-radius: 3px; }
+.ehre-liste .hinweis { color: #b2f2bb; font-size: 11px; }
+.chronik { display: flex; gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.chronik-jahr { font: 22px/1 "Bebas Neue", Impact, sans-serif; min-width: 70px; }
+.chronik .chip { display: inline-flex; align-items: center; gap: 4px; }

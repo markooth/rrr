@@ -107,5 +107,227 @@
   "5f490ed207fda652fc41d62d": 0,
   "5f48cf314b9b885cbed94b98": 0,
   "5f48cef707fda652fc3f251f": 0
- }
+ },
+ "ruhm": [
+  {
+   "id": "5f48cfb14b9b885cbed980d1",
+   "name": "Mango#5",
+   "saison": "2021/22",
+   "jahr": "2021",
+   "raq": 28.9892,
+   "platz": 1,
+   "start": 2696,
+   "ende": 93
+  },
+  {
+   "id": "5f48d3724b9b885cbed9ed3c",
+   "name": "j.ko",
+   "saison": "2021/22",
+   "jahr": "2021",
+   "raq": 10.3768,
+   "platz": 2,
+   "start": 13521,
+   "ende": 1303
+  },
+  {
+   "id": "5f48dc884b9b885cbedde158",
+   "name": "marmal",
+   "saison": "2022/23",
+   "jahr": "2022",
+   "raq": 23.2378,
+   "platz": 1,
+   "start": 4299,
+   "ende": 185
+  },
+  {
+   "id": "5f48dbdc4b9b885cbedd84ea",
+   "name": "DorKev",
+   "saison": "2022/23",
+   "jahr": "2022",
+   "raq": 19.4958,
+   "platz": 2,
+   "start": 16279,
+   "ende": 835
+  },
+  {
+   "id": "5f48d35b07fda652fc3fb6e9",
+   "name": "mik_muc",
+   "saison": "2022/23",
+   "jahr": "2022",
+   "raq": 18.9039,
+   "platz": 3,
+   "start": 14159,
+   "ende": 749
+  },
+  {
+   "id": "5f48dcdc4b9b885cbede0daf",
+   "name": "Mr. Outlier",
+   "saison": "2023/24",
+   "jahr": "2023",
+   "raq": 19.1471,
+   "platz": 1,
+   "start": 1953,
+   "ende": 102
+  },
+  {
+   "id": "5f48cfb14b9b885cbed980d1",
+   "name": "Mango#5",
+   "saison": "2023/24",
+   "jahr": "2023",
+   "raq": 10.7284,
+   "platz": 2,
+   "start": 1738,
+   "ende": 162
+  },
+  {
+   "id": "5f48cfb14b9b885cbed980d1",
+   "name": "Mango#5",
+   "saison": "2024/25",
+   "jahr": "2024",
+   "raq": 107.876,
+   "platz": 1,
+   "start": 26969,
+   "ende": 250
+  },
+  {
+   "id": "5f48cf0c07fda652fc3f2f67",
+   "name": "Garnet",
+   "saison": "2024/25",
+   "jahr": "2024",
+   "raq": 48.024,
+   "platz": 2,
+   "start": 9989,
+   "ende": 208
+  },
+  {
+   "id": "5f48cef307fda652fc3f2380",
+   "name": "sasguen",
+   "saison": "2024/25",
+   "jahr": "2024",
+   "raq": 26.9662,
+   "platz": 3,
+   "start": 15937,
+   "ende": 591
+  },
+  {
+   "id": "5f48da9e4b9b885cbedd3cea",
+   "name": "false10",
+   "saison": "2024/25",
+   "jahr": "2024",
+   "raq": 17.3736,
+   "platz": 4,
+   "start": 4604,
+   "ende": 265
+  },
+  {
+   "id": "5f48d32207fda652fc3f9c04",
+   "name": "Boeser_Wolf",
+   "saison": "2024/25",
+   "jahr": "2024",
+   "raq": 12.077,
+   "platz": 5,
+   "start": 20386,
+   "ende": 1688
+  },
+  {
+   "id": "5f48d35b07fda652fc3fb6e9",
+   "name": "mik_muc",
+   "saison": "2024/25",
+   "jahr": "2024",
+   "raq": 11.7752,
+   "platz": 6,
+   "start": 28284,
+   "ende": 2402
+  },
+  {
+   "id": "5f48d34d4b9b885cbed9dd9a",
+   "name": "Parker1887",
+   "saison": "2024/25",
+   "jahr": "2024",
+   "raq": 11.0628,
+   "platz": 7,
+   "start": 27989,
+   "ende": 2530
+  },
+  {
+   "id": "5f48d99c4b9b885cbedcb471",
+   "name": "Relax",
+   "saison": "2024/25",
+   "jahr": "2024",
+   "raq": 10.9272,
+   "platz": 8,
+   "start": 8250,
+   "ende": 755
+  },
+  {
+   "id": "610d421391e9a17d14060ce7",
+   "name": "Sunx",
+   "saison": "2024/25",
+   "jahr": "2024",
+   "raq": 10.5146,
+   "platz": 9,
+   "start": 7560,
+   "ende": 719
+  },
+  {
+   "id": "5f48cf954b9b885cbed9748a",
+   "name": "moorhead",
+   "saison": "2024/25",
+   "jahr": "2024",
+   "raq": 10.3734,
+   "platz": 10,
+   "start": 41784,
+   "ende": 4028
+  },
+  {
+   "id": "5f48d3cb07fda652fc3fec14",
+   "name": "Heinzvomstein",
+   "saison": "2024/25",
+   "jahr": "2024",
+   "raq": 10.0933,
+   "platz": 11,
+   "start": 757,
+   "ende": 75
+  },
+  {
+   "id": "5f48dbdc4b9b885cbedd84a7",
+   "name": "ChrisDangerous",
+   "saison": "2025/26",
+   "jahr": "2025",
+   "raq": 14.027,
+   "platz": 1,
+   "start": 5190,
+   "ende": 370
+  },
+  {
+   "id": "5f48cf6607fda652fc3f57c5",
+   "name": "Sebaldus",
+   "saison": "2025/26",
+   "jahr": "2025",
+   "raq": 11.3519,
+   "platz": 2,
+   "start": 42967,
+   "ende": 3785
+  },
+  {
+   "id": "5f48d3cb07fda652fc3fec14",
+   "name": "Heinzvomstein",
+   "saison": "2025/26",
+   "jahr": "2025",
+   "raq": 11.1349,
+   "platz": 3,
+   "start": 2394,
+   "ende": 215
+  },
+  {
+   "id": "5f48dbe34b9b885cbedd88a7",
+   "name": "NoSu",
+   "saison": "2025/26",
+   "jahr": "2025",
+   "raq": 10.8385,
+   "platz": 4,
+   "start": 5571,
+   "ende": 514
+  }
+ ]
 }

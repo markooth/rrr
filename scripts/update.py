@@ -257,10 +257,29 @@ def main():
             "fussballer": fussballer,
         })
 
+    # Ruhmeshalle: RAQ >= 10 am Ende einer abgeschlossenen Saison
+    ruhm = []
+    for sz in cfg["saisons"]:
+        path = datei(sz["id"])
+        if not path.exists():
+            continue
+        dd = json.loads(path.read_text(encoding="utf-8"))
+        if not dd.get("abgeschlossen"):
+            continue
+        a = str(dd["aktueller_spieltag"])
+        for p in dd["spieler"]:
+            v = p["raq"].get(a)
+            if v is not None and v >= 10:
+                s = by_id.get(p["id"])
+                ruhm.append({"id": p["id"], "name": (s and s["forum_name"]) or p["forum_name"] or p["kicker_name"],
+                             "saison": dd["saison"], "jahr": sz["id"][-4:], "raq": v, "platz": p["pos"].get(a),
+                             "start": p["rang"].get(str(dd["referenz_spieltag"])), "ende": p["rang"].get(a)})
+    ruhm.sort(key=lambda r: (r["jahr"], -r["raq"]))
+
     index_path = OUT_DIR / "index.json"
     # Autowahl der Spieler (Spalte "auto" = Variante; leer = Grundauto)
     autos = {s["kicker_id"]: int(s["auto"]) if str(s.get("auto") or "").strip().isdigit() else 0 for s in spieler}
-    idx = {"liga_id": liga_id, "saisons": index, "autos": autos}
+    idx = {"liga_id": liga_id, "saisons": index, "autos": autos, "ruhm": ruhm}
     old = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else None
     if old != idx:
         index_path.write_text(json.dumps(idx, ensure_ascii=False, indent=1), encoding="utf-8")
