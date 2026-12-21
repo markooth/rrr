@@ -167,6 +167,9 @@ function renderRaq(el, d, rr) {
   const ref = d.referenz_spieltag, akt = d.aktueller_spieltag;
   const letzte = rr.length ? String(akt) : null;
   const vor = rr.length > 1 ? String(akt - 1) : null;
+  const startPos = {};
+  d.spieler.filter(p => p.rang[String(ref)] != null).sort((a, b) => a.rang[String(ref)] - b.rang[String(ref)]).forEach((p, i) => { startPos[p.id] = i + 1; });
+  const laufend = !!(state.index.saisons.find(x => x.id === d.saison_id) || {}).aktuell;
   let zeilen = gefiltert(d).map(p => {
     const pos = letzte ? p.pos[letzte] : null;
     const posVor = vor ? p.pos[vor] : null;
@@ -175,6 +178,7 @@ function renderRaq(el, d, rr) {
       p, pos,
       posDelta: pos != null && posVor != null ? posVor - pos : null,
       start: p.rang[String(ref)],
+      startPos: startPos[p.id] ?? null,
       rang,
       stDelta: rang != null && rangVor != null ? rangVor - rang : null,
       raq: letzte ? p.raq[letzte] : null,
@@ -195,25 +199,26 @@ function renderRaq(el, d, rr) {
   });
   const th = (k, t, cls = "", tipp = "") => `<th data-k="${k}" data-tip="${esc(tipp)}" class="${cls} ${key === k ? "sortiert" + (auf ? " auf" : "") : ""}">${t}</th>`;
   const kopf = `<tr>${th("pos", "Pos", "fix1", rr.length ? `Platz in der RAQ-Wertung nach Spieltag ${akt}` : `Platz nach Startrang (Spieltag ${ref})`)}${th("posDelta", "+/-", "fix2", "Plätze gewonnen oder verloren in der RAQ-Wertung gegenüber dem Vor-Spieltag")}${th("name", "Name", "name fix3", "Forum-Name, sonst Kicker-Name. Klick öffnet die Spielerseite.")}
-    ${th("start", `Start ST${ref}`, "blau", `Kicker-Gesamtrang nach Spieltag ${ref}, dem Referenzspieltag`)}${rr.length ? th("rang", `ST${akt}`, "blau", `Kicker-Gesamtrang nach Spieltag ${akt}`) : ""}${th("stDelta", "ST+/-", "blau2", "Rangveränderung im Kicker-Gesamtranking zum Vor-Spieltag (+ = Plätze gewonnen)")}
+    ${th("startPos", "Start", "", `Startposition in der RRR: Platz im Teilnehmerfeld nach dem Kicker-Gesamtrang am Referenzspieltag ${ref}`)}${th("start", `ST${ref}`, "blau", `Kicker-Gesamtrang nach Spieltag ${ref}, dem Referenzspieltag`)}${rr.length ? th("rang", `ST${akt}`, "blau", `Kicker-Gesamtrang nach Spieltag ${akt}`) : ""}${laufend ? th("stDelta", "ST+/-", "blau2", "Rangveränderung im Kicker-Gesamtranking zum Vor-Spieltag (+ = Plätze gewonnen)") : ""}
     ${rr.map(n => th("r" + n, `RAQ${n}`, "", `RAQ nach Spieltag ${n} = Startrang ÷ Gesamtrang nach Spieltag ${n}`)).join("")}</tr>`;
   const RUHM = 10;
-  const spalten = 3 + 1 + (rr.length ? 1 : 0) + 1 + rr.length;
+  const spalten = 3 + 2 + (rr.length ? 1 : 0) + (laufend ? 1 : 0) + rr.length;
   const ruhmIdx = key === "pos" && auf && rr.length ? zeilen.reduce((m, z, i) => z.raq != null && z.raq >= RUHM ? i : m, -1) : -1;
   const body = zeilen.map((z, i) => `<tr class="${z.raq != null && z.raq >= RUHM ? "ruhm" : ""}">
       <td class="fix1">${rr.length && z.pos && z.pos <= 3 ? `<span class="podest p${z.pos}">${z.pos}</span>` : z.pos ?? "–"}</td>
       <td class="fix2 ${klasse(z.posDelta)}">${z.posDelta == null ? "" : signed(z.posDelta)}</td>
       <td class="name fix3" title="${esc(z.p.kicker_name)}"><a href="#/${state.saison}/spieler/${z.p.id}">${AUTO.mini(z.p.id, autoVariante(z.p.id))}${esc(anzeigeName(z.p))}</a>${z.p.liga ? "" : '<span class="badge">Extra</span>'}${sterne(z.p.id)}</td>
+      <td>${z.startPos ?? "–"}</td>
       <td class="blau">${zahl(z.start)}</td>
       ${rr.length ? `<td class="blau">${zahl(z.rang)}</td>` : ""}
-      <td class="blau2 ${klasse(z.stDelta)}">${z.stDelta == null ? "" : signed(z.stDelta)}</td>
+      ${laufend ? `<td class="blau2 ${klasse(z.stDelta)}">${z.stDelta == null ? "" : signed(z.stDelta)}</td>` : ""}
       ${rr.map(n => { const v = z.p.raq[String(n)]; return `<td class="raq ${v == null ? "leer" : ""}" style="${raqStil(v)}">${raqText(v)}</td>`; }).join("")}
     </tr>${i === ruhmIdx ? `<tr class="ruhm-trenner"><td colspan="3" class="fix1 ruhm-label"><span>★ Ruhmeshalle · RAQ 10+</span></td><td colspan="${spalten - 3}"></td></tr>` : ""}`).join("");
   const vorStart = !rr.length
     ? `<p class="hinweis">Die Rückrunde beginnt nach Spieltag ${ref}. Die ersten RAQ-Werte erscheinen, sobald Spieltag ${ref + 1} ausgewertet ist. Bis dahin siehst du hier die Startränge.</p>` : "";
   el.innerHTML = `<section class="karte">${werkzeuge()}${vorStart}
     <div class="tabelle-rahmen"><table><thead>${kopf}</thead><tbody>${body}</tbody></table></div>
-    <p class="erklaerung"><b>+/-</b> Plätze in der RAQ-Wertung zum Vor-Spieltag · <b>Start</b> Kicker-Gesamtrang nach ST${ref} · <b>ST+/-</b> Rangveränderung im Kicker-Gesamtranking zum Vor-Spieltag · <span class="ruhm-stern">★</span> je ein Stern pro Saison in der <a href="#/${state.saison}/ruhm">Ruhmeshalle</a> (RAQ 10+ am Saisonende) · goldene Zeile: aktuell RAQ 10+</p>
+    <p class="erklaerung"><b>+/-</b> Plätze in der RAQ-Wertung zum Vor-Spieltag · <b>Start</b> Startposition im RRR-Feld · <b>ST${ref}</b> Kicker-Gesamtrang am Referenzspieltag${laufend ? " · <b>ST+/-</b> Rangveränderung im Kicker-Gesamtranking zum Vor-Spieltag" : ""} · <span class="ruhm-stern">★</span> je ein Stern pro Saison in der <a href="#/${state.saison}/ruhm">Ruhmeshalle</a> (RAQ 10+ am Saisonende) · goldene Zeile: aktuell RAQ 10+</p>
     ${legende()}
   </section>`;
   bindeWerkzeuge(el, () => renderRaq(el, d, rr));
@@ -225,7 +230,7 @@ function renderRaq(el, d, rr) {
   });
   el.querySelectorAll("th[data-k]").forEach(h => h.addEventListener("click", () => {
     const k = h.dataset.k;
-    state.sort = state.sort.key === k ? { key: k, auf: !state.sort.auf } : { key: k, auf: ["pos", "name", "start", "rang"].includes(k) };
+    state.sort = state.sort.key === k ? { key: k, auf: !state.sort.auf } : { key: k, auf: ["pos", "name", "start", "startPos", "rang"].includes(k) };
     versteckeTip();
     renderRaq(el, d, rr);
   }));
