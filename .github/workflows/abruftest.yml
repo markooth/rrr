@@ -1,0 +1,25 @@
+name: Abruftest Kicker-API
+
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/abruftest.yml"]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Liga-Tabelle (ST14) abrufen
+        run: |
+          URL="https://www.kicker-libero.de/api/ranking/v1/season-ranking/se-k00012026/rn-k000120260014/group/695eab21d2e81b4fd8ed84ae.json"
+          code=$(curl -s -o liga.json -w "%{http_code}" -A "Mozilla/5.0 (RRR-Dashboard)" "$URL")
+          echo "HTTP $code, $(wc -c < liga.json) Bytes"
+          head -c 300 liga.json; echo
+          python3 -c "import json;d=json.load(open('liga.json'));print('Mitglieder:',len(d['entries']))"
+      - name: Saisonverlauf eines Managers abrufen
+        run: |
+          URL="https://www.kicker-libero.de/api/ranking/v1/opponent-ranking/se-k00012026/5f48cf954b9b885cbed9748a.json"
+          code=$(curl -s -o opp.json -w "%{http_code}" -A "Mozilla/5.0 (RRR-Dashboard)" "$URL")
+          echo "HTTP $code, $(wc -c < opp.json) Bytes"
+          python3 -c "import json;d=json.load(open('opp.json'));print('Spieltage:',len(d['seasonEntries']) if 'seasonEntries' in d else d.keys())"
