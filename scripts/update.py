@@ -105,6 +105,37 @@ def verlauf(saison, uid, bis):
     return rang, punkte, st_punkte
 
 
+def kader(saison, uid, runden):
+    """Kader (22 Spieler, die ersten 11 = Startelf) für die gewünschten Runden."""
+    data = get_json(f"{API.replace('/ranking/v1', '/gameloop/v1')}/results/{saison}/{uid}/other.json") or {}
+    out = {}
+    for r in data.get("roundResults", []):
+        nr = round_nr(r["roundId"])
+        if nr in runden:
+            out[str(nr)] = {
+                "formation": r.get("formationId"),
+                "spieler": [[pl["id"], pl.get("points"), i < 11] for i, pl in enumerate(r.get("players", []))],
+            }
+    return out
+
+
+def spieler_stammdaten(saison):
+    """id -> [Name, Verein, Position] aus der öffentlichen Spielerliste."""
+    url = f"{API.replace('/ranking/v1', '/sportsdata/v1')}/players-details/{saison}.csv"
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            text = r.read().decode("utf-8-sig")
+    except urllib.error.URLError:
+        return {}
+    out = {}
+    for row in csv.DictReader(text.splitlines(), delimiter=";"):
+        pid = row.get("ID")
+        if pid:
+            out[pid] = [row.get("Angezeigter Name") or row.get("Nachname"), row.get("Verein"), row.get("Position")]
+    return out
+
+
 def baue_saison(saison, ref, akt, teilnehmer):
     """teilnehmer: Liste von dicts mit id, kicker_name, forum_name, liga, extra."""
     players = []
@@ -114,12 +145,15 @@ def baue_saison(saison, ref, akt, teilnehmer):
         if not rang:
             continue  # in dieser Saison nicht aktiv
         ref_rank = rang.get(ref)
+        kd = kader(saison, t["id"], {ref, akt})
+        time.sleep(0.3)
         players.append({
             **t,
             "rang": {str(k): v for k, v in sorted(rang.items())},
             "punkte": {str(k): v for k, v in sorted(punkte.items())},
             "st_punkte": {str(k): v for k, v in sorted(st_punkte.items())},
             "raq": {str(nr): raq(ref_rank, rang.get(nr)) for nr in range(ref + 1, akt + 1)},
+            "kader": kd,
         })
     for nr in range(ref + 1, akt + 1):
         key = str(nr)
@@ -206,6 +240,9 @@ def main():
 
         players = baue_saison(saison, ref, akt, teilnehmer)
         print(f"{name}: {len(players)} Spieler mit Daten")
+        stamm = spieler_stammdaten(saison)
+        genutzt = {sp[0] for p in players for k in p["kader"].values() for sp in k["spieler"]}
+        fussballer = {pid: stamm[pid] for pid in sorted(genutzt) if pid in stamm}
         schreibe(path, {
             "saison": name,
             "saison_id": saison,
@@ -213,6 +250,7 @@ def main():
             "aktueller_spieltag": akt,
             "abgeschlossen": akt == 34,
             "spieler": players,
+            "fussballer": fussballer,
         })
 
     index_path = OUT_DIR / "index.json"

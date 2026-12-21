@@ -366,12 +366,14 @@ function renderSpieler(el, d, rr, id) {
     <section class="karte"><h3>Gesamtrang je Spieltag</h3><div class="diagramm" id="d-rang"></div></section>
     <section class="karte"><h3>Punkte je Spieltag</h3><div class="diagramm" id="d-punkte"></div></section>
   </div>
+  ${teamHtml(d, p)}
   <section class="karte"><h3>Alle Spieltage</h3><div class="tabelle-rahmen"><table>
     <thead><tr><th>Spieltag</th><th>Punkte</th><th>Gesamtpunkte</th><th>Gesamtrang</th><th>RAQ</th><th>RAQ-Platz</th></tr></thead>
     <tbody>${alleRunden.slice().reverse().map(n => { const k = String(n); const v = p.raq[k]; return `<tr${n === ref ? ' class="blau"' : ""}>
       <td>ST${n}${n === ref ? " (Start)" : ""}</td><td>${zahl(p.st_punkte[k])}</td><td>${zahl(p.punkte[k])}</td><td>${zahl(p.rang[k])}</td>
       <td style="${raqStil(v)}">${n > ref ? raqText(v) : ""}</td><td>${p.pos[k] ?? ""}</td></tr>`; }).join("")}</tbody></table></div></section>`;
 
+  bindeTeam(el, d, p);
   linienDiagramm($("#d-rang"), alleRunden.map(n => ({ x: n, y: p.rang[String(n)] })), { log: true, invertiert: true, ref, format: zahl, titel: "Gesamtrang" });
   balkenDiagramm($("#d-punkte"), alleRunden.map(n => ({ x: n, y: p.st_punkte[String(n)] })).filter(v => v.y != null), { ref });
 }
@@ -442,6 +444,53 @@ function balkenDiagramm(box, punkte, opt) {
   });
   const t = svgEl("text", { x: w - r, y: o + 2, "text-anchor": "end", class: "achse-text" }, svg);
   t.textContent = "grau = Hinrunde, blau = Rückrunde";
+}
+
+/* ---------- Team / Kader ---------- */
+const POS_REIHE = { GOALKEEPER: 0, DEFENDER: 1, MIDFIELDER: 2, FORWARD: 3 };
+const POS_KURZ = { GOALKEEPER: "TW", DEFENDER: "AB", MIDFIELDER: "MF", FORWARD: "ST" };
+function fussballer(d, id) {
+  const f = (d.fussballer || {})[id];
+  return f ? { name: f[0], verein: f[1], pos: f[2] } : { name: id, verein: "", pos: "" };
+}
+function teamHtml(d, p) {
+  const k = p.kader || {};
+  const akt = String(d.aktueller_spieltag), ref = String(d.referenz_spieltag);
+  if (!k[akt] && !k[ref]) return "";
+  const rundeWahl = k[akt] && k[ref] && akt !== ref
+    ? `<div class="segment" role="group" aria-label="Spieltag"><button data-runde="${akt}" class="an">ST${akt}</button><button data-runde="${ref}">Start ST${ref}</button></div>` : "";
+  return `<section class="karte" id="team"><div class="spieler-kopf"><h3>Team</h3>${rundeWahl}</div>
+    <div id="team-inhalt">${teamRunde(d, p, k[akt] ? akt : ref)}</div>${wechselHtml(d, p)}</section>`;
+}
+function teamRunde(d, p, runde) {
+  const k = p.kader[runde];
+  const start = k.spieler.filter(x => x[2]), bank = k.spieler.filter(x => !x[2]);
+  const reihen = [[], [], [], []];
+  start.forEach(x => { const f = fussballer(d, x[0]); reihen[POS_REIHE[f.pos] ?? 2].push({ ...f, pkt: x[1] }); });
+  const karte = f => `<div class="trikot" title="${esc(f.name)} · ${esc(f.verein)}"><span class="pkt ${f.pkt < 0 ? "neg" : ""}">${zahl(f.pkt)}</span><span class="nm">${esc(f.name)}</span><span class="vn">${esc(f.verein)}</span></div>`;
+  const formation = k.formation ? k.formation.slice(1).split("").join("-") : "";
+  const summe = start.reduce((a, x) => a + (x[1] || 0), 0);
+  const bankSumme = bank.reduce((a, x) => a + (x[1] || 0), 0);
+  return `<p class="hinweis" style="margin:4px 0 10px;font-size:13px">Spieltag ${runde} · ${formation} · ${zahl(summe)} Punkte aus der Startelf · Bank ${zahl(bankSumme)} Punkte</p>
+    <div class="spielfeld">${[3, 2, 1, 0].map(i => `<div class="reihe">${reihen[i].map(karte).join("")}</div>`).join("")}</div>
+    <h3 style="margin-top:14px">Bank</h3>
+    <div class="bank">${bank.map(x => { const f = fussballer(d, x[0]); return `<div class="bank-sp"><span class="pos">${POS_KURZ[f.pos] || ""}</span>${esc(f.name)} <span class="vn">${esc(f.verein)}</span><b>${zahl(x[1])}</b></div>`; }).join("")}</div>`;
+}
+function wechselHtml(d, p) {
+  const k = p.kader || {};
+  const akt = String(d.aktueller_spieltag), ref = String(d.referenz_spieltag);
+  if (!k[akt] || !k[ref] || akt === ref) return "";
+  const a = new Set(k[ref].spieler.map(x => x[0])), b = new Set(k[akt].spieler.map(x => x[0]));
+  const zu = [...b].filter(x => !a.has(x)), ab = [...a].filter(x => !b.has(x));
+  const liste = ids => ids.length ? ids.map(id => { const f = fussballer(d, id); return `<li>${esc(f.name)} <span class="vn">${esc(f.verein)}</span></li>`; }).join("") : "<li class='hinweis'>keine</li>";
+  return `<div class="raster" style="margin-top:14px"><div><h3>Zugänge seit ST${ref} (${zu.length})</h3><ul class="wechsel zu">${liste(zu)}</ul></div>
+    <div><h3>Abgänge seit ST${ref} (${ab.length})</h3><ul class="wechsel ab">${liste(ab)}</ul></div></div>`;
+}
+function bindeTeam(el, d, p) {
+  el.querySelectorAll("[data-runde]").forEach(b => b.addEventListener("click", () => {
+    el.querySelectorAll("[data-runde]").forEach(x => x.classList.toggle("an", x === b));
+    $("#team-inhalt").innerHTML = teamRunde(d, p, b.dataset.runde);
+  }));
 }
 
 /* ---------- Namen ---------- */
