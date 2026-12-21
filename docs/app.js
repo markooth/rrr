@@ -196,20 +196,23 @@ function renderRaq(el, d, rr) {
   const kopf = `<tr>${th("pos", "Pos", "fix1", rr.length ? `Platz in der RAQ-Wertung nach Spieltag ${akt}` : `Platz nach Startrang (Spieltag ${ref})`)}${th("posDelta", "+/-", "fix2", "Plätze gewonnen oder verloren in der RAQ-Wertung gegenüber dem Vor-Spieltag")}${th("name", "Name", "name fix3", "Forum-Name, sonst Kicker-Name. Klick öffnet die Spielerseite.")}
     ${th("start", `Start ST${ref}`, "blau", `Kicker-Gesamtrang nach Spieltag ${ref}, dem Referenzspieltag`)}${rr.length ? th("rang", `ST${akt}`, "blau", `Kicker-Gesamtrang nach Spieltag ${akt}`) : ""}${th("stDelta", "ST+/-", "blau2", "Rangveränderung im Kicker-Gesamtranking zum Vor-Spieltag (+ = Plätze gewonnen)")}
     ${rr.map(n => th("r" + n, `RAQ${n}`, "", `RAQ nach Spieltag ${n} = Startrang ÷ Gesamtrang nach Spieltag ${n}`)).join("")}</tr>`;
-  const body = zeilen.map(z => `<tr>
+  const RUHM = 10;
+  const spalten = 3 + 1 + (rr.length ? 1 : 0) + 1 + rr.length;
+  const ruhmIdx = key === "pos" && auf && rr.length ? zeilen.reduce((m, z, i) => z.raq != null && z.raq >= RUHM ? i : m, -1) : -1;
+  const body = zeilen.map((z, i) => `<tr class="${z.raq != null && z.raq >= RUHM ? "ruhm" : ""}">
       <td class="fix1">${rr.length && z.pos && z.pos <= 3 ? `<span class="podest p${z.pos}">${z.pos}</span>` : z.pos ?? "–"}</td>
       <td class="fix2 ${klasse(z.posDelta)}">${z.posDelta == null ? "" : signed(z.posDelta)}</td>
-      <td class="name fix3" title="${esc(z.p.kicker_name)}"><a href="#/${state.saison}/spieler/${z.p.id}">${AUTO.mini(z.p.id, autoVariante(z.p.id))}${esc(anzeigeName(z.p))}</a>${z.p.liga ? "" : '<span class="badge">Extra</span>'}</td>
+      <td class="name fix3" title="${esc(z.p.kicker_name)}"><a href="#/${state.saison}/spieler/${z.p.id}">${AUTO.mini(z.p.id, autoVariante(z.p.id))}${esc(anzeigeName(z.p))}</a>${z.p.liga ? "" : '<span class="badge">Extra</span>'}${z.raq != null && z.raq >= RUHM ? '<span class="ruhm-stern" title="RAQ 10 oder mehr: Ticket für die Ruhmeshalle">★</span>' : ""}</td>
       <td class="blau">${zahl(z.start)}</td>
       ${rr.length ? `<td class="blau">${zahl(z.rang)}</td>` : ""}
       <td class="blau2 ${klasse(z.stDelta)}">${z.stDelta == null ? "" : signed(z.stDelta)}</td>
       ${rr.map(n => { const v = z.p.raq[String(n)]; return `<td class="raq ${v == null ? "leer" : ""}" style="${raqStil(v)}">${raqText(v)}</td>`; }).join("")}
-    </tr>`).join("");
+    </tr>${i === ruhmIdx ? `<tr class="ruhm-trenner"><td colspan="3" class="fix1 ruhm-label"><span>★ Ruhmeshalle · RAQ 10+</span></td><td colspan="${spalten - 3}"></td></tr>` : ""}`).join("");
   const vorStart = !rr.length
     ? `<p class="hinweis">Die Rückrunde beginnt nach Spieltag ${ref}. Die ersten RAQ-Werte erscheinen, sobald Spieltag ${ref + 1} ausgewertet ist. Bis dahin siehst du hier die Startränge.</p>` : "";
   el.innerHTML = `<section class="karte">${werkzeuge()}${vorStart}
     <div class="tabelle-rahmen"><table><thead>${kopf}</thead><tbody>${body}</tbody></table></div>
-    <p class="erklaerung"><b>+/-</b> Plätze in der RAQ-Wertung zum Vor-Spieltag · <b>Start</b> Kicker-Gesamtrang nach ST${ref} · <b>ST+/-</b> Rangveränderung im Kicker-Gesamtranking zum Vor-Spieltag</p>
+    <p class="erklaerung"><b>+/-</b> Plätze in der RAQ-Wertung zum Vor-Spieltag · <b>Start</b> Kicker-Gesamtrang nach ST${ref} · <b>ST+/-</b> Rangveränderung im Kicker-Gesamtranking zum Vor-Spieltag · <span class="ruhm-stern">★</span> RAQ 10 oder mehr: Ticket für die Ruhmeshalle</p>
     ${legende()}
   </section>`;
   bindeWerkzeuge(el, () => renderRaq(el, d, rr));
@@ -404,6 +407,7 @@ function renderSpieler(el, d, rr, id) {
     <section class="karte"><h3>Gesamtrang je Spieltag</h3><div class="diagramm" id="d-rang"></div></section>
     <section class="karte"><h3>Punkte je Spieltag</h3><div class="diagramm" id="d-punkte"></div></section>
   </div>
+  <section class="karte" id="historie"><h3>RAQ-Bilanz aller Jahre</h3><p class="hinweis">Lade …</p></section>
   ${teamHtml(d, p)}
   <section class="karte"><h3>Alle Spieltage</h3><div class="tabelle-rahmen"><table>
     <thead><tr><th>Spieltag</th><th>Punkte</th><th>Gesamtpunkte</th><th>Gesamtrang</th><th>RAQ</th><th>RAQ-Platz</th></tr></thead>
@@ -412,6 +416,7 @@ function renderSpieler(el, d, rr, id) {
       <td style="${raqStil(v)}">${n > ref ? raqText(v) : ""}</td><td>${p.pos[k] ?? ""}</td></tr>`; }).join("")}</tbody></table></div></section>`;
 
   bindeTeam(el, d, p);
+  zeigeHistorie(p.id);
   linienDiagramm($("#d-rang"), alleRunden.map(n => ({ x: n, y: p.rang[String(n)] })), { log: true, invertiert: true, ref, format: zahl, titel: "Gesamtrang" });
   balkenDiagramm($("#d-punkte"), alleRunden.map(n => ({ x: n, y: p.st_punkte[String(n)] })).filter(v => v.y != null), { ref });
 }
@@ -487,6 +492,33 @@ function balkenDiagramm(box, punkte, opt) {
 /* ---------- Team / Kader ---------- */
 const POS_REIHE = { GOALKEEPER: 0, DEFENDER: 1, MIDFIELDER: 2, FORWARD: 3 };
 const POS_KURZ = { GOALKEEPER: "TW", DEFENDER: "AB", MIDFIELDER: "MF", FORWARD: "ST" };
+/* Endergebnisse aller Saisons nebeneinander */
+async function zeigeHistorie(id) {
+  const box = $("#historie");
+  const saisons = [...state.index.saisons].sort((a, b) => a.id.localeCompare(b.id));
+  const karten = [];
+  for (const s of saisons) {
+    let d2;
+    try { d2 = await ladeSaison(s.id.slice(-4)); } catch (e) { continue; }
+    const p = d2 && d2.spieler.find(x => x.id === id);
+    if (!p) continue;
+    const akt = String(d2.aktueller_spieltag), ref = String(d2.referenz_spieltag);
+    const laeuft = d2.aktueller_spieltag > d2.referenz_spieltag;
+    const v = laeuft ? p.raq[akt] : null;
+    const teilnehmer = d2.spieler.filter(x => x.pos[akt] != null).length;
+    if (p.rang[ref] == null) continue;
+    karten.push(`<a class="jahr ${v != null && v >= 10 ? "ruhm" : ""}" href="#/${s.id.slice(-4)}/spieler/${esc(id)}">
+      <div class="jahr-name">${esc(s.name)}${s.aktuell ? ' <span class="badge">läuft</span>' : ""}</div>
+      <div class="jahr-raq" style="${raqStil(v)}">${v != null ? raqText(v) : "–"}${v != null && v >= 10 ? ' <span class="ruhm-stern">★</span>' : ""}</div>
+      <div class="jahr-info">${laeuft ? `Platz ${p.pos[akt] ?? "–"} von ${teilnehmer}` : "Rückrunde noch nicht gestartet"}</div>
+      <div class="jahr-info">Rang ${zahl(p.rang[ref])} → ${laeuft ? zahl(p.rang[akt]) : "?"}${s.aktuell && laeuft ? ` (ST${akt})` : ""}</div>
+    </a>`);
+  }
+  if (!box || !box.isConnected) return;
+  box.innerHTML = `<h3>RAQ-Bilanz aller Jahre</h3><p class="hinweis" style="font-size:13px;margin:2px 0 10px">RAQ am Saisonende (laufende Saison: aktueller Stand). Klick öffnet die jeweilige Saison.</p>
+    <div class="jahre">${karten.join("") || '<p class="hinweis">Keine Daten aus anderen Jahren.</p>'}</div>`;
+}
+
 function garageBild(p, akt) {
   return AUTO.bild(p.id, { name: anzeigeName(p), nummer: p.pos[akt] ?? undefined, flamme: true, variante: autoVariante(p.id) });
 }

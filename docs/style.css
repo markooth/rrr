@@ -252,3 +252,19 @@ h3 { font-size: 22px; margin: 0 0 8px; }
 @media (max-width: 600px) { .spieler-garage-box { float: none; width: auto; margin: 0 0 10px; } }
 @media (prefers-reduced-motion: reduce) { .strecke .fahrt, .flamme, .spieler-garage .wagen { animation: none; } }
 .auto-mini { width: 30px; height: 15px; vertical-align: -3px; margin-right: 5px; flex: none; }
+/* Ruhmeshalle (RAQ 10+) */
+tr.ruhm td.fix3 { background: linear-gradient(90deg, #fff3bf, var(--surface)); }
+tr.ruhm td.fix1 { box-shadow: inset 4px 0 0 #f2c14e; }
+.ruhm-stern { color: #e0a800; margin-left: 5px; font-size: 13px; text-shadow: 0 0 1px #8a6500; }
+tr.ruhm-trenner td { padding: 0; height: 22px; background: repeating-linear-gradient(-45deg, #f2c14e 0 10px, #ffd43b 10px 20px); border-top: 2px solid #111; border-bottom: 2px solid #111; }
+tr.ruhm-trenner td.ruhm-label { background: #111; white-space: nowrap; overflow: visible; z-index: 2; }
+tr.ruhm-trenner span { display: inline-block; margin-left: 6px; font: 15px/22px "Bebas Neue", Impact, sans-serif; letter-spacing: 1.5px; color: #111; padding: 0 10px; background: #ffd43b; transform: skew(-10deg); }
+@media (prefers-color-scheme: dark) { tr.ruhm td.fix3 { background: linear-gradient(90deg, #4a3b00, var(--surface)); } }
+/* RAQ-Bilanz aller Jahre */
+.jahre { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.jahr { display: block; text-decoration: none; color: var(--text); border: 2px solid var(--ink); border-radius: 8px; padding: 8px 10px; background: var(--surface); box-shadow: 3px 3px 0 var(--ink); }
+.jahr:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.jahr.ruhm { border-color: #c99700; box-shadow: 3px 3px 0 #c99700; background: linear-gradient(160deg, #fff9db, var(--surface) 60%); }
+.jahr-name { font: 18px/1.1 "Bebas Neue", Impact, sans-serif; letter-spacing: 1px; }
+.jahr-raq { font: 28px/1.2 "Bebas Neue", Impact, sans-serif; margin: 4px 0; padding: 0 6px; border-radius: 4px; display: inline-block; min-width: 60px; }
+.jahr-info { font-size: 12px; color: var(--text-2); }
