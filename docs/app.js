@@ -13,8 +13,9 @@ const SVG = "http://www.w3.org/2000/svg";
 
 /* RAQ-Farbskala nach den bisherigen Stufen: 1,5 2 3 4 5 7 10 20 50 */
 const STUFEN = [1.5, 2, 3, 4, 5, 7, 10, 20, 50];
-const GRUEN_L = [90, 84, 77, 70, 62, 54, 46, 38, 30];
-const ROT_L = [92, 86, 80, 73, 66, 59, 52, 45, 38];
+// Index 0 = knapp über/unter 1 (zartes Grün/Rot), danach die Stufen 1,5 … 50
+const GRUEN_L = [94, 88, 82, 75, 68, 60, 52, 44, 36, 28];
+const ROT_L = [95, 90, 84, 77, 70, 63, 56, 49, 42, 35];
 function stufe(v) {
   const a = Math.abs(v);
   let s = 0;
@@ -23,14 +24,14 @@ function stufe(v) {
 }
 function raqStil(v) {
   if (v == null) return "";
-  const s = stufe(v);
-  if (!s) return "";
+  if (Math.abs(v) === 1) return ""; // gleicher Rang wie zum Start
+  const s = stufe(v); // 0 = zwischen 1 und 1,5
   if (v > 0) {
     const weiss = s >= 5; // ab 5 weiße Schrift
-    return `background:hsl(130 48% ${GRUEN_L[s - 1]}%);color:${weiss ? "#fff" : "#10240f"}`;
+    return `background:hsl(130 48% ${GRUEN_L[s]}%);color:${weiss ? "#fff" : "#10240f"}`;
   }
   const weiss = s >= 4; // Rot früher auf Weiß
-  return `background:hsl(0 62% ${ROT_L[s - 1]}%);color:${weiss ? "#fff" : "#2a0d0d"}`;
+  return `background:hsl(0 62% ${ROT_L[s]}%);color:${weiss ? "#fff" : "#2a0d0d"}`;
 }
 
 /* ---------- Zustand ---------- */
@@ -156,12 +157,12 @@ function renderRaq(el, d, rr) {
     const c = typeof x === "string" ? x.localeCompare(y, "de") : x - y;
     return auf ? c : -c;
   });
-  const th = (k, t, cls = "") => `<th data-k="${k}" class="${cls} ${key === k ? "sortiert" + (auf ? " auf" : "") : ""}">${t}</th>`;
-  const kopf = `<tr>${th("pos", "Pos", "fix1")}${th("posDelta", "+/-", "fix2")}${th("name", "Name", "name fix3")}
-    ${th("start", `Start ST${ref}`, "blau")}${rr.length ? th("rang", `ST${akt}`, "blau") : ""}${th("stDelta", "ST+/-", "blau2")}
-    ${rr.map(n => th("r" + n, `RAQ${n}`)).join("")}</tr>`;
+  const th = (k, t, cls = "", tipp = "") => `<th data-k="${k}" data-tip="${esc(tipp)}" class="${cls} ${key === k ? "sortiert" + (auf ? " auf" : "") : ""}">${t}</th>`;
+  const kopf = `<tr>${th("pos", "Pos", "fix1", rr.length ? `Platz in der RAQ-Wertung nach Spieltag ${akt}` : `Platz nach Startrang (Spieltag ${ref})`)}${th("posDelta", "+/-", "fix2", "Plätze gewonnen oder verloren in der RAQ-Wertung gegenüber dem Vor-Spieltag")}${th("name", "Name", "name fix3", "Forum-Name, sonst Kicker-Name. Klick öffnet die Spielerseite.")}
+    ${th("start", `Start ST${ref}`, "blau", `Kicker-Gesamtrang nach Spieltag ${ref}, dem Referenzspieltag`)}${rr.length ? th("rang", `ST${akt}`, "blau", `Kicker-Gesamtrang nach Spieltag ${akt}`) : ""}${th("stDelta", "ST+/-", "blau2", "Rangveränderung im Kicker-Gesamtranking zum Vor-Spieltag (+ = Plätze gewonnen)")}
+    ${rr.map(n => th("r" + n, `RAQ${n}`, "", `RAQ nach Spieltag ${n} = Startrang ÷ Gesamtrang nach Spieltag ${n}`)).join("")}</tr>`;
   const body = zeilen.map(z => `<tr>
-      <td class="fix1">${z.pos ?? "–"}</td>
+      <td class="fix1">${rr.length && z.pos && z.pos <= 3 ? `<span class="podest p${z.pos}">${z.pos}</span>` : z.pos ?? "–"}</td>
       <td class="fix2 ${klasse(z.posDelta)}">${z.posDelta == null ? "" : signed(z.posDelta)}</td>
       <td class="name fix3" title="${esc(z.p.kicker_name)}"><a href="#/${state.saison}/spieler/${z.p.id}">${esc(anzeigeName(z.p))}</a>${z.p.liga ? "" : '<span class="badge">Extra</span>'}</td>
       <td class="blau">${zahl(z.start)}</td>
@@ -173,21 +174,27 @@ function renderRaq(el, d, rr) {
     ? `<p class="hinweis">Die Rückrunde beginnt nach Spieltag ${ref}. Die ersten RAQ-Werte erscheinen, sobald Spieltag ${ref + 1} ausgewertet ist. Bis dahin siehst du hier die Startränge.</p>` : "";
   el.innerHTML = `<section class="karte">${werkzeuge()}${vorStart}
     <div class="tabelle-rahmen"><table><thead>${kopf}</thead><tbody>${body}</tbody></table></div>
+    <p class="erklaerung"><b>+/-</b> Plätze in der RAQ-Wertung zum Vor-Spieltag · <b>Start</b> Kicker-Gesamtrang nach ST${ref} · <b>ST+/-</b> Rangveränderung im Kicker-Gesamtranking zum Vor-Spieltag</p>
     ${legende()}
   </section>`;
   bindeWerkzeuge(el, () => renderRaq(el, d, rr));
   const rahmen = $(".tabelle-rahmen", el);
   requestAnimationFrame(() => { rahmen.scrollLeft = rahmen.scrollWidth; }); // neuester Spieltag sichtbar
+  el.querySelectorAll("th[data-tip]").forEach(h => {
+    h.addEventListener("mousemove", ev => { if (h.dataset.tip) zeigeTip(esc(h.dataset.tip), ev); });
+    h.addEventListener("mouseleave", versteckeTip);
+  });
   el.querySelectorAll("th[data-k]").forEach(h => h.addEventListener("click", () => {
     const k = h.dataset.k;
     state.sort = state.sort.key === k ? { key: k, auf: !state.sort.auf } : { key: k, auf: ["pos", "name", "start", "rang"].includes(k) };
+    versteckeTip();
     renderRaq(el, d, rr);
   }));
 }
 
 function legende() {
-  const pos = STUFEN.map(s => `<span style="${raqStil(s)}">≥ ${raqText(s).replace(",00", "")}</span>`).join("");
-  const neg = STUFEN.map(s => `<span style="${raqStil(-s)}">≤ −${raqText(s).replace(",00", "")}</span>`).join("");
+  const pos = `<span style="${raqStil(1.01)}">&gt; 1</span>` + STUFEN.map(s => `<span style="${raqStil(s)}">≥ ${raqText(s).replace(",00", "")}</span>`).join("");
+  const neg = `<span style="${raqStil(-1.01)}">&lt; −1</span>` + STUFEN.map(s => `<span style="${raqStil(-s)}">≤ −${raqText(s).replace(",00", "")}</span>`).join("");
   return `<div class="legende">RAQ-Farben: ${pos}</div><div class="legende" style="margin-top:2px">&nbsp;${neg}</div>`;
 }
 

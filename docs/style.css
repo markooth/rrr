@@ -11,6 +11,7 @@
   --blue-col: #eaf3fd;
   --blue-col-2: #d3e6fb;
   --grau-linie: #c9c9c4;
+  --ink: #111111;
   --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600;
   --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
 }
@@ -28,6 +29,7 @@
     --blue-col: #16212e;
     --blue-col-2: #1c2c3e;
     --grau-linie: #444444;
+    --ink: #000000;
     --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
     --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
   }
@@ -38,30 +40,58 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg);
+  background: var(--bg) radial-gradient(var(--line) 1px, transparent 1px) 0 0 / 18px 18px;
   color: var(--text);
 }
 a { color: var(--accent); }
 
-.kopf { background: var(--surface); border-bottom: 1px solid var(--line); padding: 16px 20px 0; }
+.kopf {
+  position: relative;
+  background:
+    repeating-linear-gradient(90deg, #2f9e44 0 64px, #37b24d 64px 128px);
+  color: #fff;
+  padding: 18px 20px 0;
+  border-bottom: 4px solid #111;
+}
+.kopf::after { /* Zielflagge */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -18px; height: 14px;
+  background: repeating-conic-gradient(#111 0 25%, #fff 0 50%) 0 0 / 14px 14px;
+  border-bottom: 3px solid #111;
+}
+.marke { display: flex; align-items: center; gap: 10px; }
+.ball { width: 92px; height: 50px; flex: none; animation: rollen 1.2s ease-out both; }
+@keyframes rollen { from { transform: translateX(-40px) rotate(-200deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ball { animation: none; } }
+.claim { margin: 0; font-size: 13px; font-weight: 600; text-shadow: 1px 1px 0 #111; }
 .kopf-zeile { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
-h1 { font-size: 20px; margin: 0; font-weight: 650; }
-.logo { background: var(--accent); color: #fff; border-radius: 6px; padding: 1px 7px; margin-right: 6px; font-size: 16px; letter-spacing: .5px; }
-.saison-wahl { font-size: 13px; color: var(--text-2); display: flex; gap: 8px; align-items: center; }
+h1, h2, h3, .tabs a, .kennzahl .wert { font-family: "Bangers", "Impact", system-ui, sans-serif; letter-spacing: .6px; font-weight: 400; }
+h1 {
+  font-size: 38px; line-height: 1; margin: 0; transform: rotate(-2deg); transform-origin: left;
+  -webkit-text-stroke: 1.5px #111; text-shadow: 3px 3px 0 #111;
+}
+.rrr { color: #ffd43b; }
+.saison-wahl { font-size: 13px; color: #fff; font-weight: 700; display: flex; gap: 8px; align-items: center; text-shadow: 1px 1px 0 #111; }
+.saison-wahl select { border: 2px solid #111; box-shadow: 2px 2px 0 #111; font-weight: 600; }
 select, input[type=search] {
   font: inherit; font-size: 14px; color: var(--text); background: var(--surface);
   border: 1px solid var(--line-2); border-radius: 8px; padding: 6px 10px;
 }
-.stand { margin: 6px 0 10px; font-size: 13px; color: var(--text-2); }
-.tabs { display: flex; gap: 4px; overflow-x: auto; }
-.tabs a {
-  padding: 9px 14px; text-decoration: none; color: var(--text-2); border-bottom: 2px solid transparent;
-  white-space: nowrap; font-weight: 550;
+.stand { margin: 8px 0 10px; font-size: 13px; font-weight: 600; text-shadow: 1px 1px 0 #111; }
+.tabs { display: flex; gap: 10px; overflow-x: auto; padding: 4px 4px 12px; }
+.tabs a { /* Etappen-Schilder */
+  padding: 5px 16px 4px; text-decoration: none; color: #111; background: #fff; font-size: 20px;
+  border: 2.5px solid #111; border-radius: 8px; box-shadow: 3px 3px 0 #111; transform: skew(-8deg);
+  white-space: nowrap; transition: transform .1s;
 }
-.tabs a.aktiv { color: var(--text); border-bottom-color: var(--accent); }
+.tabs a:hover { transform: skew(-8deg) translate(-1px, -1px); box-shadow: 4px 4px 0 #111; }
+.tabs a.aktiv { background: #ffd43b; }
 
-main { padding: 16px 20px 24px; max-width: 1400px; margin: 0 auto; }
-.karte { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+main { padding: 34px 20px 24px; max-width: 1400px; margin: 0 auto; }
+.karte { background: var(--surface); border: 2.5px solid var(--ink); border-radius: 14px; padding: 16px; margin-bottom: 18px; box-shadow: 5px 5px 0 var(--ink); }
+.erklaerung { font-size: 12px; color: var(--text-2); margin: 10px 0 0; }
+.podest { display: inline-block; width: 21px; height: 21px; line-height: 19px; text-align: center; border-radius: 50%; border: 1.5px solid #111; color: #111; font-weight: 700; font-size: 12px; }
+.podest.p1 { background: #ffd43b; } .podest.p2 { background: #dee2e6; } .podest.p3 { background: #e8a46b; }
+.zielflagge { height: 14px; margin-top: 8px; background: repeating-conic-gradient(var(--ink) 0 25%, var(--surface) 0 50%) 0 0 / 14px 14px; border-top: 3px solid var(--ink); }
 .hinweis { color: var(--text-2); }
 .werkzeuge { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
 .segment { display: inline-flex; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; }
@@ -73,8 +103,9 @@ main { padding: 16px 20px 24px; max-width: 1400px; margin: 0 auto; }
 
 /* Tabellen */
 .tabelle-rahmen { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-table { border-collapse: separate; border-spacing: 0; font-size: 13px; width: max-content; min-width: 100%; }
-th, td { padding: 0 8px; height: 26px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.tabelle-rahmen { width: fit-content; max-width: 100%; }
+table { border-collapse: separate; border-spacing: 0; font-size: 13px; width: max-content; }
+th, td { padding: 0 6px; height: 26px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 th { position: sticky; top: 0; background: var(--surface); color: var(--text-2); font-weight: 600; font-size: 12px; cursor: pointer; user-select: none; z-index: 2; }
 th.sortiert::after { content: " ▾"; }
 th.sortiert.auf::after { content: " ▴"; }
@@ -83,12 +114,12 @@ td.name a { color: var(--text); text-decoration: none; font-weight: 550; }
 td.name a:hover { text-decoration: underline; }
 .fix1, .fix2, .fix3 { position: sticky; background: var(--surface); z-index: 1; }
 th.fix1, th.fix2, th.fix3 { z-index: 3; }
-.fix1 { left: 0; min-width: 38px; }
-.fix2 { left: 38px; min-width: 40px; }
-.fix3 { left: 78px; max-width: 170px; overflow: hidden; text-overflow: ellipsis; border-right: 1px solid var(--line-2); }
+.fix1 { left: 0; width: 34px; min-width: 34px; max-width: 34px; text-align: center; }
+.fix2 { left: 34px; width: 36px; min-width: 36px; max-width: 36px; }
+.fix3 { left: 70px; max-width: 175px; overflow: hidden; text-overflow: ellipsis; border-right: 1px solid var(--line-2); }
 .blau { background: var(--blue-col); }
 .blau2 { background: var(--blue-col-2); }
-td.raq { min-width: 50px; }
+td.raq { min-width: 44px; }
 td.leer { color: var(--text-2); }
 tr:hover td { filter: brightness(0.96); }
 @media (prefers-color-scheme: dark) { tr:hover td { filter: brightness(1.15); } }
@@ -123,18 +154,21 @@ tr:hover td { filter: brightness(0.96); }
 .tooltip b { font-weight: 650; }
 
 .spieler-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; }
-.spieler-kopf h2 { margin: 0; font-size: 20px; }
+.spieler-kopf h2 { margin: 0; font-size: 30px; }
 .kennzahlen { display: flex; flex-wrap: wrap; gap: 24px; margin: 14px 0 4px; }
-.kennzahl .wert { font-size: 24px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.kennzahl .wert { font-size: 30px; font-variant-numeric: tabular-nums; }
 .kennzahl .titel { font-size: 12px; color: var(--text-2); }
 .raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
-h3 { font-size: 14px; margin: 0 0 8px; }
+h3 { font-size: 22px; margin: 0 0 8px; }
 
 .fuss { font-size: 12px; color: var(--text-2); padding: 8px 20px 24px; max-width: 1400px; margin: 0 auto; }
 .fuss p { margin: 4px 0; }
 
 @media (max-width: 600px) {
   .kopf { padding: 12px 12px 0; }
+  h1 { font-size: 28px; }
+  .ball { width: 66px; height: 36px; }
+  .tabs a { font-size: 17px; padding: 4px 11px 3px; }
   main { padding: 12px; }
   .fix3 { max-width: 120px; }
 }
