@@ -25,3 +25,9 @@ eine Verschlechterung wird als negativer Kehrwert gezeigt (Rang verdoppelt = −
 
 Jeder Spieler bekommt ein prozedural erzeugtes, einmaliges Rallyeauto (`docs/auto.js`).
 Über die Spalte `auto` in `data/spieler.csv` lässt sich bei Bedarf ein anderer Wagen festlegen (Zahl = Variante, leer = Grundauto).
+
+## Forum-Namen vormerken
+
+Taucht ein neues Liga-Mitglied noch nicht in der Kicker-Tabelle auf (das passiert erst mit dem
+nächsten ausgewerteten Spieltag), kann sein Forum-Name in `data/forum_namen_vorgemerkt.csv`
+über den Kicker-Namen vorgemerkt werden. Sobald er in der Liga erscheint, wird der Name übernommen.

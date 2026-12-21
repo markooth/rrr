@@ -65,6 +65,18 @@ def raq(ref_rank, rank):
     return round(val, 4)
 
 
+VORGEMERKT = ROOT / "data" / "forum_namen_vorgemerkt.csv"
+
+
+def load_vorgemerkt():
+    """Forum-Namen für Spieler, die noch nicht in der Liga-Tabelle auftauchen (Zuordnung über den Kicker-Namen)."""
+    if not VORGEMERKT.exists():
+        return {}
+    with VORGEMERKT.open(encoding="utf-8", newline="") as f:
+        return {" ".join(r["kicker_name"].split()).lower(): r["forum_name"].strip()
+                for r in csv.DictReader(f) if r.get("kicker_name") and r.get("forum_name")}
+
+
 def load_spieler():
     with SPIELER.open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
@@ -222,10 +234,12 @@ def main():
 
         if ist_aktuell:
             # Spielerliste pflegen: neue Liga-Mitglieder ergänzen, Kicker-Namen aktualisieren
+            vorgemerkt = load_vorgemerkt()
             neu = []
             for uid, kname in liga_ids.items():
                 if uid not in by_id:
-                    row = {"kicker_id": uid, "kicker_name": kname, "forum_name": "", "extra": "nein", "auto": ""}
+                    forum = vorgemerkt.get(" ".join(kname.split()).lower(), "")
+                    row = {"kicker_id": uid, "kicker_name": kname, "forum_name": forum, "extra": "nein", "auto": ""}
                     spieler.append(row)
                     by_id[uid] = row
                     neu.append(kname)
