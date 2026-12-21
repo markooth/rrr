@@ -464,7 +464,9 @@ function teamHtml(d, p) {
 }
 function teamRunde(d, p, runde) {
   const k = p.kader[runde];
-  const start = k.spieler.filter(x => x[2]), bank = k.spieler.filter(x => !x[2]);
+  const start = k.spieler.filter(x => x[2]);
+  const bankOrdnung = { FORWARD: 0, MIDFIELDER: 1, DEFENDER: 2, GOALKEEPER: 3 };
+  const bank = k.spieler.filter(x => !x[2]).sort((a, b) => (bankOrdnung[fussballer(d, a[0]).pos] ?? 9) - (bankOrdnung[fussballer(d, b[0]).pos] ?? 9));
   const reihen = [[], [], [], []];
   start.forEach(x => { const f = fussballer(d, x[0]); reihen[POS_REIHE[f.pos] ?? 2].push({ ...f, pkt: x[1] }); });
   const karte = f => `<div class="trikot" title="${esc(f.name)} · ${esc(f.verein)}"><span class="pkt ${f.pkt < 0 ? "neg" : ""}">${zahl(f.pkt)}</span><span class="nm">${esc(f.name)}</span><span class="vn">${esc(f.verein)}</span></div>`;
