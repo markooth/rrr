@@ -132,7 +132,7 @@ def spieler_stammdaten(saison):
     for row in csv.DictReader(text.splitlines(), delimiter=";"):
         pid = row.get("ID")
         if pid:
-            out[pid] = [row.get("Angezeigter Name") or row.get("Nachname"), row.get("Verein"), row.get("Position")]
+            out[pid] = [row.get("Angezeigter Name (kurz)") or row.get("Nachname") or row.get("Angezeigter Name"), row.get("Verein"), row.get("Position")]
     return out
 
 
