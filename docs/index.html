@@ -7,86 +7,82 @@
 <meta name="description" content="Rückrunden-Auswertung (RAQ) der RRR-Liga im Kicker-Managerspiel">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@1,600;1,800&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff' stroke='%23111' stroke-width='3'/%3E%3Cpath d='M16 9l6 4.4-2.3 7h-7.4L10 13.4z' fill='%23111'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header class="kopf">
   <div class="kopf-zeile">
     <div class="marke">
-      <svg class="ball" viewBox="0 0 120 64" aria-hidden="true">
-        <g stroke="#111" stroke-width="3.5" stroke-linecap="round">
-          <line x1="30" y1="17" x2="50" y2="17"/><line x1="14" y1="31" x2="48" y2="31"/><line x1="26" y1="45" x2="50" y2="45"/>
-        </g>
-        <g fill="#fff" stroke="#111" stroke-width="2.5">
-          <circle cx="11" cy="45" r="6"/><circle cx="20" cy="51" r="4.5"/><circle cx="6" cy="18" r="4"/>
-        </g>
-        <circle cx="84" cy="32" r="27" fill="#fff" stroke="#111" stroke-width="5"/>
-        <path d="M84 20l11.4 8.3-4.4 13.4H77l-4.4-13.4z" fill="#111"/>
-        <path d="M84 5v15M95.4 28.3l14.6-4.7M91 41.7l9 12.3M77 41.7l-9 12.3M72.6 28.3l-14.6-4.7" stroke="#111" stroke-width="4"/>
-      </svg>
-      <div>
-        <h1><span class="rrr">RRR</span> Rückrunden-Rallye</h1>
-        <p class="claim">Wer holt in der Rückrunde am meisten auf?</p>
-      </div>
+      <h1><span class="rrr">RRR</span> Rückrunden-Rallye</h1>
+      <p class="claim">Wer holt in der Rückrunde am meisten auf?</p>
     </div>
     <label class="saison-wahl">Saison
       <select id="saison"></select>
     </label>
   </div>
   <p class="stand" id="stand"></p>
-  <svg class="strecke" viewBox="0 0 1000 86" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Rallyeauto fährt vom Start Richtung Tor">
-    <!-- Fahrbahn -->
-    <path d="M40 74H960" stroke="#fff" stroke-width="3" stroke-dasharray="18 14" opacity=".8"/>
-    <!-- Start -->
-    <g class="start">
-      <rect x="22" y="22" width="6" height="56" fill="#fff" stroke="#111" stroke-width="2.5"/>
-      <rect x="104" y="22" width="6" height="56" fill="#fff" stroke="#111" stroke-width="2.5"/>
-      <rect x="14" y="8" width="104" height="24" rx="4" fill="#ffd43b" stroke="#111" stroke-width="3"/>
-      <text x="66" y="27" text-anchor="middle" class="schild">START</text>
-    </g>
-    <!-- Staub und Speedlines -->
-    <g fill="#fff" stroke="#111" stroke-width="2.5">
-      <circle cx="380" cy="66" r="9"/><circle cx="364" cy="58" r="6"/><circle cx="396" cy="72" r="6"/><circle cx="350" cy="68" r="4"/>
-    </g>
-    <g stroke="#111" stroke-width="3" stroke-linecap="round">
-      <line x1="300" y1="40" x2="350" y2="40"/><line x1="315" y1="50" x2="380" y2="50"/><line x1="290" y1="30" x2="330" y2="30"/>
-    </g>
-    <!-- Rallyeauto -->
-    <g class="auto">
-      <path d="M402 62 Q400 44 420 40 L452 38 Q462 22 484 20 L520 20 Q536 22 546 38 L566 42 Q582 46 582 62 Z" fill="#e8590c" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
-      <path d="M462 38 Q470 26 486 25 L498 25 L498 38 Z" fill="#a5d8ff" stroke="#111" stroke-width="2.5"/>
-      <path d="M504 25 L518 25 Q530 27 538 38 L504 38 Z" fill="#a5d8ff" stroke="#111" stroke-width="2.5"/>
-      <rect x="406" y="28" width="22" height="6" rx="2" fill="#111"/>
-      <path d="M416 34v6" stroke="#111" stroke-width="3"/>
-      <circle cx="496" cy="50" r="9" fill="#fff" stroke="#111" stroke-width="2.5"/>
-      <text x="496" y="54" text-anchor="middle" class="nummer">1</text>
-      <rect x="560" y="46" width="12" height="6" rx="2" fill="#ffd43b" stroke="#111" stroke-width="2"/>
-      <g class="rad"><circle cx="434" cy="64" r="12" fill="#222" stroke="#111" stroke-width="3"/><circle cx="434" cy="64" r="5" fill="#adb5bd"/><path d="M434 54v20M424 64h20" stroke="#adb5bd" stroke-width="2"/></g>
-      <g class="rad"><circle cx="550" cy="64" r="12" fill="#222" stroke="#111" stroke-width="3"/><circle cx="550" cy="64" r="5" fill="#adb5bd"/><path d="M550 54v20M540 64h20" stroke="#adb5bd" stroke-width="2"/></g>
-    </g>
-    <!-- Ball vor dem Auto -->
-    <g class="ball2">
-      <circle cx="640" cy="64" r="11" fill="#fff" stroke="#111" stroke-width="3"/>
-      <path d="M640 58.5l5.2 3.8-2 6.2h-6.4l-2-6.2z" fill="#111"/>
-    </g>
-    <!-- Tor mit Ziel -->
-    <g class="tor">
-      <path d="M880 76V30H966V76" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M880 76V30H966V76" fill="none" stroke="#111" stroke-width="1.5" transform="translate(2 2)" opacity=".5"/>
-      <g stroke="#fff" stroke-width="1" opacity=".75">
-        <path d="M892 30v46M904 30v46M916 30v46M928 30v46M940 30v46M952 30v46"/>
-        <path d="M880 42h86M880 54h86M880 66h86"/>
-      </g>
-      <rect x="872" y="4" width="102" height="22" rx="4" fill="#fff" stroke="#111" stroke-width="3"/>
-      <rect x="875" y="7" width="96" height="16" fill="url(#karo)"/>
-      <rect x="896" y="7" width="54" height="16" fill="#fff"/>
-      <text x="923" y="22" text-anchor="middle" class="schild">ZIEL</text>
-    </g>
+  <svg class="strecke" viewBox="0 0 1000 92" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Rallyeauto auf dem Weg vom Start ins Tor">
     <defs>
       <pattern id="karo" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><rect width="4" height="4" fill="#111"/><rect x="4" y="4" width="4" height="4" fill="#111"/></pattern>
+      <linearGradient id="lack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dde2"/></linearGradient>
+      <linearGradient id="schliere" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
     </defs>
+    <!-- Fahrbahn -->
+    <rect x="0" y="62" width="1000" height="26" fill="#0d2416" opacity=".55"/>
+    <path d="M0 62H1000M0 88H1000" stroke="#fff" stroke-width="1.5" opacity=".55"/>
+    <path d="M0 75H1000" stroke="#fff" stroke-width="2" stroke-dasharray="26 18" opacity=".35"/>
+    <!-- Startbogen -->
+    <g>
+      <rect x="38" y="20" width="5" height="68" fill="#e9ecef"/><rect x="157" y="20" width="5" height="68" fill="#e9ecef"/>
+      <rect x="30" y="10" width="140" height="22" fill="#111"/>
+      <rect x="30" y="10" width="22" height="22" fill="url(#karo)"/><rect x="148" y="10" width="22" height="22" fill="url(#karo)"/>
+      <text x="100" y="27.5" text-anchor="middle" class="schild">START</text>
+    </g>
+    <!-- Schlieren -->
+    <g stroke="url(#schliere)" stroke-width="2.5" stroke-linecap="round">
+      <line x1="230" y1="42" x2="372" y2="42"/><line x1="268" y1="52" x2="376" y2="52"/><line x1="214" y1="61" x2="370" y2="61"/><line x1="290" y1="70" x2="380" y2="70"/>
+    </g>
+    <!-- Schotter -->
+    <g fill="#b79f7c" opacity=".9">
+      <path d="M378 80l5-3 3 4-4 3z"/><path d="M366 74l4-2 2 3-3 2z"/><path d="M352 82l3-2 2 3-3 1z"/><path d="M372 86l4-1 1 3-4 1z"/><path d="M340 77l3-1 1 2-3 1z"/>
+    </g>
+    <g fill="#e6dccb" opacity=".35"><ellipse cx="380" cy="80" rx="26" ry="7"/><ellipse cx="350" cy="78" rx="18" ry="5"/></g>
+    <!-- Rallyeauto -->
+    <g class="auto">
+      <ellipse cx="482" cy="89" rx="102" ry="3.5" fill="#000" opacity=".35"/>
+      <path d="M382 79 L385 63 Q389 56 402 54 L432 51 L454 37 Q460 33 471 33 L511 33 Q522 33 530 39 L551 51 L573 54 Q585 56 587 64 L589 79 Z" fill="url(#lack)" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M386 66 L588 66 L589 72 L384 72 Z" fill="#f08c00"/>
+      <path d="M386 72 L589 72 L589 75 L385 75 Z" fill="#1c7ed6"/>
+      <path d="M457 39 L467 36 L494 36 L494 50 L446 50 Z" fill="#1b2a38"/>
+      <path d="M500 36 L512 36 Q519 37 526 42 L537 50 L500 50 Z" fill="#1b2a38"/>
+      <path d="M466 37 L472 36 L460 50 L454 50 Z" fill="#fff" opacity=".25"/>
+      <path d="M380 48 L404 48 L404 52 L380 52 Z" fill="#111"/><path d="M392 52 L392 56" stroke="#111" stroke-width="2.5"/>
+      <path d="M478 31 L498 31 L496 34 L480 34 Z" fill="#111"/>
+      <rect x="455" y="54" width="30" height="10" rx="2" fill="#fff" stroke="#111" stroke-width="1"/>
+      <text x="470" y="62.5" text-anchor="middle" class="nummer">RRR</text>
+      <path d="M575 58 L586 59 L587 63 L576 62 Z" fill="#ffe066" stroke="#111" stroke-width=".8"/>
+      <g class="rad"><circle cx="420" cy="79" r="11.5" fill="#111"/><circle cx="420" cy="79" r="6.5" fill="#adb5bd"/><circle cx="420" cy="79" r="2" fill="#495057"/></g>
+      <g class="rad"><circle cx="553" cy="79" r="11.5" fill="#111"/><circle cx="553" cy="79" r="6.5" fill="#adb5bd"/><circle cx="553" cy="79" r="2" fill="#495057"/></g>
+    </g>
+    <!-- Ball -->
+    <g class="ball2">
+      <ellipse cx="664" cy="88" rx="8" ry="2" fill="#000" opacity=".3"/>
+      <circle cx="664" cy="78" r="8.5" fill="#fff" stroke="#111" stroke-width="1.2"/>
+      <path d="M664 74l3.8 2.8-1.5 4.5h-4.6l-1.5-4.5z" fill="#111"/>
+    </g>
+    <!-- Tor als Ziel -->
+    <g>
+      <g stroke="#fff" stroke-width=".8" opacity=".35">
+        <path d="M884 40l14 8M884 52l14 8M884 64l14 8M884 76l14 8M970 40l-14 8M970 52l-14 8M970 64l-14 8M970 76l-14 8"/>
+        <path d="M898 48h58M898 60h58M898 72h58M908 48v40M920 48v40M932 48v40M944 48v40"/>
+      </g>
+      <path d="M884 88V36H970V88" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="miter"/>
+      <rect x="866" y="8" width="122" height="22" fill="#111"/>
+      <rect x="866" y="8" width="22" height="22" fill="url(#karo)"/><rect x="966" y="8" width="22" height="22" fill="url(#karo)"/>
+      <text x="927" y="25.5" text-anchor="middle" class="schild">ZIEL</text>
+    </g>
   </svg>
   <nav class="tabs" id="tabs">
     <a href="#/raq" data-tab="raq">RAQ-Tabelle</a>
@@ -102,6 +98,6 @@
   <p>RAQ = Gesamtrang am Referenzspieltag ÷ aktueller Gesamtrang. Verbesserung ab 1,00; eine Verschlechterung wird als negativer Kehrwert gezeigt (Rang verdoppelt = −2,00).</p>
   <p>Daten: kicker Managerspiel Interactive, automatisch abgerufen. <a href="https://github.com/markooth/rrr">Projekt auf GitHub</a></p>
 </footer>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

@@ -48,43 +48,41 @@ a { color: var(--accent); }
 .kopf {
   position: relative;
   background:
-    repeating-linear-gradient(90deg, #2f9e44 0 64px, #37b24d 64px 128px);
+    radial-gradient(ellipse 60% 120% at 12% -20%, rgba(255,255,255,.16), transparent 60%),
+    radial-gradient(ellipse 60% 120% at 88% -20%, rgba(255,255,255,.12), transparent 60%),
+    repeating-linear-gradient(100deg, rgba(255,255,255,.035) 0 70px, rgba(0,0,0,.035) 70px 140px),
+    linear-gradient(170deg, #145a32 0%, #0e4426 55%, #0a3019 100%);
   color: #fff;
   padding: 18px 20px 0;
-  border-bottom: 4px solid #111;
+  border-bottom: 3px solid #0a0a0a;
 }
 .kopf::after { /* Zielflagge */
-  content: ""; position: absolute; left: 0; right: 0; bottom: -18px; height: 14px;
-  background: repeating-conic-gradient(#111 0 25%, #fff 0 50%) 0 0 / 14px 14px;
-  border-bottom: 3px solid #111;
+  content: ""; position: absolute; left: 0; right: 0; bottom: -13px; height: 10px;
+  background: repeating-conic-gradient(#111 0 25%, #fff 0 50%) 0 0 / 10px 10px;
+  border-bottom: 2px solid #111;
 }
-.marke { display: flex; align-items: center; gap: 10px; }
-.ball { width: 92px; height: 50px; flex: none; animation: rollen 1.2s ease-out both; }
-@keyframes rollen { from { transform: translateX(-40px) rotate(-200deg); opacity: 0; } to { transform: none; opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .ball { animation: none; } }
-.claim { margin: 0; font-size: 13px; font-weight: 600; text-shadow: 1px 1px 0 #111; }
+.marke { display: flex; flex-direction: column; gap: 2px; }
+.claim { margin: 0; font: italic 600 15px/1.2 "Barlow Condensed", system-ui, sans-serif; letter-spacing: .4px; color: #d3f9d8; }
 .kopf-zeile { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
-h1, h2, h3, .tabs a, .kennzahl .wert { font-family: "Bangers", "Impact", system-ui, sans-serif; letter-spacing: .6px; font-weight: 400; }
-h1 {
-  font-size: 38px; line-height: 1; margin: 0; transform: rotate(-2deg); transform-origin: left;
-  -webkit-text-stroke: 1.5px #111; text-shadow: 3px 3px 0 #111;
-}
-.rrr { color: #ffd43b; }
-.saison-wahl { font-size: 13px; color: #fff; font-weight: 700; display: flex; gap: 8px; align-items: center; text-shadow: 1px 1px 0 #111; }
-.saison-wahl select { border: 2px solid #111; box-shadow: 2px 2px 0 #111; font-weight: 600; }
+h1, h2, h3, .tabs a, .kennzahl .wert { font-family: "Bebas Neue", "Barlow Condensed", Impact, system-ui, sans-serif; letter-spacing: 1px; font-weight: 400; }
+h1 { font-size: 44px; line-height: .95; margin: 0; font-style: normal; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+.rrr { display: inline-block; background: #ffd43b; color: #111; padding: 0 10px; margin-right: 6px; transform: skew(-10deg); }
+.saison-wahl { font-size: 13px; color: #d3f9d8; font-weight: 600; display: flex; gap: 8px; align-items: center; }
+.saison-wahl select { border: 1px solid rgba(255,255,255,.4); background: rgba(0,0,0,.25); color: #fff; font-weight: 600; }
+.saison-wahl option { color: #111; }
 select, input[type=search] {
   font: inherit; font-size: 14px; color: var(--text); background: var(--surface);
   border: 1px solid var(--line-2); border-radius: 8px; padding: 6px 10px;
 }
-.stand { margin: 8px 0 10px; font-size: 13px; font-weight: 600; text-shadow: 1px 1px 0 #111; }
+.stand { margin: 8px 0 6px; font-size: 13px; color: #b2f2bb; }
 .tabs { display: flex; gap: 10px; overflow-x: auto; padding: 4px 4px 12px; }
 .tabs a { /* Etappen-Schilder */
-  padding: 5px 16px 4px; text-decoration: none; color: #111; background: #fff; font-size: 20px;
-  border: 2.5px solid #111; border-radius: 8px; box-shadow: 3px 3px 0 #111; transform: skew(-8deg);
-  white-space: nowrap; transition: transform .1s;
+  padding: 6px 18px 4px; text-decoration: none; color: #fff; background: rgba(0,0,0,.28); font-size: 21px;
+  border: 1px solid rgba(255,255,255,.25); border-radius: 3px; transform: skew(-12deg);
+  white-space: nowrap; transition: background .15s;
 }
-.tabs a:hover { transform: skew(-8deg) translate(-1px, -1px); box-shadow: 4px 4px 0 #111; }
-.tabs a.aktiv { background: #ffd43b; }
+.tabs a:hover { background: rgba(0,0,0,.45); }
+.tabs a.aktiv { background: #ffd43b; color: #111; border-color: #ffd43b; }
 
 main { padding: 34px 20px 24px; max-width: 1400px; margin: 0 auto; }
 .karte { background: var(--surface); border: 2.5px solid var(--ink); border-radius: 14px; padding: 16px; margin-bottom: 18px; box-shadow: 5px 5px 0 var(--ink); }
@@ -166,22 +164,21 @@ h3 { font-size: 22px; margin: 0 0 8px; }
 
 @media (max-width: 600px) {
   .kopf { padding: 12px 12px 0; }
-  h1 { font-size: 28px; }
-  .ball { width: 66px; height: 36px; }
-  .tabs a { font-size: 17px; padding: 4px 11px 3px; }
+  h1 { font-size: 34px; }
+  .tabs a { font-size: 18px; padding: 4px 12px 3px; }
   main { padding: 12px; }
   .fix3 { max-width: 120px; }
 }
 
 /* Rennstrecke im Kopf */
 .strecke { display: block; width: 100%; max-width: 1000px; height: auto; margin: -4px auto 4px; }
-.strecke .schild { font-family: "Bangers", Impact, sans-serif; font-size: 19px; fill: #111; letter-spacing: 1px; }
-.strecke .nummer { font-family: "Bangers", Impact, sans-serif; font-size: 13px; fill: #111; }
-.strecke .auto { animation: wackeln .5s ease-in-out infinite alternate; transform-origin: 490px 64px; }
+.strecke .schild { font-family: "Bebas Neue", Impact, sans-serif; font-size: 18px; fill: #fff; letter-spacing: 3px; }
+.strecke .nummer { font-family: "Bebas Neue", Impact, sans-serif; font-size: 10px; fill: #111; letter-spacing: 1px; }
+.strecke .auto { animation: wackeln .18s ease-in-out infinite alternate; transform-origin: 490px 64px; }
 .strecke .auto, .strecke .ball2 { animation-delay: .2s; }
 .strecke .ball2 { animation: huepfen .6s ease-in-out infinite alternate; }
-@keyframes wackeln { from { transform: translateY(0) rotate(0); } to { transform: translateY(-2px) rotate(-.8deg); } }
-@keyframes huepfen { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+@keyframes wackeln { from { transform: translateY(0); } to { transform: translateY(-1px); } }
+@keyframes huepfen { from { transform: translateY(0); } to { transform: translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) { .strecke .auto, .strecke .ball2 { animation: none; } }
 
 /* Spielfeld */
