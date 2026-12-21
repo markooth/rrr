@@ -1,0 +1,43 @@
+name: Kicker-Daten aktualisieren
+
+on:
+  schedule:
+    # Viermal täglich (UTC). Es wird nur committet, wenn sich etwas geändert hat.
+    - cron: "17 5,11,17,23 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "data/spieler.csv"
+      - "data/config.json"
+      - "scripts/update.py"
+      - ".github/workflows/update.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Daten abrufen
+        run: python scripts/update.py
+      - name: Änderungen speichern
+        run: |
+          if [ -n "$(git status --porcelain data docs)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data docs
+            git commit -m "Daten aktualisiert"
+            git push
+          else
+            echo "Nichts zu speichern."
+          fi
