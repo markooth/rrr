@@ -12,6 +12,11 @@ on:
       - "scripts/update.py"
       - ".github/workflows/update.yml"
   workflow_dispatch:
+    inputs:
+      alle_saisons:
+        description: "Vergangene Saisons neu berechnen"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -30,6 +35,8 @@ jobs:
           python-version: "3.12"
       - name: Daten abrufen
         run: python scripts/update.py
+        env:
+          ALLE_SAISONS: ${{ inputs.alle_saisons && '1' || '0' }}
       - name: Änderungen speichern
         run: |
           if [ -n "$(git status --porcelain data docs)" ]; then

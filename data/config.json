@@ -1,6 +1,13 @@
 {
-  "saison": "se-k00012026",
-  "saison_name": "2026/27",
   "liga_id": "695eab21d2e81b4fd8ed84ae",
-  "referenz_spieltag": 14
+  "aktuelle_saison": "se-k00012026",
+  "saisons": [
+    {"id": "se-k00012026", "name": "2026/27", "referenz_spieltag": 14},
+    {"id": "se-k00012025", "name": "2025/26", "referenz_spieltag": 15},
+    {"id": "se-k00012024", "name": "2024/25", "referenz_spieltag": 15},
+    {"id": "se-k00012023", "name": "2023/24", "referenz_spieltag": 15},
+    {"id": "se-k00012022", "name": "2022/23", "referenz_spieltag": 15},
+    {"id": "se-k00012021", "name": "2021/22", "referenz_spieltag": 15},
+    {"id": "se-k00012020", "name": "2020/21", "referenz_spieltag": 15}
+  ]
 }

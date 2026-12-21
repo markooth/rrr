@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Holt die Kicker-Daten der RRR-Teilnehmer und schreibt docs/data/rrr.json.
+"""Holt die Kicker-Daten der RRR-Teilnehmer und schreibt docs/data/saison-JJJJ.json.
 
 Ablauf:
 1. Aktuellste fertig ausgewertete Runde ermitteln.
 2. Liga-Mitglieder abrufen, neue Spieler in data/spieler.csv ergänzen.
 3. Für alle Teilnehmer (Liga + extra=ja) den Saisonverlauf holen.
 4. RAQ je Spieltag ab dem Referenzspieltag berechnen und als JSON speichern.
+5. Vergangene Saisons (laut data/config.json) einmalig berechnen.
+   Mit ALLE_SAISONS=1 werden sie neu berechnet.
 
 Nur Standardbibliothek, keine Zugangsdaten nötig.
 """
 import csv
 import json
+import os
 import sys
 import time
 import urllib.error
@@ -21,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "data" / "config.json"
 SPIELER = ROOT / "data" / "spieler.csv"
-OUT = ROOT / "docs" / "data" / "rrr.json"
+OUT_DIR = ROOT / "docs" / "data"
 
 API = "https://www.kicker-libero.de/api/ranking/v1"
 UA = "Mozilla/5.0 (RRR-Dashboard; +https://github.com/markooth/rrr)"
@@ -74,78 +77,50 @@ def save_spieler(rows):
         w.writerows(rows)
 
 
-def latest_round(cfg):
+def liga_tabelle(saison, liga_id, nr):
+    data = get_json(f"{API}/season-ranking/{saison}/{round_id(saison, nr)}/group/{liga_id}.json")
+    return data.get("entries") if data else None
+
+
+def latest_round(saison, liga_id):
     """Höchste Runde, für die die Liga-Tabelle bereits final ist."""
-    saison, liga = cfg["saison"], cfg["liga_id"]
     for nr in range(34, 0, -1):
-        data = get_json(f"{API}/season-ranking/{saison}/{round_id(saison, nr)}/group/{liga}.json")
-        if data and data.get("entries"):
-            return nr, data["entries"]
+        entries = liga_tabelle(saison, liga_id, nr)
+        if entries:
+            return nr, entries
     return None, []
 
 
-def main():
-    cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
-    saison, ref = cfg["saison"], int(cfg["referenz_spieltag"])
+def verlauf(saison, uid, bis):
+    data = get_json(f"{API}/opponent-ranking/{saison}/{uid}.json") or {}
+    rang, punkte, st_punkte = {}, {}, {}
+    for e in data.get("seasonEntries", []):
+        nr = round_nr(e["roundId"])
+        if nr <= bis:
+            rang[nr], punkte[nr] = e.get("rank"), e.get("score")
+    for e in data.get("roundEntries", []):
+        nr = round_nr(e["roundId"])
+        if nr <= bis:
+            st_punkte[nr] = e.get("score")
+    return rang, punkte, st_punkte
 
-    akt, liga_entries = latest_round(cfg)
-    if not akt:
-        print("Keine fertige Runde gefunden, Abbruch.")
-        return 1
-    print(f"Aktuellste fertige Runde: ST{akt}, Liga-Mitglieder: {len(liga_entries)}")
 
-    # Spielerliste pflegen
-    spieler = load_spieler()
-    by_id = {s["kicker_id"]: s for s in spieler}
-    liga_ids = set()
-    neu = []
-    for e in liga_entries:
-        uid, name = e["userId"], (e.get("name") or "").strip()
-        liga_ids.add(uid)
-        if uid not in by_id:
-            row = {"kicker_id": uid, "kicker_name": name, "forum_name": "", "extra": "nein"}
-            spieler.append(row)
-            by_id[uid] = row
-            neu.append(name)
-        elif name and by_id[uid]["kicker_name"] != name:
-            by_id[uid]["kicker_name"] = name
-    spieler.sort(key=lambda s: (s["forum_name"] or s["kicker_name"]).lower())
-    save_spieler(spieler)
-    if neu:
-        print("Neu in der Spielerliste (Forum-Name fehlt):", ", ".join(neu))
-
-    teilnehmer = [s for s in spieler if s["kicker_id"] in liga_ids or s["extra"].strip().lower() == "ja"]
-    print(f"Teilnehmer: {len(teilnehmer)}")
-
+def baue_saison(saison, ref, akt, teilnehmer):
+    """teilnehmer: Liste von dicts mit id, kicker_name, forum_name, liga, extra."""
     players = []
-    for s in teilnehmer:
-        uid = s["kicker_id"]
-        data = get_json(f"{API}/opponent-ranking/{saison}/{uid}.json") or {}
-        rang, punkte, st_punkte = {}, {}, {}
-        for e in data.get("seasonEntries", []):
-            nr = round_nr(e["roundId"])
-            if nr <= akt:
-                rang[nr], punkte[nr] = e.get("rank"), e.get("score")
-        for e in data.get("roundEntries", []):
-            nr = round_nr(e["roundId"])
-            if nr <= akt:
-                st_punkte[nr] = e.get("score")
+    for t in teilnehmer:
+        rang, punkte, st_punkte = verlauf(saison, t["id"], akt)
+        time.sleep(0.3)
+        if not rang:
+            continue  # in dieser Saison nicht aktiv
         ref_rank = rang.get(ref)
-        raqs = {nr: raq(ref_rank, rang.get(nr)) for nr in range(ref + 1, akt + 1)}
         players.append({
-            "id": uid,
-            "kicker_name": s["kicker_name"],
-            "forum_name": s["forum_name"] or None,
-            "liga": uid in liga_ids,
-            "extra": s["extra"].strip().lower() == "ja",
+            **t,
             "rang": {str(k): v for k, v in sorted(rang.items())},
             "punkte": {str(k): v for k, v in sorted(punkte.items())},
             "st_punkte": {str(k): v for k, v in sorted(st_punkte.items())},
-            "raq": {str(k): v for k, v in raqs.items()},
+            "raq": {str(nr): raq(ref_rank, rang.get(nr)) for nr in range(ref + 1, akt + 1)},
         })
-        time.sleep(0.3)
-
-    # RAQ-Platzierung je Spieltag (nur Spieler mit RAQ)
     for nr in range(ref + 1, akt + 1):
         key = str(nr)
         ranked = sorted((p for p in players if p["raq"].get(key) is not None), key=lambda p: -p["raq"][key])
@@ -153,26 +128,98 @@ def main():
             p.setdefault("pos", {})[key] = i
     for p in players:
         p.setdefault("pos", {})
+    players.sort(key=lambda p: (p["pos"].get(str(akt)) or 9999, (p["forum_name"] or p["kicker_name"]).lower()))
+    return players
 
-    out = {
-        "saison": cfg.get("saison_name", saison),
-        "saison_id": saison,
-        "liga_id": cfg["liga_id"],
-        "referenz_spieltag": ref,
-        "aktueller_spieltag": akt,
-        "spieler": sorted(players, key=lambda p: (p["pos"].get(str(akt)) or 9999, (p["forum_name"] or p["kicker_name"]).lower())),
-    }
 
-    # Nur schreiben, wenn sich inhaltlich etwas geändert hat
-    old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-    old_cmp = {k: v for k, v in old.items() if k != "aktualisiert"}
-    if old_cmp == out:
-        print("Keine Änderungen.")
-        return 0
+def schreibe(path, out):
+    """Schreibt nur, wenn sich inhaltlich etwas geändert hat."""
+    old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    if {k: v for k, v in old.items() if k != "aktualisiert"} == out:
+        print(f"{path.name}: keine Änderungen.")
+        return
     out["aktualisiert"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"Geschrieben: {OUT.relative_to(ROOT)}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"Geschrieben: {path.relative_to(ROOT)}")
+
+
+def datei(saison):
+    return OUT_DIR / f"saison-{saison[-4:]}.json"
+
+
+def main():
+    cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
+    liga_id, aktuell = cfg["liga_id"], cfg["aktuelle_saison"]
+    neu_berechnen = os.environ.get("ALLE_SAISONS") == "1"
+    spieler = load_spieler()
+    by_id = {s["kicker_id"]: s for s in spieler}
+
+    def eintrag(uid, name, in_liga):
+        s = by_id.get(uid)
+        return {
+            "id": uid,
+            "kicker_name": (s["kicker_name"] if s else name) or name,
+            "forum_name": (s["forum_name"] if s else "") or None,
+            "liga": in_liga,
+            "extra": bool(s) and s["extra"].strip().lower() == "ja",
+        }
+
+    index = []
+    for sz in cfg["saisons"]:
+        saison, ref, name = sz["id"], int(sz["referenz_spieltag"]), sz["name"]
+        ist_aktuell = saison == aktuell
+        path = datei(saison)
+        index.append({"id": saison, "name": name, "datei": f"data/{path.name}", "aktuell": ist_aktuell})
+        if not ist_aktuell and path.exists() and not neu_berechnen:
+            continue  # abgeschlossene Saison, schon berechnet
+
+        akt, liga_entries = latest_round(saison, liga_id)
+        if not akt:
+            # Liga-Tabelle nicht abrufbar (z. B. alte Saison): Spielstand über einen Teilnehmer ermitteln
+            akt, liga_entries = 34, []
+        print(f"{name}: Spieltag {akt}, Liga-Mitglieder {len(liga_entries)}")
+        liga_ids = {e["userId"]: (e.get("name") or "").strip() for e in liga_entries}
+
+        if ist_aktuell:
+            # Spielerliste pflegen: neue Liga-Mitglieder ergänzen, Kicker-Namen aktualisieren
+            neu = []
+            for uid, kname in liga_ids.items():
+                if uid not in by_id:
+                    row = {"kicker_id": uid, "kicker_name": kname, "forum_name": "", "extra": "nein"}
+                    spieler.append(row)
+                    by_id[uid] = row
+                    neu.append(kname)
+                elif kname and by_id[uid]["kicker_name"] != kname:
+                    by_id[uid]["kicker_name"] = kname
+            spieler.sort(key=lambda s: (s["forum_name"] or s["kicker_name"]).lower())
+            save_spieler(spieler)
+            if neu:
+                print("Neu in der Spielerliste (Forum-Name fehlt):", ", ".join(neu))
+            teilnehmer = [eintrag(s["kicker_id"], s["kicker_name"], s["kicker_id"] in liga_ids)
+                          for s in spieler
+                          if s["kicker_id"] in liga_ids or s["extra"].strip().lower() == "ja"]
+        else:
+            # Vergangene Saison: alle bekannten Spieler plus die damaligen Liga-Mitglieder
+            ids = list(dict.fromkeys(list(liga_ids) + [s["kicker_id"] for s in spieler]))
+            teilnehmer = [eintrag(uid, liga_ids.get(uid, ""), uid in liga_ids) for uid in ids]
+
+        players = baue_saison(saison, ref, akt, teilnehmer)
+        print(f"{name}: {len(players)} Spieler mit Daten")
+        schreibe(path, {
+            "saison": name,
+            "saison_id": saison,
+            "referenz_spieltag": ref,
+            "aktueller_spieltag": akt,
+            "abgeschlossen": akt == 34,
+            "spieler": players,
+        })
+
+    index_path = OUT_DIR / "index.json"
+    idx = {"liga_id": liga_id, "saisons": index}
+    old = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else None
+    if old != idx:
+        index_path.write_text(json.dumps(idx, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
 
 
