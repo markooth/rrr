@@ -89,11 +89,27 @@ async function render() {
     a.href = `#/${ziel}/${a.dataset.tab}`;
     a.classList.toggle("aktiv", a.dataset.tab === ansicht);
   });
+  zeigeTop3(d, rr);
   const el = $("#inhalt");
   if (ansicht === "verlauf") renderVerlauf(el, d, rr);
   else if (ansicht === "spieler") renderSpieler(el, d, rr, id);
   else if (ansicht === "namen") renderNamen(el, d);
   else renderRaq(el, d, rr);
+}
+
+/* Die drei Führenden fahren im Kopf */
+function fuehrende(d, rr) {
+  const akt = String(d.aktueller_spieltag), ref = String(d.referenz_spieltag);
+  const liste = d.spieler.filter(p => p.rang[ref] != null);
+  if (rr.length) return liste.filter(p => p.pos[akt] != null).sort((a, b) => a.pos[akt] - b.pos[akt]).slice(0, 3);
+  return liste.sort((a, b) => a.rang[ref] - b.rang[ref]).slice(0, 3);
+}
+function zeigeTop3(d, rr) {
+  const g = $("#top3");
+  if (!g) return;
+  const x = [640, 450, 260];
+  g.innerHTML = fuehrende(d, rr).map((p, i) =>
+    `<a href="#/${state.saison}/spieler/${esc(p.id)}"><title>Platz ${i + 1}: ${esc(anzeigeName(p))}</title><g transform="translate(${x[i]} 24)">${AUTO.svg(p.id, { name: anzeigeName(p), nummer: i + 1, flamme: i === 0, staub: true, klasse: "fahrt f" + i })}</g></a>`).reverse().join("");
 }
 
 function runden(d) {
@@ -348,6 +364,7 @@ function renderSpieler(el, d, rr, id) {
   const alleRunden = Object.keys(p.rang).map(Number).sort((a, b) => a - b);
   const bestRaq = rr.reduce((m, n) => { const v = p.raq[String(n)]; return v != null && (m == null || v > m.v) ? { v, n } : m; }, null);
   el.innerHTML = `<section class="karte">
+    <div class="spieler-garage">${AUTO.bild(p.id, { name: anzeigeName(p), nummer: p.pos[akt] ?? undefined, flamme: true })}</div>
     <div class="spieler-kopf">
       <h2>${esc(anzeigeName(p))}${p.liga ? "" : '<span class="badge">Extra</span>'}</h2>
       <a href="${esc(kickerLink(d, p))}" target="_blank" rel="noopener">Kicker-Profil öffnen ↗</a>
@@ -459,7 +476,7 @@ function teamHtml(d, p) {
   if (!k[akt] && !k[ref]) return "";
   const rundeWahl = k[akt] && k[ref] && akt !== ref
     ? `<div class="segment" role="group" aria-label="Spieltag"><button data-runde="${akt}" class="an">ST${akt}</button><button data-runde="${ref}">Start ST${ref}</button></div>` : "";
-  return `<section class="karte" id="team"><div class="spieler-kopf"><h3>Team</h3>${rundeWahl}</div>
+  return `<section class="karte team-karte" id="team"><div class="spieler-kopf"><h3>Team</h3>${rundeWahl}</div>
     <div id="team-inhalt">${teamRunde(d, p, k[akt] ? akt : ref)}</div>${wechselHtml(d, p)}</section>`;
 }
 function teamRunde(d, p, runde) {

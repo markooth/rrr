@@ -1,0 +1,136 @@
+"use strict";
+/* Prozedurale Rallyeautos: jedes Auto wird aus der Spieler-ID abgeleitet und bleibt damit immer gleich.
+   Lokales Koordinatensystem: ca. x -8 … 162, Boden bei y = 64. */
+
+const AUTO = (() => {
+  function hash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function rng(seed) {
+    let a = seed;
+    return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  const wahl = (r, liste) => liste[Math.floor(r() * liste.length)];
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const LACK = ["#f1f3f5", "#212529", "#e03131", "#1971c2", "#fcc419", "#f76707", "#2f9e44", "#0c8599", "#7048e8", "#adb5bd", "#e64980", "#1b2a4a", "#a5d8ff", "#8c1d18"];
+  const AKZENT = ["#f1f3f5", "#212529", "#e03131", "#1c7ed6", "#ffd43b", "#ff922b", "#40c057", "#15aabf", "#845ef7", "#f06595", "#74c0fc"];
+  const FELGE = ["#e9ecef", "#f2c14e", "#343a40", "#ced4da", "#ff922b"];
+
+  function hell(hex) {
+    const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  }
+
+  /* Karosserieformen */
+  const FORMEN = {
+    hatchback: {
+      body: "M5 56 L4 34 Q5 26 15 23 L31 20 L41 7 Q44 4 51 4 L85 4 Q92 4 97 9 L115 24 L141 29 Q152 31 154 38 L156 56 Z",
+      fenster: ["M45 8 L51 7 L71 7 L71 21 L35 21 Z", "M76 7 L85 7 Q90 7 94 11 L105 21 L76 21 Z"],
+      glanz: "M53 8 L59 8 L47 21 L41 21 Z",
+      raeder: [31, 130], r: 12.5, cy: 51.5,
+      fluegel: "M-4 8 L31 9 L30 15 L-2 14 Z", pfosten: "M9 26 L13 14 M21 25 L23 14",
+      hutze: "M57 4 L61 -1 L77 -1 L79 4 Z",
+      licht: [138, 31], name: [80, 36], band: 40, front: 154, heck: 5,
+    },
+    coupe: {
+      body: "M2 56 L2 38 Q3 30 14 28 L40 24 L58 12 Q62 10 70 10 L92 10 Q100 10 106 14 L122 26 L148 30 Q157 32 158 40 L158 56 Z",
+      fenster: ["M60 14 L68 13 L84 13 L84 25 L46 25 Z", "M89 13 L98 13 Q102 13 106 16 L116 25 L89 25 Z"],
+      glanz: "M68 14 L73 14 L60 25 L55 25 Z",
+      raeder: [30, 131], r: 13, cy: 51,
+      fluegel: "M-4 19 L24 20 L23 25 L-2 24 Z", pfosten: "M8 28 L9 24 M17 27 L17 24",
+      hutze: "M70 10 L73 6 L86 6 L88 10 Z",
+      licht: [140, 33], name: [80, 39], band: 43, front: 158, heck: 2,
+    },
+    raid: {
+      body: "M4 52 L3 22 Q4 14 12 13 L24 12 L32 0 Q34 -3 40 -3 L100 -3 Q106 -3 110 2 L122 16 L146 20 Q155 22 156 30 L157 52 Z",
+      fenster: ["M36 1 L40 0 L68 0 L68 14 L28 14 Z", "M73 0 L98 0 Q102 0 105 4 L114 14 L73 14 Z"],
+      glanz: "M42 1 L48 1 L36 14 L30 14 Z",
+      raeder: [32, 128], r: 16, cy: 48,
+      dachtraeger: true,
+      licht: [140, 22], name: [80, 30], band: 34, front: 157, heck: 3,
+    },
+    klassik: {
+      body: "M4 56 L4 26 L14 22 L34 20 L44 6 L96 6 L112 22 L148 26 Q155 27 156 34 L156 56 Z",
+      fenster: ["M47 10 L68 10 L68 21 L39 21 Z", "M73 10 L94 10 L106 21 L73 21 Z"],
+      glanz: "M52 10 L58 10 L48 21 L42 21 Z",
+      raeder: [32, 128], r: 13, cy: 51,
+      fluegel: "M-6 3 L34 5 L33 11 L-4 9 Z", pfosten: "M12 22 L14 10 M26 21 L27 10",
+      licht: [138, 28], name: [80, 35], band: 40, front: 156, heck: 4,
+    },
+  };
+  const FORM_NAMEN = Object.keys(FORMEN);
+
+  let zaehler = 0;
+
+  /* Erzeugt den SVG-Inhalt (eine <g>) eines Autos.
+     opt: { name, nummer, flamme, staub, klasse } */
+  function svg(id, opt = {}) {
+    const r = rng(hash(String(id)));
+    const formName = wahl(r, FORM_NAMEN);
+    const f = FORMEN[formName];
+    const lack = wahl(r, LACK);
+    const akzente = AKZENT.filter(c => Math.abs(hell(c) - hell(lack)) > 0.18);
+    const a1 = wahl(r, akzente);
+    const a2 = wahl(r, akzente.filter(c => c !== a1));
+    const felge = wahl(r, FELGE);
+    const muster = wahl(r, ["streifen", "schraeg", "zweifarbig", "pfeile", "dach"]);
+    const mitFluegel = f.fluegel && r() < 0.8;
+    const mitLicht = r() < 0.65;
+    const mitHutze = f.hutze && r() < 0.6;
+    const clip = `ka${(zaehler++).toString(36)}${hash(String(id)).toString(36)}`;
+    const ink = "#111";
+    const yb = f.band;
+    let liv = "";
+    if (muster === "streifen") liv = `<rect x="-10" y="${yb}" width="180" height="5" fill="${a1}"/><rect x="-10" y="${yb + 5}" width="180" height="3.5" fill="${a2}"/>`;
+    else if (muster === "schraeg") liv = `<path d="M-10 ${yb} L60 ${yb} L95 ${yb - 22} L118 ${yb - 22} L83 ${yb} L170 ${yb} L170 ${yb + 6} L-10 ${yb + 6} Z" fill="${a1}"/><rect x="-10" y="${yb + 6}" width="180" height="3" fill="${a2}"/>`;
+    else if (muster === "zweifarbig") liv = `<rect x="-10" y="${yb - 2}" width="180" height="30" fill="${a1}"/><rect x="-10" y="${yb - 4}" width="180" height="2.5" fill="${a2}"/>`;
+    else if (muster === "pfeile") liv = [0, 1, 2].map(i => `<path d="M${14 + i * 12} ${yb - 14} L${24 + i * 12} ${yb + 2} L${14 + i * 12} ${yb + 18} L${8 + i * 12} ${yb + 18} L${18 + i * 12} ${yb + 2} L${8 + i * 12} ${yb - 14} Z" fill="${i === 1 ? a2 : a1}"/>`).join("") + `<rect x="-10" y="${yb + 9}" width="180" height="3" fill="${a1}"/>`;
+    else liv = `<rect x="-10" y="-10" width="180" height="${yb - 18}" fill="${a1}"/><rect x="-10" y="${yb + 6}" width="180" height="3.5" fill="${a2}"/>`;
+
+    // Namensfarbe: gegen Lack (bzw. Zweifarb-Unterteil) kontrastieren
+    const grund = muster === "zweifarbig" ? a1 : lack;
+    const nameFarbe = hell(grund) > 0.55 ? "#111" : "#fff";
+    let name = String(opt.name || "");
+    if (name.length > 13) name = name.slice(0, 12) + "…";
+    const nameGroesse = name.length > 10 ? 10 : 11.5;
+
+    const rad = x => `<g class="rad"><circle cx="${x}" cy="${f.cy}" r="${f.r}" fill="${ink}"/><circle cx="${x}" cy="${f.cy}" r="${f.r * 0.58}" fill="${felge}"/><path d="M${x} ${f.cy - f.r * 0.55}v${f.r * 1.1}M${x - f.r * 0.55} ${f.cy}h${f.r * 1.1}" stroke="${ink}" stroke-width="1.4" opacity=".45"/><circle cx="${x}" cy="${f.cy}" r="2" fill="${ink}"/></g>`;
+    const kotfluegel = x => `<path d="M${x - f.r - 3} ${f.cy + 4} A${f.r + 4} ${f.r + 4} 0 0 1 ${x + f.r + 3} ${f.cy + 4}" fill="none" stroke="${ink}" stroke-width="4.5"/>`;
+    const [lx, ly] = f.licht;
+    const nr = opt.nummer != null ? `<circle cx="${f.raeder[1] - 4}" cy="${f.cy - f.r - 9}" r="6.5" fill="#fff" stroke="${ink}" stroke-width="1"/><text x="${f.raeder[1] - 4}" y="${f.cy - f.r - 5.8}" text-anchor="middle" class="auto-nr">${esc(opt.nummer)}</text>` : "";
+
+    return `<g class="wagen ${opt.klasse || ""}" data-form="${formName}">
+      <ellipse cx="80" cy="64.5" rx="${f.front / 2 + 4}" ry="3.2" fill="#000" opacity=".35"/>
+      ${opt.staub ? `<g class="staub" fill="#e6dccb" opacity=".35"><ellipse cx="-14" cy="58" rx="22" ry="6"/><ellipse cx="-40" cy="56" rx="15" ry="4.5"/></g><g fill="#b79f7c" opacity=".9"><path d="M-6 60l5-3 3 4-4 3z"/><path d="M-20 54l4-2 2 3-3 2z"/><path d="M-30 61l3-2 2 3-3 1z"/></g>` : ""}
+      ${opt.flamme ? `<path class="flamme" d="M${f.heck} 50 L${f.heck - 14} 47 L${f.heck - 8} 50 L${f.heck - 18} 52 L${f.heck} 53 Z" fill="#ff922b"/>` : ""}
+      ${mitFluegel ? `<path d="${f.pfosten}" stroke="${ink}" stroke-width="3"/><path d="${f.fluegel}" fill="${wahl(r, [ink, a1])}" stroke="${ink}" stroke-width="1.2"/>` : ""}
+      ${f.dachtraeger ? `<path d="M38 -3 L38 -7 M98 -3 L98 -7 M36 -7 L102 -7" stroke="${ink}" stroke-width="2"/>${[50, 62, 74, 86].map(x => `<circle cx="${x}" cy="-10" r="3.6" fill="#ffe066" stroke="${ink}" stroke-width="1"/>`).join("")}` : ""}
+      <clipPath id="${clip}"><path d="${f.body}"/></clipPath>
+      <path d="${f.body}" fill="${lack}"/>
+      <g clip-path="url(#${clip})">${liv}<rect x="-10" y="-10" width="180" height="80" fill="url(#autoGlanz)" opacity=".35"/></g>
+      <path d="${f.body}" fill="none" stroke="${ink}" stroke-width="1.7" stroke-linejoin="round"/>
+      ${f.fenster.map(p => `<path d="${p}" fill="#1b2a38"/>`).join("")}
+      <path d="${f.glanz}" fill="#fff" opacity=".25"/>
+      ${mitHutze ? `<path d="${f.hutze}" fill="${ink}"/>` : ""}
+      ${name ? `<text x="${f.name[0]}" y="${f.name[1]}" text-anchor="middle" class="auto-name" font-size="${nameGroesse}" fill="${nameFarbe}">${esc(name)}</text>` : ""}
+      ${mitLicht ? `<rect x="${lx}" y="${ly}" width="16" height="7" rx="2" fill="${ink}"/><circle cx="${lx + 4}" cy="${ly + 3.5}" r="2.5" fill="#ffe066"/><circle cx="${lx + 12}" cy="${ly + 3.5}" r="2.5" fill="#ffe066"/>`
+        : `<path d="M${f.front - 9} ${ly + 1} L${f.front - 1} ${ly + 2} L${f.front} ${ly + 6} L${f.front - 8} ${ly + 5} Z" fill="#ffe066" stroke="${ink}" stroke-width=".8"/>`}
+      ${f.raeder.map(kotfluegel).join("")}
+      <rect x="${f.raeder[0] + f.r + 4}" y="${f.cy - 2}" width="4" height="${64 - f.cy - 1}" fill="${a1}" stroke="${ink}" stroke-width=".8"/>
+      ${f.raeder.map(rad).join("")}
+      ${nr}
+    </g>`;
+  }
+
+  /* Gemeinsame Definitionen (einmal pro SVG nötig) */
+  const DEFS = `<linearGradient id="autoGlanz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>`;
+
+  /* Eigenständiges SVG, z. B. für die Spielerseite */
+  function bild(id, opt = {}) {
+    return `<svg class="auto-bild" viewBox="-30 -16 200 84" role="img" aria-label="Rallyeauto von ${esc(opt.name)}"><defs>${DEFS}</defs>${svg(id, opt)}</svg>`;
+  }
+  return { svg, bild, DEFS };
+})();

@@ -181,22 +181,44 @@ h3 { font-size: 22px; margin: 0 0 8px; }
 @keyframes huepfen { from { transform: translateY(0); } to { transform: translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) { .strecke .auto, .strecke .ball2 { animation: none; } }
 
-/* Spielfeld */
+/* Team im Stadion-Look des Kopfes */
+.team-karte {
+  background:
+    radial-gradient(ellipse 60% 80% at 10% -10%, rgba(255,255,255,.12), transparent 60%),
+    radial-gradient(ellipse 60% 80% at 90% -10%, rgba(255,255,255,.10), transparent 60%),
+    linear-gradient(170deg, #145a32 0%, #0e4426 55%, #0a3019 100%);
+  color: #fff; border-color: #0a0a0a; position: relative; overflow: hidden;
+}
+.team-karte h3 { color: #fff; }
+.team-karte .hinweis { color: #b2f2bb !important; }
+.team-karte .segment { border-color: rgba(255,255,255,.3); }
+.team-karte .segment button { background: rgba(0,0,0,.28); color: #d3f9d8; font-family: "Bebas Neue", Impact, sans-serif; font-size: 16px; letter-spacing: 1px; }
+.team-karte .segment button + button { border-left-color: rgba(255,255,255,.25); }
+.team-karte .segment button.an { background: #ffd43b; color: #111; }
 .spielfeld {
-  background: repeating-linear-gradient(0deg, #2f9e44 0 40px, #37b24d 40px 80px);
-  border: 3px solid #111; border-radius: 12px; padding: 14px 8px; display: flex; flex-direction: column; gap: 12px;
-  position: relative; box-shadow: 4px 4px 0 var(--ink);
+  background:
+    linear-gradient(rgba(255,255,255,.55), rgba(255,255,255,.55)) center / 100% 2px no-repeat,
+    repeating-linear-gradient(0deg, #1b6b3a 0 44px, #186235 44px 88px);
+  border: 2px solid rgba(255,255,255,.6); border-radius: 4px; padding: 16px 8px; display: flex; flex-direction: column; gap: 14px;
+  position: relative; box-shadow: inset 0 0 40px rgba(0,0,0,.35);
 }
-.spielfeld::before { content: ""; position: absolute; left: 50%; top: 50%; width: 90px; height: 90px; margin: -45px 0 0 -45px; border: 2px solid rgba(255,255,255,.6); border-radius: 50%; }
-.reihe { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; position: relative; }
+.spielfeld::before { content: ""; position: absolute; left: 50%; top: 50%; width: 90px; height: 90px; margin: -45px 0 0 -45px; border: 2px solid rgba(255,255,255,.55); border-radius: 50%; }
+.spielfeld::after { content: ""; position: absolute; left: 50%; bottom: -2px; width: 220px; margin-left: -110px; height: 54px; border: 2px solid rgba(255,255,255,.55); border-bottom: 0; }
+.reihe { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; position: relative; z-index: 1; }
 .trikot {
-  background: #fff; color: #111; border: 2px solid #111; border-radius: 10px; box-shadow: 2px 2px 0 #111;
-  width: 104px; padding: 4px 6px 5px; text-align: center; display: flex; flex-direction: column; position: relative;
+  background: rgba(8,28,16,.82); color: #fff; border: 1px solid rgba(255,255,255,.22); border-left: 3px solid #ffd43b; border-radius: 3px;
+  width: 108px; padding: 5px 7px 5px; text-align: left; display: flex; flex-direction: column; position: relative; box-shadow: 0 4px 10px rgba(0,0,0,.35);
 }
-.trikot .pkt { position: absolute; top: -10px; right: -8px; background: #ffd43b; border: 2px solid #111; border-radius: 999px; font-weight: 800; font-size: 12px; min-width: 26px; padding: 0 4px; }
+.trikot .pkt { position: absolute; top: -9px; right: -6px; background: #ffd43b; color: #111; border-radius: 2px; transform: skew(-10deg); font-family: "Bebas Neue", Impact, sans-serif; font-size: 16px; line-height: 1.15; min-width: 26px; padding: 0 5px; text-align: center; }
 .trikot .pkt.neg { background: #ff8787; }
-.trikot .nm { font-weight: 700; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trikot .nm { font-family: "Bebas Neue", Impact, sans-serif; font-size: 18px; letter-spacing: .5px; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .trikot .vn, .bank .vn, .wechsel .vn { font-size: 11px; color: #666; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.team-karte .vn { color: #8ce99a !important; }
+.team-karte .bank-sp { border-bottom-color: rgba(255,255,255,.14) !important; }
+.team-karte .bank-sp .pos { color: #111 !important; background: #ffd43b; border-radius: 2px; text-align: center; transform: skew(-10deg); }
+.team-karte .bank-sp b { font-family: "Bebas Neue", Impact, sans-serif; font-size: 17px; font-weight: 400; }
+.team-karte .wechsel.zu li::marker { color: #69db7c; }
+.team-karte .wechsel.ab li::marker { color: #ff8787; }
 .bank { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 4px 20px; font-size: 13px; }
 .bank-sp { display: flex; gap: 6px; align-items: baseline; border-bottom: 1px solid var(--line); padding: 3px 0; }
 .bank-sp b { margin-left: auto; font-variant-numeric: tabular-nums; }
@@ -204,8 +226,22 @@ h3 { font-size: 22px; margin: 0 0 8px; }
 .wechsel { margin: 0; padding-left: 18px; font-size: 13px; }
 .wechsel.zu li::marker { content: "▲ "; color: #2b8a3e; }
 .wechsel.ab li::marker { content: "▼ "; color: #c92a2a; }
-@media (max-width: 600px) { .trikot { width: 84px; } .trikot .nm { font-size: 11.5px; } }
+@media (max-width: 600px) { .trikot { width: 86px; } .trikot .nm { font-size: 15px; } }
 
-.strecke .flamme { transform-origin: 418px 80px; animation: flackern .12s steps(2) infinite alternate; }
+/* Prozedurale Autos */
+.auto-name { font-family: "Bebas Neue", Impact, sans-serif; letter-spacing: .6px; }
+.auto-nr { font-family: "Bebas Neue", Impact, sans-serif; font-size: 10px; fill: #111; }
+.strecke #top3 a { cursor: pointer; }
+.strecke .fahrt { animation: wackeln .18s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center bottom; }
+.strecke .fahrt.f1 { animation-duration: .21s; animation-delay: .07s; }
+.strecke .fahrt.f2 { animation-duration: .16s; animation-delay: .13s; }
+.flamme { transform-box: fill-box; transform-origin: right center; animation: flackern .12s steps(2) infinite alternate; }
 @keyframes flackern { from { transform: scaleX(1); opacity: 1; } to { transform: scaleX(.6); opacity: .7; } }
-@media (prefers-reduced-motion: reduce) { .strecke .flamme { animation: none; } }
+.spieler-garage {
+  float: right; width: min(300px, 45%); margin: -6px -6px 6px 12px; padding: 6px 8px 4px; border-radius: 8px;
+  background: linear-gradient(170deg, #145a32, #0a3019); border-bottom: 4px solid #2b2b2b;
+}
+.spieler-garage .wagen { animation: wackeln .2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center bottom; }
+.auto-bild { display: block; width: 100%; height: auto; }
+@media (max-width: 600px) { .spieler-garage { float: none; width: auto; margin: 0 0 10px; } }
+@media (prefers-reduced-motion: reduce) { .strecke .fahrt, .flamme, .spieler-garage .wagen { animation: none; } }
