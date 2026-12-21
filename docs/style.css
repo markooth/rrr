@@ -237,11 +237,17 @@ h3 { font-size: 22px; margin: 0 0 8px; }
 .strecke .fahrt.f2 { animation-duration: .16s; animation-delay: .13s; }
 .flamme { transform-box: fill-box; transform-origin: right center; animation: flackern .12s steps(2) infinite alternate; }
 @keyframes flackern { from { transform: scaleX(1); opacity: 1; } to { transform: scaleX(.6); opacity: .7; } }
-.spieler-garage {
-  float: right; width: min(300px, 45%); margin: -6px -6px 6px 12px; padding: 6px 8px 4px; border-radius: 8px;
+.spieler-garage-box { float: right; width: min(300px, 45%); margin: -6px -6px 6px 12px; }
+.spieler-garage { padding: 6px 8px 4px; border-radius: 8px;
   background: linear-gradient(170deg, #145a32, #0a3019); border-bottom: 4px solid #2b2b2b;
 }
 .spieler-garage .wagen { animation: wackeln .2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center bottom; }
 .auto-bild { display: block; width: 100%; height: auto; }
-@media (max-width: 600px) { .spieler-garage { float: none; width: auto; margin: 0 0 10px; } }
+.garage-knoepfe { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.garage-knoepfe button { font: 15px/1 "Bebas Neue", Impact, sans-serif; letter-spacing: .8px; padding: 6px 9px 4px; border: 0; border-radius: 3px; transform: skew(-10deg); cursor: pointer; background: #145a32; color: #fff; }
+.garage-knoepfe #auto-neu { background: #ffd43b; color: #111; }
+.garage-knoepfe button:hover { filter: brightness(1.1); }
+.garage-info { font-size: 12px; color: var(--text-2); margin-top: 6px; }
+.garage-info code { font-size: 11px; word-break: break-all; }
+@media (max-width: 600px) { .spieler-garage-box { float: none; width: auto; margin: 0 0 10px; } }
 @media (prefers-reduced-motion: reduce) { .strecke .fahrt, .flamme, .spieler-garage .wagen { animation: none; } }

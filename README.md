@@ -20,3 +20,11 @@ eine Verschlechterung wird als negativer Kehrwert gezeigt (Rang verdoppelt = −
 - **Neue Saison / anderer Referenzspieltag:** `data/config.json` anpassen.
 - **Vergangene Saisons neu berechnen:** unter *Actions → Kicker-Daten aktualisieren → Run workflow*
   den Haken „Vergangene Saisons neu berechnen“ setzen.
+
+## Autos
+
+Jeder Spieler bekommt ein prozedural erzeugtes, einmaliges Rallyeauto (`docs/auto.js`).
+Bis zum Rückrundenstart kann jeder auf seiner Spielerseite mit „Neues Auto“ andere Wagen
+durchprobieren und mit „Dieses nehmen“ eine Zeile wie `RRR-Auto: name (id) = Wagen 7` kopieren.
+Die Wagennummer wird in `data/spieler.csv` in der Spalte `auto` eingetragen (leer = Grundauto).
+Nach dem Rückrundenstart verschwindet der Knopf.

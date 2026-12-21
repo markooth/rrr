@@ -67,8 +67,9 @@ const AUTO = (() => {
 
   /* Erzeugt den SVG-Inhalt (eine <g>) eines Autos.
      opt: { name, nummer, flamme, staub, klasse } */
-  function svg(id, opt = {}) {
-    const r = rng(hash(String(id)));
+  /* Merkmale eines Autos aus ID und Variante (0 = Grundauto) */
+  function merkmale(id, variante = 0) {
+    const r = rng(hash(String(id) + (variante ? ":" + variante : "")));
     const formName = wahl(r, FORM_NAMEN);
     const f = FORMEN[formName];
     const lack = wahl(r, LACK);
@@ -80,6 +81,37 @@ const AUTO = (() => {
     const mitFluegel = f.fluegel && r() < 0.8;
     const mitLicht = r() < 0.65;
     const mitHutze = f.hutze && r() < 0.6;
+    const fluegelFarbe = wahl(r, ["#111", a1]);
+    return { formName, f, lack, a1, a2, felge, muster, mitFluegel, mitLicht, mitHutze, fluegelFarbe,
+      schluessel: [formName, lack, muster, a1].join("|") };
+  }
+
+  /* Vergibt jedem Spieler ein einmaliges Auto. wunsch: {id: Variante}.
+     Reihenfolge nach ID, damit alle Browser dasselbe Ergebnis bekommen. */
+  function verteile(ids, wunsch = {}) {
+    const belegt = new Set(), ergebnis = {};
+    // erst die ausdrücklich gewählten Autos, dann der Rest
+    const sortiert = [...new Set(ids)].sort((a, b) => (wunsch[b] != null) - (wunsch[a] != null) || (a < b ? -1 : a > b ? 1 : 0));
+    for (const id of sortiert) {
+      let v = Number(wunsch[id]) || 0;
+      while (belegt.has(merkmale(id, v).schluessel)) v++;
+      belegt.add(merkmale(id, v).schluessel);
+      ergebnis[id] = v;
+    }
+    return ergebnis;
+  }
+  /* Nächste freie Variante für einen Spieler, ohne die Autos der anderen zu doppeln */
+  function naechste(id, v, vergeben) {
+    const belegt = new Set(Object.entries(vergeben).filter(([k]) => k !== id).map(([k, w]) => merkmale(k, w).schluessel));
+    do { v++; } while (belegt.has(merkmale(id, v).schluessel));
+    return v;
+  }
+
+  /* Erzeugt den SVG-Inhalt (eine <g>) eines Autos.
+     opt: { name, nummer, flamme, staub, klasse, variante } */
+  function svg(id, opt = {}) {
+    const m = merkmale(id, opt.variante || 0);
+    const { formName, f, lack, a1, a2, felge, muster, mitFluegel, mitLicht, mitHutze } = m;
     const clip = `ka${(zaehler++).toString(36)}${hash(String(id)).toString(36)}`;
     const ink = "#111";
     const yb = f.band;
@@ -106,7 +138,7 @@ const AUTO = (() => {
       <ellipse cx="80" cy="64.5" rx="${f.front / 2 + 4}" ry="3.2" fill="#000" opacity=".35"/>
       ${opt.staub ? `<g class="staub" fill="#e6dccb" opacity=".35"><ellipse cx="-14" cy="58" rx="22" ry="6"/><ellipse cx="-40" cy="56" rx="15" ry="4.5"/></g><g fill="#b79f7c" opacity=".9"><path d="M-6 60l5-3 3 4-4 3z"/><path d="M-20 54l4-2 2 3-3 2z"/><path d="M-30 61l3-2 2 3-3 1z"/></g>` : ""}
       ${opt.flamme ? `<path class="flamme" d="M${f.heck} 50 L${f.heck - 14} 47 L${f.heck - 8} 50 L${f.heck - 18} 52 L${f.heck} 53 Z" fill="#ff922b"/>` : ""}
-      ${mitFluegel ? `<path d="${f.pfosten}" stroke="${ink}" stroke-width="3"/><path d="${f.fluegel}" fill="${wahl(r, [ink, a1])}" stroke="${ink}" stroke-width="1.2"/>` : ""}
+      ${mitFluegel ? `<path d="${f.pfosten}" stroke="${ink}" stroke-width="3"/><path d="${f.fluegel}" fill="${m.fluegelFarbe}" stroke="${ink}" stroke-width="1.2"/>` : ""}
       ${f.dachtraeger ? `<path d="M38 -3 L38 -7 M98 -3 L98 -7 M36 -7 L102 -7" stroke="${ink}" stroke-width="2"/>${[50, 62, 74, 86].map(x => `<circle cx="${x}" cy="-10" r="3.6" fill="#ffe066" stroke="${ink}" stroke-width="1"/>`).join("")}` : ""}
       <clipPath id="${clip}"><path d="${f.body}"/></clipPath>
       <path d="${f.body}" fill="${lack}"/>
@@ -132,5 +164,5 @@ const AUTO = (() => {
   function bild(id, opt = {}) {
     return `<svg class="auto-bild" viewBox="-30 -16 200 84" role="img" aria-label="Rallyeauto von ${esc(opt.name)}"><defs>${DEFS}</defs>${svg(id, opt)}</svg>`;
   }
-  return { svg, bild, DEFS };
+  return { svg, bild, DEFS, merkmale, verteile, naechste };
 })();

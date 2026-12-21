@@ -97,6 +97,25 @@ async function render() {
   else renderRaq(el, d, rr);
 }
 
+/* Autos: jedem Spieler ein einmaliges Auto (Variante), Vorschau nur im eigenen Browser */
+state.autos = {};
+state.vorschau = {};
+function autoVariante(id) {
+  if (state.vorschau[id] != null) return state.vorschau[id];
+  if (state.autos[id] == null) {
+    // Spieler ohne Eintrag in der Namensliste: nächste freie Variante
+    const belegt = new Set(Object.entries(state.autos).map(([k, v]) => AUTO.merkmale(k, v).schluessel));
+    let v = 0;
+    while (belegt.has(AUTO.merkmale(id, v).schluessel)) v++;
+    state.autos[id] = v;
+  }
+  return state.autos[id];
+}
+function autoWaehlbar(d, rr) {
+  const s = state.index.saisons.find(x => x.id === d.saison_id);
+  return !!(s && s.aktuell) && !rr.length;
+}
+
 /* Die drei Führenden fahren im Kopf */
 function fuehrende(d, rr) {
   const akt = String(d.aktueller_spieltag), ref = String(d.referenz_spieltag);
@@ -109,7 +128,7 @@ function zeigeTop3(d, rr) {
   if (!g) return;
   const x = [640, 450, 260];
   g.innerHTML = fuehrende(d, rr).map((p, i) =>
-    `<a href="#/${state.saison}/spieler/${esc(p.id)}"><title>Platz ${i + 1}: ${esc(anzeigeName(p))}</title><g transform="translate(${x[i]} 24)">${AUTO.svg(p.id, { name: anzeigeName(p), nummer: i + 1, flamme: i === 0, staub: true, klasse: "fahrt f" + i })}</g></a>`).reverse().join("");
+    `<a href="#/${state.saison}/spieler/${esc(p.id)}"><title>Platz ${i + 1}: ${esc(anzeigeName(p))}</title><g transform="translate(${x[i]} 24)">${AUTO.svg(p.id, { name: anzeigeName(p), nummer: i + 1, flamme: i === 0, staub: true, klasse: "fahrt f" + i, variante: autoVariante(p.id) })}</g></a>`).reverse().join("");
 }
 
 function runden(d) {
@@ -364,7 +383,14 @@ function renderSpieler(el, d, rr, id) {
   const alleRunden = Object.keys(p.rang).map(Number).sort((a, b) => a - b);
   const bestRaq = rr.reduce((m, n) => { const v = p.raq[String(n)]; return v != null && (m == null || v > m.v) ? { v, n } : m; }, null);
   el.innerHTML = `<section class="karte">
-    <div class="spieler-garage">${AUTO.bild(p.id, { name: anzeigeName(p), nummer: p.pos[akt] ?? undefined, flamme: true })}</div>
+    <div class="spieler-garage-box">
+      <div class="spieler-garage" id="garage">${garageBild(p, akt)}</div>
+      ${autoWaehlbar(d, rr) ? `<div class="garage-knoepfe">
+        <button type="button" id="auto-neu" title="Erzeugt ein neues, einmaliges Auto. Wählbar bis zum Rückrundenstart.">↻ Neues Auto</button>
+        <button type="button" id="auto-zurueck" hidden>Zurück</button>
+        <button type="button" id="auto-nehmen" hidden>Dieses nehmen</button>
+      </div><div class="garage-info" id="garage-info"></div>` : ""}
+    </div>
     <div class="spieler-kopf">
       <h2>${esc(anzeigeName(p))}${p.liga ? "" : '<span class="badge">Extra</span>'}</h2>
       <a href="${esc(kickerLink(d, p))}" target="_blank" rel="noopener">Kicker-Profil öffnen ↗</a>
@@ -391,6 +417,7 @@ function renderSpieler(el, d, rr, id) {
       <td style="${raqStil(v)}">${n > ref ? raqText(v) : ""}</td><td>${p.pos[k] ?? ""}</td></tr>`; }).join("")}</tbody></table></div></section>`;
 
   bindeTeam(el, d, p);
+  bindeGarage(d, p, akt);
   linienDiagramm($("#d-rang"), alleRunden.map(n => ({ x: n, y: p.rang[String(n)] })), { log: true, invertiert: true, ref, format: zahl, titel: "Gesamtrang" });
   balkenDiagramm($("#d-punkte"), alleRunden.map(n => ({ x: n, y: p.st_punkte[String(n)] })).filter(v => v.y != null), { ref });
 }
@@ -466,6 +493,33 @@ function balkenDiagramm(box, punkte, opt) {
 /* ---------- Team / Kader ---------- */
 const POS_REIHE = { GOALKEEPER: 0, DEFENDER: 1, MIDFIELDER: 2, FORWARD: 3 };
 const POS_KURZ = { GOALKEEPER: "TW", DEFENDER: "AB", MIDFIELDER: "MF", FORWARD: "ST" };
+function garageBild(p, akt) {
+  return AUTO.bild(p.id, { name: anzeigeName(p), nummer: p.pos[akt] ?? undefined, flamme: true, variante: autoVariante(p.id) });
+}
+function bindeGarage(d, p, akt) {
+  const neu = $("#auto-neu");
+  if (!neu) return;
+  const zurueck = $("#auto-zurueck"), nehmen = $("#auto-nehmen"), info = $("#garage-info");
+  const zeige = () => {
+    $("#garage").innerHTML = garageBild(p, akt);
+    const anders = state.vorschau[p.id] != null && state.vorschau[p.id] !== state.autos[p.id];
+    zurueck.hidden = nehmen.hidden = !anders;
+    info.textContent = anders ? `Vorschau: Wagen ${state.vorschau[p.id]}. Gefällt er dir? Dann „Dieses nehmen“.` : "";
+    zeigeTop3(d, runden(d));
+  };
+  neu.addEventListener("click", () => {
+    const alle = { ...state.autos };
+    state.vorschau[p.id] = AUTO.naechste(p.id, autoVariante(p.id), alle);
+    zeige();
+  });
+  zurueck.addEventListener("click", () => { delete state.vorschau[p.id]; zeige(); });
+  nehmen.addEventListener("click", async () => {
+    const text = `RRR-Auto: ${anzeigeName(p)} (${p.id}) = Wagen ${state.vorschau[p.id]}`;
+    try { await navigator.clipboard.writeText(text); info.innerHTML = `Kopiert! Schick diese Zeile an moorhead (PN im Forum), dann wird dein Auto für alle gespeichert:<br><code>${esc(text)}</code>`; }
+    catch (e) { info.innerHTML = `Schick diese Zeile an moorhead (PN im Forum), dann wird dein Auto für alle gespeichert:<br><code>${esc(text)}</code>`; }
+  });
+}
+
 function fussballer(d, id) {
   const f = (d.fussballer || {})[id];
   return f ? { name: f[0], verein: f[1], pos: f[2] } : { name: id, verein: "", pos: "" };
@@ -534,6 +588,8 @@ function renderNamen(el, d) {
   try {
     const r = await fetch("data/index.json?v=" + Date.now().toString().slice(0, -5));
     state.index = await r.json();
+    const wunsch = state.index.autos || {};
+    state.autos = AUTO.verteile(Object.keys(wunsch), wunsch);
   } catch (e) {
     $("#inhalt").innerHTML = '<p class="hinweis">Daten konnten nicht geladen werden.</p>';
     return;

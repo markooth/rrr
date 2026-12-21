@@ -67,12 +67,16 @@ def raq(ref_rank, rank):
 
 def load_spieler():
     with SPIELER.open(encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f))
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        r.setdefault("auto", "")
+        r["auto"] = r.get("auto") or ""
+    return rows
 
 
 def save_spieler(rows):
     with SPIELER.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["kicker_id", "kicker_name", "forum_name", "extra"], lineterminator="\n")
+        w = csv.DictWriter(f, fieldnames=["kicker_id", "kicker_name", "forum_name", "extra", "auto"], restval="", lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
 
@@ -220,7 +224,7 @@ def main():
             neu = []
             for uid, kname in liga_ids.items():
                 if uid not in by_id:
-                    row = {"kicker_id": uid, "kicker_name": kname, "forum_name": "", "extra": "nein"}
+                    row = {"kicker_id": uid, "kicker_name": kname, "forum_name": "", "extra": "nein", "auto": ""}
                     spieler.append(row)
                     by_id[uid] = row
                     neu.append(kname)
@@ -254,7 +258,9 @@ def main():
         })
 
     index_path = OUT_DIR / "index.json"
-    idx = {"liga_id": liga_id, "saisons": index}
+    # Autowahl der Spieler (Spalte "auto" = Variante; leer = Grundauto)
+    autos = {s["kicker_id"]: int(s["auto"]) if str(s.get("auto") or "").strip().isdigit() else 0 for s in spieler}
+    idx = {"liga_id": liga_id, "saisons": index, "autos": autos}
     old = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else None
     if old != idx:
         index_path.write_text(json.dumps(idx, ensure_ascii=False, indent=1), encoding="utf-8")

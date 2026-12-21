@@ -1,63 +1,63 @@
-kicker_id,kicker_name,forum_name,extra
-5f48d3a407fda652fc3fd9d1,19Paul96,19Paul96,nein
-5f48cf8f07fda652fc3f6b65,Dominik Zimmer,alemao82,nein
-5f48d8784b9b885cbedc3160,Armin_Duck,Armin_Duck,nein
-5f48cf104b9b885cbed93e0f,Benni007,Benni007,nein
-5f48d32207fda652fc3f9c04,Torben Westermann,Boeser_Wolf,nein
-5f48dc0b4b9b885cbedd9df7,Robert Faußner,brob,ja
-627d59edb6c8d82028360933,Brudi_Völler (Manager United),Brudi_Voeller,ja
-5f48d38107fda652fc3fc8da,Guido Schlemper,Chancentodinho,nein
-5f48dbdc4b9b885cbedd84a7,Steve Hoher Adler,ChrisDangerous,nein
-5f48ceff4b9b885cbed9367c,Lutz Westermann,Der Lutz,nein
-5f48dbdc4b9b885cbedd84ea,Kevin Meinel,DorKev,ja
-5f9aab81c5f34e449a1d7010,Gerhard Stadler,Einfach,nein
-5f48da9e4b9b885cbedd3cea,Alex,false10,ja
-5f50c98d1a9a885b3b358eb5,André Lang,fcahne,nein
-65db47f2219ff333ea1bf1cb,Kleeblatt,Frau J,ja
-5f48cf0c07fda652fc3f2f67,Jörg Sonneck,Garnet,ja
-5f48dc1e4b9b885cbedda895,Glocke,glocke,nein
-5f48cfd407fda652fc3f8c45,Hansimatz Treter,Hansi,ja
-5f636a4b1da839062c77300a,Janba,Hateyke,nein
-5f48d3cb07fda652fc3fec14,Florian S.,Heinzvomstein,nein
-5f48dca24b9b885cbeddef3c,Georg Honold,hittmar_otzfeld,nein
-5f48dbb34b9b885cbedd7030,Stephan G.,Ibrakadabra,nein
-5f48d35c4b9b885cbed9e43d,Andreas von Döllen,IjonT,nein
-5f48d3724b9b885cbed9ed3c,Jens Kowalleck,j.ko,nein
-5f48ceea4b9b885cbed92c6a,Jakob Drechsler,Jakob Drechsler,ja
-5f48cf954b9b885cbed974b0,Jan,Jan,ja
-5f48d32f07fda652fc3fa1e1,Klaus Hulha,Kaot50,nein
-5f48d93f4b9b885cbedc8323,Kick_Off,Kick_Off,nein
-5f48edaf07fda652fc403870,Florian Kalkbrenner,Kicker-Krone,nein
-5f48d3644b9b885cbed9e771,Manfred Fürst,Manfred Fürst,ja
-5f48cfb14b9b885cbed980d1,Thomas Becker,Mango#5,ja
-5f48daac4b9b885cbedd4495,Markus Krämer,Markus Krämer,ja
-5f48dc884b9b885cbedde158,Marco Malitius,marmal,nein
-64cced3d7fe1cd2de4777997,matzesheeesh,matzesheeesh,nein
-5f48dca04b9b885cbeddee66,Marcus Ebner,McEbi,nein
-5f575103a4c3633b4f13285c,marcone77,McGi87,nein
-5f48ced44b9b885cbed9210b,Gerhard M.,micki2,nein
-5f48d35b07fda652fc3fb6e9,Michael Schollweck,mik_muc,nein
-5f48cf954b9b885cbed9748a,1.FC St.Dattelhain (Markus),moorhead,nein
-5f48d8f04b9b885cbedc5902,Mr. Bundesliga (manager united),Mr. Bundesliga (manager united),ja
-5f48dcdc4b9b885cbede0daf,Lukas Benz,Mr. Outlier,nein
-5f49024e4b9b885cbedf5c1e,NoLimitFan112,NoLimitFan112,nein
-5f48dbe34b9b885cbedd88a7,Florian Angerer,NoSu,ja
-5f48d34d4b9b885cbed9dd9a,Parker,Parker1887,nein
-5f48cf6907fda652fc3f58d2,Eckard Löser,pinguin61,ja
-5f48d3aa4b9b885cbeda0595,Thomas D.,PizzaPasta,ja
-5f48cf0c4b9b885cbed93c41,ChristophL,Rabbadabamm,nein
-5f48d99c4b9b885cbedcb471,Philippe C.,Relax,nein
-5f48d9ac4b9b885cbedcbd2b,Rene Bergmann,Rene Bergmann,nein
-5f48cef307fda652fc3f2380,Sascha Günther,sasguen,ja
-5f48d37f07fda652fc3fc828,SC Aufsteiger 09,SC Aufsteiger 09,ja
-5f48cf6607fda652fc3f57c5,Sebaldus,Sebaldus,ja
-5f48da714b9b885cbedd24b2,Snoopy,Snoopy,nein
-5f48dbe14b9b885cbedd877f,Heiko Thiele,student a.d.,nein
-610d421391e9a17d14060ce7,Welcome,Sunx,ja
-5f48d7cf4b9b885cbedbd9ca,Supergrobi,Supergrobi,ja
-5f48da9c4b9b885cbedd3b8d,Sutti,Sutti,ja
-5f48d53a4b9b885cbedaad3a,Sebastian,Tastentoelpel,nein
-5f48cf9507fda652fc3f6e0c,Union Raika Matrei,Thilo,ja
-5f490ed207fda652fc41d62d,Trüff El,Trüff El,ja
-5f48cf314b9b885cbed94b98,Holger Menke,Tyrion,ja
-5f48cef707fda652fc3f251f,Valhalla,Valhalla,ja
+kicker_id,kicker_name,forum_name,extra,auto
+5f48d3a407fda652fc3fd9d1,19Paul96,19Paul96,nein,
+5f48cf8f07fda652fc3f6b65,Dominik Zimmer,alemao82,nein,
+5f48d8784b9b885cbedc3160,Armin_Duck,Armin_Duck,nein,
+5f48cf104b9b885cbed93e0f,Benni007,Benni007,nein,
+5f48d32207fda652fc3f9c04,Torben Westermann,Boeser_Wolf,nein,
+5f48dc0b4b9b885cbedd9df7,Robert Faußner,brob,ja,
+627d59edb6c8d82028360933,Brudi_Völler (Manager United),Brudi_Voeller,ja,
+5f48d38107fda652fc3fc8da,Guido Schlemper,Chancentodinho,nein,
+5f48dbdc4b9b885cbedd84a7,Steve Hoher Adler,ChrisDangerous,nein,
+5f48ceff4b9b885cbed9367c,Lutz Westermann,Der Lutz,nein,
+5f48dbdc4b9b885cbedd84ea,Kevin Meinel,DorKev,ja,
+5f9aab81c5f34e449a1d7010,Gerhard Stadler,Einfach,nein,
+5f48da9e4b9b885cbedd3cea,Alex,false10,ja,
+5f50c98d1a9a885b3b358eb5,André Lang,fcahne,nein,
+65db47f2219ff333ea1bf1cb,Kleeblatt,Frau J,ja,
+5f48cf0c07fda652fc3f2f67,Jörg Sonneck,Garnet,ja,
+5f48dc1e4b9b885cbedda895,Glocke,glocke,nein,
+5f48cfd407fda652fc3f8c45,Hansimatz Treter,Hansi,ja,
+5f636a4b1da839062c77300a,Janba,Hateyke,nein,
+5f48d3cb07fda652fc3fec14,Florian S.,Heinzvomstein,nein,
+5f48dca24b9b885cbeddef3c,Georg Honold,hittmar_otzfeld,nein,
+5f48dbb34b9b885cbedd7030,Stephan G.,Ibrakadabra,nein,
+5f48d35c4b9b885cbed9e43d,Andreas von Döllen,IjonT,nein,
+5f48d3724b9b885cbed9ed3c,Jens Kowalleck,j.ko,nein,
+5f48ceea4b9b885cbed92c6a,Jakob Drechsler,Jakob Drechsler,ja,
+5f48cf954b9b885cbed974b0,Jan,Jan,ja,
+5f48d32f07fda652fc3fa1e1,Klaus Hulha,Kaot50,nein,
+5f48d93f4b9b885cbedc8323,Kick_Off,Kick_Off,nein,
+5f48edaf07fda652fc403870,Florian Kalkbrenner,Kicker-Krone,nein,
+5f48d3644b9b885cbed9e771,Manfred Fürst,Manfred Fürst,ja,
+5f48cfb14b9b885cbed980d1,Thomas Becker,Mango#5,ja,
+5f48daac4b9b885cbedd4495,Markus Krämer,Markus Krämer,ja,
+5f48dc884b9b885cbedde158,Marco Malitius,marmal,nein,
+64cced3d7fe1cd2de4777997,matzesheeesh,matzesheeesh,nein,
+5f48dca04b9b885cbeddee66,Marcus Ebner,McEbi,nein,
+5f575103a4c3633b4f13285c,marcone77,McGi87,nein,
+5f48ced44b9b885cbed9210b,Gerhard M.,micki2,nein,
+5f48d35b07fda652fc3fb6e9,Michael Schollweck,mik_muc,nein,
+5f48cf954b9b885cbed9748a,1.FC St.Dattelhain (Markus),moorhead,nein,
+5f48d8f04b9b885cbedc5902,Mr. Bundesliga (manager united),Mr. Bundesliga (manager united),ja,
+5f48dcdc4b9b885cbede0daf,Lukas Benz,Mr. Outlier,nein,
+5f49024e4b9b885cbedf5c1e,NoLimitFan112,NoLimitFan112,nein,
+5f48dbe34b9b885cbedd88a7,Florian Angerer,NoSu,ja,
+5f48d34d4b9b885cbed9dd9a,Parker,Parker1887,nein,
+5f48cf6907fda652fc3f58d2,Eckard Löser,pinguin61,ja,
+5f48d3aa4b9b885cbeda0595,Thomas D.,PizzaPasta,ja,
+5f48cf0c4b9b885cbed93c41,ChristophL,Rabbadabamm,nein,
+5f48d99c4b9b885cbedcb471,Philippe C.,Relax,nein,
+5f48d9ac4b9b885cbedcbd2b,Rene Bergmann,Rene Bergmann,nein,
+5f48cef307fda652fc3f2380,Sascha Günther,sasguen,ja,
+5f48d37f07fda652fc3fc828,SC Aufsteiger 09,SC Aufsteiger 09,ja,
+5f48cf6607fda652fc3f57c5,Sebaldus,Sebaldus,ja,
+5f48da714b9b885cbedd24b2,Snoopy,Snoopy,nein,
+5f48dbe14b9b885cbedd877f,Heiko Thiele,student a.d.,nein,
+610d421391e9a17d14060ce7,Welcome,Sunx,ja,
+5f48d7cf4b9b885cbedbd9ca,Supergrobi,Supergrobi,ja,
+5f48da9c4b9b885cbedd3b8d,Sutti,Sutti,ja,
+5f48d53a4b9b885cbedaad3a,Sebastian,Tastentoelpel,nein,
+5f48cf9507fda652fc3f6e0c,Union Raika Matrei,Thilo,ja,
+5f490ed207fda652fc41d62d,Trüff El,Trüff El,ja,
+5f48cf314b9b885cbed94b98,Holger Menke,Tyrion,ja,
+5f48cef707fda652fc3f251f,Valhalla,Valhalla,ja,
