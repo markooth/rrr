@@ -95,6 +95,7 @@ async function render() {
   else if (ansicht === "spieler") renderSpieler(el, d, rr, id);
   else if (ansicht === "namen") renderNamen(el, d);
   else if (ansicht === "ruhm") renderRuhm(el);
+  else if (ansicht === "allzeit") renderAllzeit(el);
   else renderRaq(el, d, rr);
 }
 
@@ -641,6 +642,57 @@ function renderRuhm(el) {
       ${jahre.map(j => { const e = alle.filter(r => r.jahr === j); return `<div class="chronik"><div class="chronik-jahr">${esc(e[0].saison)}</div><div class="chips">${e.map(r => `<a class="chip" href="#/${j}/spieler/${esc(r.id)}" style="text-decoration:none">${AUTO.mini(r.id, autoVariante(r.id))}${esc(r.name)} <b style="${raqStil(r.raq)};padding:0 4px;border-radius:3px">${raqText(r.raq)}</b></a>`).join("")}</div></div>`; }).join("")}
       <p class="hinweis" style="font-size:12px;margin-top:10px">Ausgewertet ab Saison 2020/21, berücksichtigt sind alle Spieler, deren Daten vorliegen.</p>
     </section>`;
+}
+
+/* ---------- All-Time-Ranking ---------- */
+const F1 = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
+const logPunkte = v => v == null ? 0 : Math.sign(v) * Math.log2(Math.abs(v));
+const punkteText = n => n.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+state.allzeit = { modus: "log", min: 1 };
+function renderAllzeit(el) {
+  const bilanz = state.index.bilanz || [], namen = state.index.namen || {};
+  const { modus, min } = state.allzeit;
+  const wert = r => modus === "log" ? logPunkte(r.raq) : (r.platz && r.platz <= 10 ? F1[r.platz - 1] : 0);
+  const pro = {};
+  bilanz.forEach(r => (pro[r.id] ||= { id: r.id, e: [] }).e.push(r));
+  let liste = Object.values(pro).map(g => {
+    const punkte = g.e.reduce((a, r) => a + wert(r), 0);
+    const best = g.e.reduce((m, r) => !m || r.raq > m.raq ? r : m, null);
+    return { ...g, name: namen[g.id] || g.id, n: g.e.length, punkte, schnitt: punkte / g.e.length, best,
+      siege: g.e.filter(r => r.platz === 1).length, podien: g.e.filter(r => r.platz && r.platz <= 3).length,
+      platzSchnitt: g.e.reduce((a, r) => a + (r.platz / r.feld), 0) / g.e.length };
+  }).filter(g => g.n >= min);
+  liste.sort((a, b) => b.punkte - a.punkte || b.best.raq - a.best.raq);
+  const jahre = [...new Set(bilanz.map(r => r.saison))].sort();
+  const seg = (gruppe, wert, text, an) => `<button data-${gruppe}="${wert}" class="${an ? "an" : ""}">${text}</button>`;
+  el.innerHTML = `<section class="karte">
+    <div class="spieler-kopf"><h2>All-Time-Ranking</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="segment" role="group" aria-label="Wertung">${seg("modus", "log", "Rallye-Punkte", modus === "log")}${seg("modus", "f1", "Platzierungspunkte", modus === "f1")}</div>
+        <div class="segment" role="group" aria-label="Mindestens">${seg("min", 1, "alle", min === 1)}${seg("min", 3, "ab 3 Saisons", min === 3)}</div>
+      </div></div>
+    <p class="hinweis" style="font-size:13px;margin:4px 0 12px">${modus === "log"
+      ? "Jede Saison zählt den Logarithmus des End-RAQ: RAQ 2 = 1 Punkt, 4 = 2, 10 = 3,3, 100 = 6,6. Ein negativer RAQ gibt Minuspunkte (−2 = −1). So zählt ein Ausreißer wie 107,9 doppelt so viel wie eine 10, aber nicht zehnmal so viel."
+      : "Jede Saison zählt die Platzierung in der RAQ-Wertung wie in der Formel 1: Platz 1 = 25, 2 = 18, 3 = 15, 4 = 12, 5 = 10, 6 = 8, 7 = 6, 8 = 4, 9 = 2, 10 = 1. Wie hoch der RAQ war, spielt keine Rolle."}
+      Gewertet sind die abgeschlossenen Saisons ${esc(jahre[0] || "")} bis ${esc(jahre[jahre.length - 1] || "")}.</p>
+    <div class="tabelle-rahmen"><table class="allzeit">
+      <thead><tr><th>#</th><th class="name">Name</th><th>Saisons</th><th>Punkte</th><th>Ø je Saison</th><th>Siege</th><th>Podien</th><th>Ø Platz</th><th>Bester RAQ</th>${jahre.map(j => `<th>${esc(j)}</th>`).join("")}</tr></thead>
+      <tbody>${liste.map((g, i) => `<tr class="${i < 3 ? "top" : ""}">
+        <td>${i < 3 ? `<span class="podest p${i + 1}">${i + 1}</span>` : i + 1}</td>
+        <td class="name"><a href="#/${state.saison}/spieler/${esc(g.id)}">${AUTO.mini(g.id, autoVariante(g.id))}${esc(g.name)}</a>${sterne(g.id)}</td>
+        <td>${g.n}</td>
+        <td><b>${modus === "log" ? punkteText(g.punkte) : zahl(g.punkte)}</b></td>
+        <td>${punkteText(g.schnitt)}</td>
+        <td>${g.siege || ""}</td>
+        <td>${g.podien || ""}</td>
+        <td title="im Schnitt im vordersten ${Math.round(g.platzSchnitt * 100)} % des Felds">${Math.round(g.platzSchnitt * 100)} %</td>
+        <td><span class="zelle-raq" style="${raqStil(g.best.raq)}">${raqText(g.best.raq)}</span> <span class="hinweis" style="font-size:11px">${esc(g.best.saison)}</span></td>
+        ${jahre.map(j => { const r = g.e.find(x => x.saison === j); return r ? `<td class="raq" style="${raqStil(r.raq)}" title="Platz ${r.platz} von ${r.feld}">${raqText(r.raq)}</td>` : '<td class="raq leer"></td>'; }).join("")}
+      </tr>`).join("")}</tbody></table></div>
+    <p class="erklaerung"><b>Ø Platz</b> durchschnittliche Platzierung relativ zur Feldgröße (10 % = im Schnitt im vordersten Zehntel) · Saisonspalten zeigen den End-RAQ, Mouseover den Platz.</p>
+  </section>`;
+  el.querySelectorAll("[data-modus]").forEach(b => b.addEventListener("click", () => { state.allzeit.modus = b.dataset.modus; renderAllzeit(el); }));
+  el.querySelectorAll("[data-min]").forEach(b => b.addEventListener("click", () => { state.allzeit.min = Number(b.dataset.min); renderAllzeit(el); }));
 }
 
 /* ---------- Start ---------- */

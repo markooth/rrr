@@ -291,3 +291,9 @@ tr.ruhm-trenner span { display: inline-block; margin-left: 6px; font: 15px/22px 
 .chronik { display: flex; gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .chronik-jahr { font: 22px/1 "Bebas Neue", Impact, sans-serif; min-width: 70px; }
 .chronik .chip { display: inline-flex; align-items: center; gap: 4px; }
+/* All-Time */
+.allzeit td, .allzeit th { text-align: right; }
+.allzeit td.name, .allzeit th.name { text-align: left; }
+.allzeit tr.top td { background: #fff9db; }
+.zelle-raq { padding: 0 5px; border-radius: 3px; }
+@media (prefers-color-scheme: dark) { .allzeit tr.top td { background: #3a3000; } }

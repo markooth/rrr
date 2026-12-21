@@ -200,7 +200,8 @@ def main():
             "kicker_name": (s["kicker_name"] if s else name) or name,
             "forum_name": (s["forum_name"] if s else "") or None,
             "liga": in_liga,
-            "extra": bool(s) and s["extra"].strip().lower() == "ja",
+            # Wer in der Liga ist, zählt immer als Liga-Spieler, auch wenn er zusätzlich auf der Extra-Liste steht
+            "extra": (not in_liga) and bool(s) and s["extra"].strip().lower() == "ja",
         }
 
     index = []
@@ -257,8 +258,8 @@ def main():
             "fussballer": fussballer,
         })
 
-    # Ruhmeshalle: RAQ >= 10 am Ende einer abgeschlossenen Saison
-    ruhm = []
+    # Bilanz aller abgeschlossenen Saisons (für Ruhmeshalle und All-Time-Ranking)
+    bilanz, namen = [], {}
     for sz in cfg["saisons"]:
         path = datei(sz["id"])
         if not path.exists():
@@ -267,19 +268,24 @@ def main():
         if not dd.get("abgeschlossen"):
             continue
         a = str(dd["aktueller_spieltag"])
+        feld = sum(1 for p in dd["spieler"] if p["pos"].get(a) is not None)
         for p in dd["spieler"]:
             v = p["raq"].get(a)
-            if v is not None and v >= 10:
-                s = by_id.get(p["id"])
-                ruhm.append({"id": p["id"], "name": (s and s["forum_name"]) or p["forum_name"] or p["kicker_name"],
-                             "saison": dd["saison"], "jahr": sz["id"][-4:], "raq": v, "platz": p["pos"].get(a),
-                             "start": p["rang"].get(str(dd["referenz_spieltag"])), "ende": p["rang"].get(a)})
+            if v is None:
+                continue
+            s = by_id.get(p["id"])
+            namen[p["id"]] = (s and s["forum_name"]) or p["forum_name"] or p["kicker_name"]
+            bilanz.append({"id": p["id"], "saison": dd["saison"], "jahr": sz["id"][-4:], "raq": v,
+                           "platz": p["pos"].get(a), "feld": feld,
+                           "start": p["rang"].get(str(dd["referenz_spieltag"])), "ende": p["rang"].get(a)})
+    bilanz.sort(key=lambda r: (r["jahr"], r["platz"] or 9999))
+    ruhm = [dict(r, name=namen[r["id"]]) for r in bilanz if r["raq"] >= 10]
     ruhm.sort(key=lambda r: (r["jahr"], -r["raq"]))
 
     index_path = OUT_DIR / "index.json"
     # Autowahl der Spieler (Spalte "auto" = Variante; leer = Grundauto)
     autos = {s["kicker_id"]: int(s["auto"]) if str(s.get("auto") or "").strip().isdigit() else 0 for s in spieler}
-    idx = {"liga_id": liga_id, "saisons": index, "autos": autos, "ruhm": ruhm}
+    idx = {"liga_id": liga_id, "saisons": index, "autos": autos, "ruhm": ruhm, "bilanz": bilanz, "namen": namen}
     old = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else None
     if old != idx:
         index_path.write_text(json.dumps(idx, ensure_ascii=False, indent=1), encoding="utf-8")
