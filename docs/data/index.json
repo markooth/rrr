@@ -1,0 +1,47 @@
+{
+ "liga_id": "695eab21d2e81b4fd8ed84ae",
+ "saisons": [
+  {
+   "id": "se-k00012026",
+   "name": "2026/27",
+   "datei": "data/saison-2026.json",
+   "aktuell": true
+  },
+  {
+   "id": "se-k00012025",
+   "name": "2025/26",
+   "datei": "data/saison-2025.json",
+   "aktuell": false
+  },
+  {
+   "id": "se-k00012024",
+   "name": "2024/25",
+   "datei": "data/saison-2024.json",
+   "aktuell": false
+  },
+  {
+   "id": "se-k00012023",
+   "name": "2023/24",
+   "datei": "data/saison-2023.json",
+   "aktuell": false
+  },
+  {
+   "id": "se-k00012022",
+   "name": "2022/23",
+   "datei": "data/saison-2022.json",
+   "aktuell": false
+  },
+  {
+   "id": "se-k00012021",
+   "name": "2021/22",
+   "datei": "data/saison-2021.json",
+   "aktuell": false
+  },
+  {
+   "id": "se-k00012020",
+   "name": "2020/21",
+   "datei": "data/saison-2020.json",
+   "aktuell": false
+  }
+ ]
+}
