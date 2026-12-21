@@ -1,4 +1,22 @@
 # RRR – Rückrunden-Rallye
 
 Dashboard für die Rückrunden-Auswertung (RAQ) der RRR-Liga im Kicker-Managerspiel.
-Im Aufbau.
+
+**RAQ** = Gesamtrang am Referenzspieltag ÷ aktueller Gesamtrang. Ab 1 ist es eine Verbesserung;
+eine Verschlechterung wird als negativer Kehrwert gezeigt (Rang verdoppelt = −2,00).
+
+## So funktioniert es
+
+- `scripts/update.py` holt die Daten über die öffentliche Kicker-Schnittstelle (ohne Login)
+  und schreibt sie nach `docs/data/`.
+- Der Workflow `.github/workflows/update.yml` läuft viermal täglich und speichert nur, wenn sich etwas geändert hat.
+- Die Seite in `docs/` wird über GitHub Pages ausgeliefert.
+
+## Pflege
+
+- **Forum-Namen nachtragen:** `data/spieler.csv` auf GitHub öffnen, Stift-Symbol, Namen in der Spalte
+  `forum_name` eintragen, speichern. Neue Liga-Mitglieder werden automatisch ergänzt.
+- **Extra-Spieler hinzufügen:** neue Zeile mit Kicker-ID und `extra` = `ja`.
+- **Neue Saison / anderer Referenzspieltag:** `data/config.json` anpassen.
+- **Vergangene Saisons neu berechnen:** unter *Actions → Kicker-Daten aktualisieren → Run workflow*
+  den Haken „Vergangene Saisons neu berechnen“ setzen.

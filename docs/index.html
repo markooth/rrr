@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RRR · Rückrunden-Rallye</title>
+<meta name="description" content="Rückrunden-Auswertung (RAQ) der RRR-Liga im Kicker-Managerspiel">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="kopf">
+  <div class="kopf-zeile">
+    <h1><span class="logo">RRR</span> Rückrunden-Rallye</h1>
+    <label class="saison-wahl">Saison
+      <select id="saison"></select>
+    </label>
+  </div>
+  <p class="stand" id="stand"></p>
+  <nav class="tabs" id="tabs">
+    <a href="#/raq" data-tab="raq">RAQ-Tabelle</a>
+    <a href="#/verlauf" data-tab="verlauf">Verlauf</a>
+    <a href="#/spieler" data-tab="spieler">Spieler</a>
+    <a href="#/namen" data-tab="namen">Namen</a>
+  </nav>
+</header>
+<main id="inhalt" aria-live="polite"><p class="hinweis">Lade Daten …</p></main>
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+<footer class="fuss">
+  <p>RAQ = Gesamtrang am Referenzspieltag ÷ aktueller Gesamtrang. Verbesserung ab 1,00; eine Verschlechterung wird als negativer Kehrwert gezeigt (Rang verdoppelt = −2,00).</p>
+  <p>Daten: kicker Managerspiel Interactive, automatisch abgerufen. <a href="https://github.com/markooth/rrr">Projekt auf GitHub</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

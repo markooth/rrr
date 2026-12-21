@@ -1,0 +1,471 @@
+"use strict";
+
+/* ---------- Hilfsfunktionen ---------- */
+const $ = (sel, el = document) => el.querySelector(sel);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const zahl = n => n == null ? "–" : Number(n).toLocaleString("de-DE");
+const raqText = v => v == null ? "–" : v.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const signed = n => n == null ? "" : n > 0 ? `+${zahl(n)}` : n < 0 ? `−${zahl(Math.abs(n))}` : "0";
+const klasse = n => n > 0 ? "plus" : n < 0 ? "minus" : "";
+const anzeigeName = p => p.forum_name || p.kicker_name;
+const SLOTS = ["--s1", "--s2", "--s3", "--s4", "--s5", "--s6", "--s7", "--s8"];
+const SVG = "http://www.w3.org/2000/svg";
+
+/* RAQ-Farbskala nach den bisherigen Stufen: 1,5 2 3 4 5 7 10 20 50 */
+const STUFEN = [1.5, 2, 3, 4, 5, 7, 10, 20, 50];
+const GRUEN_L = [90, 84, 77, 70, 62, 54, 46, 38, 30];
+const ROT_L = [92, 86, 80, 73, 66, 59, 52, 45, 38];
+function stufe(v) {
+  const a = Math.abs(v);
+  let s = 0;
+  for (let i = 0; i < STUFEN.length; i++) if (a >= STUFEN[i]) s = i + 1;
+  return s;
+}
+function raqStil(v) {
+  if (v == null) return "";
+  const s = stufe(v);
+  if (!s) return "";
+  if (v > 0) {
+    const weiss = s >= 5; // ab 5 weiße Schrift
+    return `background:hsl(130 48% ${GRUEN_L[s - 1]}%);color:${weiss ? "#fff" : "#10240f"}`;
+  }
+  const weiss = s >= 4; // Rot früher auf Weiß
+  return `background:hsl(0 62% ${ROT_L[s - 1]}%);color:${weiss ? "#fff" : "#2a0d0d"}`;
+}
+
+/* ---------- Zustand ---------- */
+const state = {
+  index: null,
+  cache: {},
+  saison: null,      // z. B. "2026"
+  data: null,
+  filter: "alle",    // alle | liga | extra
+  sort: { key: "pos", auf: true },
+  suche: "",
+  auswahl: null,     // Set mit ausgewählten Spieler-IDs im Verlauf
+};
+
+/* ---------- Routing: #/<jahr>/<ansicht>/<id> ---------- */
+function route() {
+  const teile = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  let [jahr, ansicht, id] = teile;
+  if (jahr && !/^\d{4}$/.test(jahr)) { id = ansicht; ansicht = jahr; jahr = null; }
+  return { jahr, ansicht: ansicht || "raq", id };
+}
+function gehe(ansicht, id) {
+  location.hash = `#/${state.saison}/${ansicht}${id ? "/" + id : ""}`;
+}
+
+async function ladeSaison(jahr) {
+  const eintrag = state.index.saisons.find(s => s.id.endsWith(jahr));
+  if (!eintrag) return null;
+  if (!state.cache[jahr]) {
+    const r = await fetch(eintrag.datei + "?v=" + Date.now().toString().slice(0, -5));
+    if (!r.ok) throw new Error("Daten nicht gefunden");
+    state.cache[jahr] = await r.json();
+  }
+  return state.cache[jahr];
+}
+
+async function render() {
+  const { jahr, ansicht, id } = route();
+  const aktuell = state.index.saisons.find(s => s.aktuell) || state.index.saisons[0];
+  const ziel = jahr || aktuell.id.slice(-4);
+  if (!jahr) { history.replaceState(null, "", `#/${ziel}/${ansicht}${id ? "/" + id : ""}`); }
+  if (state.saison !== ziel) {
+    state.saison = ziel;
+    state.auswahl = null;
+    $("#saison").value = ziel;
+    $("#inhalt").innerHTML = '<p class="hinweis">Lade Daten …</p>';
+    try { state.data = await ladeSaison(ziel); }
+    catch (e) { $("#inhalt").innerHTML = `<p class="hinweis">Für diese Saison liegen noch keine Daten vor.</p>`; return; }
+  }
+  const d = state.data;
+  const rr = runden(d);
+  $("#stand").textContent = `Saison ${d.saison} · Stand nach Spieltag ${d.aktueller_spieltag} · Referenz: Spieltag ${d.referenz_spieltag}` +
+    (d.aktualisiert ? ` · aktualisiert ${new Date(d.aktualisiert).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" })}` : "");
+  document.querySelectorAll("#tabs a").forEach(a => {
+    a.href = `#/${ziel}/${a.dataset.tab}`;
+    a.classList.toggle("aktiv", a.dataset.tab === ansicht);
+  });
+  const el = $("#inhalt");
+  if (ansicht === "verlauf") renderVerlauf(el, d, rr);
+  else if (ansicht === "spieler") renderSpieler(el, d, rr, id);
+  else if (ansicht === "namen") renderNamen(el, d);
+  else renderRaq(el, d, rr);
+}
+
+function runden(d) {
+  const r = [];
+  for (let n = d.referenz_spieltag + 1; n <= d.aktueller_spieltag; n++) r.push(n);
+  return r;
+}
+
+function gefiltert(d) {
+  const q = state.suche.trim().toLowerCase();
+  return d.spieler.filter(p =>
+    (state.filter === "alle" || (state.filter === "liga" ? p.liga : !p.liga)) &&
+    (!q || anzeigeName(p).toLowerCase().includes(q) || p.kicker_name.toLowerCase().includes(q)));
+}
+
+function werkzeuge(mitSuche = true) {
+  const f = state.filter;
+  return `<div class="werkzeuge">
+    <div class="segment" role="group" aria-label="Teilnehmer">
+      <button data-f="alle" class="${f === "alle" ? "an" : ""}">Alle</button>
+      <button data-f="liga" class="${f === "liga" ? "an" : ""}">RRR-Liga</button>
+      <button data-f="extra" class="${f === "extra" ? "an" : ""}">Extra-Spieler</button>
+    </div>
+    ${mitSuche ? `<input type="search" id="suche" placeholder="Name suchen" value="${esc(state.suche)}" aria-label="Name suchen">` : ""}
+  </div>`;
+}
+function bindeWerkzeuge(el, neu) {
+  el.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => { state.filter = b.dataset.f; neu(); }));
+  const s = $("#suche", el);
+  if (s) s.addEventListener("input", () => { state.suche = s.value; const pos = s.selectionStart; neu(); const s2 = $("#suche"); s2.focus(); s2.setSelectionRange(pos, pos); });
+}
+
+/* ---------- RAQ-Tabelle ---------- */
+function renderRaq(el, d, rr) {
+  const ref = d.referenz_spieltag, akt = d.aktueller_spieltag;
+  const letzte = rr.length ? String(akt) : null;
+  const vor = rr.length > 1 ? String(akt - 1) : null;
+  let zeilen = gefiltert(d).map(p => {
+    const pos = letzte ? p.pos[letzte] : null;
+    const posVor = vor ? p.pos[vor] : null;
+    const rang = p.rang[String(akt)], rangVor = p.rang[String(akt - 1)];
+    return {
+      p, pos,
+      posDelta: pos != null && posVor != null ? posVor - pos : null,
+      start: p.rang[String(ref)],
+      rang,
+      stDelta: rang != null && rangVor != null ? rangVor - rang : null,
+      raq: letzte ? p.raq[letzte] : null,
+    };
+  });
+  if (!rr.length) {
+    [...zeilen].sort((a, b) => (a.start ?? 1e9) - (b.start ?? 1e9)).forEach((z, i) => { if (z.start != null) z.pos = i + 1; });
+  }
+  const { key, auf } = state.sort;
+  const wert = z => key === "name" ? anzeigeName(z.p).toLowerCase() : key.startsWith("r") && /^r\d+$/.test(key) ? z.p.raq[key.slice(1)] : z[key];
+  zeilen.sort((a, b) => {
+    let x = wert(a), y = wert(b);
+    if (x == null && y == null) return 0;
+    if (x == null) return 1;
+    if (y == null) return -1;
+    const c = typeof x === "string" ? x.localeCompare(y, "de") : x - y;
+    return auf ? c : -c;
+  });
+  const th = (k, t, cls = "") => `<th data-k="${k}" class="${cls} ${key === k ? "sortiert" + (auf ? " auf" : "") : ""}">${t}</th>`;
+  const kopf = `<tr>${th("pos", "Pos", "fix1")}${th("posDelta", "+/-", "fix2")}${th("name", "Name", "name fix3")}
+    ${th("start", `Start ST${ref}`, "blau")}${rr.length ? th("rang", `ST${akt}`, "blau") : ""}${th("stDelta", "ST+/-", "blau2")}
+    ${rr.map(n => th("r" + n, `RAQ${n}`)).join("")}</tr>`;
+  const body = zeilen.map(z => `<tr>
+      <td class="fix1">${z.pos ?? "–"}</td>
+      <td class="fix2 ${klasse(z.posDelta)}">${z.posDelta == null ? "" : signed(z.posDelta)}</td>
+      <td class="name fix3" title="${esc(z.p.kicker_name)}"><a href="#/${state.saison}/spieler/${z.p.id}">${esc(anzeigeName(z.p))}</a>${z.p.liga ? "" : '<span class="badge">Extra</span>'}</td>
+      <td class="blau">${zahl(z.start)}</td>
+      ${rr.length ? `<td class="blau">${zahl(z.rang)}</td>` : ""}
+      <td class="blau2 ${klasse(z.stDelta)}">${z.stDelta == null ? "" : signed(z.stDelta)}</td>
+      ${rr.map(n => { const v = z.p.raq[String(n)]; return `<td class="raq ${v == null ? "leer" : ""}" style="${raqStil(v)}">${raqText(v)}</td>`; }).join("")}
+    </tr>`).join("");
+  const vorStart = !rr.length
+    ? `<p class="hinweis">Die Rückrunde beginnt nach Spieltag ${ref}. Die ersten RAQ-Werte erscheinen, sobald Spieltag ${ref + 1} ausgewertet ist. Bis dahin siehst du hier die Startränge.</p>` : "";
+  el.innerHTML = `<section class="karte">${werkzeuge()}${vorStart}
+    <div class="tabelle-rahmen"><table><thead>${kopf}</thead><tbody>${body}</tbody></table></div>
+    ${legende()}
+  </section>`;
+  bindeWerkzeuge(el, () => renderRaq(el, d, rr));
+  const rahmen = $(".tabelle-rahmen", el);
+  requestAnimationFrame(() => { rahmen.scrollLeft = rahmen.scrollWidth; }); // neuester Spieltag sichtbar
+  el.querySelectorAll("th[data-k]").forEach(h => h.addEventListener("click", () => {
+    const k = h.dataset.k;
+    state.sort = state.sort.key === k ? { key: k, auf: !state.sort.auf } : { key: k, auf: ["pos", "name", "start", "rang"].includes(k) };
+    renderRaq(el, d, rr);
+  }));
+}
+
+function legende() {
+  const pos = STUFEN.map(s => `<span style="${raqStil(s)}">≥ ${raqText(s).replace(",00", "")}</span>`).join("");
+  const neg = STUFEN.map(s => `<span style="${raqStil(-s)}">≤ −${raqText(s).replace(",00", "")}</span>`).join("");
+  return `<div class="legende">RAQ-Farben: ${pos}</div><div class="legende" style="margin-top:2px">&nbsp;${neg}</div>`;
+}
+
+/* ---------- Tooltip ---------- */
+const tip = () => $("#tooltip");
+function zeigeTip(html, ev) {
+  const t = tip();
+  t.innerHTML = html;
+  t.hidden = false;
+  const w = t.offsetWidth, h = t.offsetHeight;
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = ev.clientY - h - 14;
+  t.style.left = x + "px"; t.style.top = y + "px";
+}
+const versteckeTip = () => { tip().hidden = true; };
+
+function svgEl(name, attrs = {}, parent) {
+  const e = document.createElementNS(SVG, name);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function farbe(slot) { return getComputedStyle(document.documentElement).getPropertyValue(SLOTS[slot % SLOTS.length]).trim(); }
+
+/* ---------- Verlauf (Bump-Chart der RAQ-Positionen) ---------- */
+function renderVerlauf(el, d, rr) {
+  if (rr.length < 1) {
+    el.innerHTML = `<section class="karte"><p class="hinweis">Der Verlauf startet, sobald Spieltag ${d.referenz_spieltag + 1} ausgewertet ist.</p></section>`;
+    return;
+  }
+  const spieler = gefiltert(d).filter(p => rr.some(n => p.pos[String(n)] != null));
+  // Positionen innerhalb der gefilterten Gruppe neu durchzählen
+  const pos = {};
+  rr.forEach(n => {
+    const k = String(n);
+    spieler.filter(p => p.raq[k] != null).sort((a, b) => b.raq[k] - a.raq[k]).forEach((p, i) => { (pos[p.id] ||= {})[k] = i + 1; });
+  });
+  const letzte = String(rr[rr.length - 1]);
+  const sortiert = [...spieler].sort((a, b) => (pos[a.id]?.[letzte] ?? 999) - (pos[b.id]?.[letzte] ?? 999));
+  if (!state.auswahl) state.auswahl = new Set(sortiert.slice(0, 3).map(p => p.id));
+  const auswahl = [...state.auswahl].filter(id => spieler.some(p => p.id === id));
+  const slotVon = id => auswahl.indexOf(id);
+
+  el.innerHTML = `<section class="karte">${werkzeuge(false)}
+    <h3>RAQ-Platzierung je Spieltag</h3>
+    <p class="hinweis" style="margin:0 0 8px;font-size:13px">Linie berühren zeigt die Werte, Klick auf Linie oder Namen hebt Spieler hervor (bis zu 8).</p>
+    <div class="diagramm" id="bump"></div>
+    <div class="chips" id="chips"></div>
+  </section>`;
+  bindeWerkzeuge(el, () => renderVerlauf(el, d, rr));
+
+  const n = spieler.length;
+  const zeile = 15, oben = 28, unten = 30, links = 34, nameBreite = 240;
+  const schritt = Math.max(42, Math.min(90, 900 / Math.max(rr.length - 1, 1)));
+  const breite = links + schritt * Math.max(rr.length - 1, 1) + nameBreite;
+  const hoehe = oben + zeile * (n - 1) + unten;
+  const X = i => links + i * schritt;
+  const Y = p => oben + (p - 1) * zeile;
+  const svg = svgEl("svg", { width: breite, height: hoehe, viewBox: `0 0 ${breite} ${hoehe}`, role: "img", "aria-label": "Verlauf der RAQ-Platzierungen" });
+  $("#bump").appendChild(svg);
+
+  const ach = svgEl("g", { class: "achse" }, svg);
+  rr.forEach((r, i) => {
+    svgEl("line", { x1: X(i), x2: X(i), y1: oben - 8, y2: hoehe - unten + 8, class: "gitter" }, ach);
+    const t = svgEl("text", { x: X(i), y: 14, "text-anchor": "middle" }, ach); t.textContent = `ST${r}`;
+  });
+  [1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70].filter(p => p <= n).forEach(p => {
+    const t = svgEl("text", { x: links - 10, y: Y(p) + 4, "text-anchor": "end" }, ach); t.textContent = p;
+  });
+
+  const grau = getComputedStyle(document.documentElement).getPropertyValue("--grau-linie").trim();
+  const textFarbe = getComputedStyle(document.documentElement).getPropertyValue("--text").trim();
+  const text2 = getComputedStyle(document.documentElement).getPropertyValue("--text-2").trim();
+  const hinten = svgEl("g", {}, svg), vorne = svgEl("g", {}, svg), namen = svgEl("g", {}, svg);
+
+  const pfad = p => {
+    let dstr = "", offen = false;
+    rr.forEach((r, i) => {
+      const v = pos[p.id]?.[String(r)];
+      if (v == null) { offen = false; return; }
+      dstr += `${offen ? "L" : "M"}${X(i)} ${Y(v)}`; offen = true;
+    });
+    return dstr;
+  };
+  const tipHtml = (p, r) => {
+    const k = String(r);
+    return `<b>${esc(anzeigeName(p))}</b><br>ST${r}: Platz ${pos[p.id]?.[k] ?? "–"} · RAQ ${raqText(p.raq[k])}<br>Gesamtrang ${zahl(p.rang[k])}`;
+  };
+  const naechsteRunde = ev => {
+    const pt = svg.getBoundingClientRect();
+    const x = (ev.clientX - pt.left) * (breite / pt.width);
+    return rr[Math.max(0, Math.min(rr.length - 1, Math.round((x - links) / schritt)))];
+  };
+
+  sortiert.forEach(p => {
+    const sl = slotVon(p.id);
+    const an = sl >= 0;
+    const c = an ? farbe(sl) : grau;
+    const g = svgEl("g", { "data-id": p.id, style: "cursor:pointer" }, an ? vorne : hinten);
+    svgEl("path", { d: pfad(p), fill: "none", stroke: "transparent", "stroke-width": 10 }, g);
+    const linie = svgEl("path", { d: pfad(p), fill: "none", stroke: c, "stroke-width": an ? 2.5 : 1.25, "stroke-linejoin": "round", "stroke-linecap": "round" }, g);
+    rr.forEach((r, i) => {
+      const v = pos[p.id]?.[String(r)];
+      if (v != null && an) svgEl("circle", { cx: X(i), cy: Y(v), r: 3.5, fill: c, stroke: "var(--surface)", "stroke-width": 1.5 }, g);
+    });
+    const endPos = pos[p.id]?.[letzte];
+    if (endPos != null) {
+      const t = svgEl("text", { x: X(rr.length - 1) + 10, y: Y(endPos) + 4, "font-size": 11, fill: an ? textFarbe : text2, "font-weight": an ? 650 : 400, style: "cursor:pointer" }, namen);
+      t.textContent = `${endPos}. ${anzeigeName(p)}`;
+      t.addEventListener("click", () => umschalten(p.id));
+      t.addEventListener("mouseenter", () => { linie.setAttribute("stroke-width", 3.5); if (!an) linie.setAttribute("stroke", text2); vorne.appendChild(g); });
+      t.addEventListener("mouseleave", () => { linie.setAttribute("stroke-width", an ? 2.5 : 1.25); linie.setAttribute("stroke", c); if (!an) hinten.appendChild(g); });
+    }
+    g.addEventListener("mousemove", ev => zeigeTip(tipHtml(p, naechsteRunde(ev)), ev));
+    g.addEventListener("mouseenter", () => { linie.setAttribute("stroke-width", 3.5); if (!an) linie.setAttribute("stroke", text2); vorne.appendChild(g); });
+    g.addEventListener("mouseleave", () => { versteckeTip(); linie.setAttribute("stroke-width", an ? 2.5 : 1.25); linie.setAttribute("stroke", c); if (!an) hinten.appendChild(g); });
+    g.addEventListener("click", () => umschalten(p.id));
+  });
+
+  function umschalten(id) {
+    if (state.auswahl.has(id)) state.auswahl.delete(id);
+    else if (state.auswahl.size < 8) state.auswahl.add(id);
+    versteckeTip();
+    renderVerlauf(el, d, rr);
+  }
+
+  const chips = $("#chips");
+  chips.innerHTML = sortiert.map(p => {
+    const sl = slotVon(p.id);
+    return `<button class="chip ${sl >= 0 ? "an" : ""}" data-id="${p.id}">${sl >= 0 ? `<span class="punkt" style="background:${farbe(sl)}"></span>` : ""}${esc(anzeigeName(p))}</button>`;
+  }).join("");
+  chips.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => umschalten(b.dataset.id)));
+}
+
+/* ---------- Spielerseite ---------- */
+function kickerLink(d, p) {
+  const rid = "rn-k0001" + d.saison_id.slice(-4) + String(d.aktueller_spieltag).padStart(4, "0");
+  return `https://www.kicker.de/managerspiel/interactive/${d.saison_id}/group/round/${rid}/${state.index.liga_id}/user-details/round/${rid}/${p.id}`;
+}
+
+function renderSpieler(el, d, rr, id) {
+  const p = id && d.spieler.find(s => s.id === id);
+  if (!p) {
+    const liste = [...d.spieler].sort((a, b) => anzeigeName(a).localeCompare(anzeigeName(b), "de"));
+    el.innerHTML = `<section class="karte"><h3>Spieler wählen</h3><div class="chips">${liste.map(s =>
+      `<a class="chip" href="#/${state.saison}/spieler/${s.id}" style="text-decoration:none">${esc(anzeigeName(s))}</a>`).join("")}</div></section>`;
+    return;
+  }
+  const akt = String(d.aktueller_spieltag), ref = d.referenz_spieltag;
+  const alleRunden = Object.keys(p.rang).map(Number).sort((a, b) => a - b);
+  const bestRaq = rr.reduce((m, n) => { const v = p.raq[String(n)]; return v != null && (m == null || v > m.v) ? { v, n } : m; }, null);
+  el.innerHTML = `<section class="karte">
+    <div class="spieler-kopf">
+      <h2>${esc(anzeigeName(p))}${p.liga ? "" : '<span class="badge">Extra</span>'}</h2>
+      <a href="${esc(kickerLink(d, p))}" target="_blank" rel="noopener">Kicker-Profil öffnen ↗</a>
+    </div>
+    <div class="hinweis" style="font-size:13px">Kicker-Name: ${esc(p.kicker_name)}${p.forum_name ? "" : " · Forum-Name noch nicht eingetragen"}</div>
+    <div class="kennzahlen">
+      <div class="kennzahl"><div class="wert">${p.pos[akt] ?? "–"}</div><div class="titel">RAQ-Platz nach ST${akt}</div></div>
+      <div class="kennzahl"><div class="wert">${raqText(p.raq[akt])}</div><div class="titel">RAQ aktuell</div></div>
+      <div class="kennzahl"><div class="wert">${zahl(p.rang[String(ref)])}</div><div class="titel">Startrang ST${ref}</div></div>
+      <div class="kennzahl"><div class="wert">${zahl(p.rang[akt])}</div><div class="titel">Gesamtrang ST${akt}</div></div>
+      <div class="kennzahl"><div class="wert">${zahl(p.punkte[akt])}</div><div class="titel">Punkte gesamt</div></div>
+      ${bestRaq ? `<div class="kennzahl"><div class="wert">${raqText(bestRaq.v)}</div><div class="titel">Bester RAQ (ST${bestRaq.n})</div></div>` : ""}
+    </div>
+  </section>
+  <div class="raster">
+    <section class="karte"><h3>Gesamtrang je Spieltag</h3><div class="diagramm" id="d-rang"></div></section>
+    <section class="karte"><h3>Punkte je Spieltag</h3><div class="diagramm" id="d-punkte"></div></section>
+  </div>
+  <section class="karte"><h3>Alle Spieltage</h3><div class="tabelle-rahmen"><table>
+    <thead><tr><th>Spieltag</th><th>Punkte</th><th>Gesamtpunkte</th><th>Gesamtrang</th><th>RAQ</th><th>RAQ-Platz</th></tr></thead>
+    <tbody>${alleRunden.slice().reverse().map(n => { const k = String(n); const v = p.raq[k]; return `<tr${n === ref ? ' class="blau"' : ""}>
+      <td>ST${n}${n === ref ? " (Start)" : ""}</td><td>${zahl(p.st_punkte[k])}</td><td>${zahl(p.punkte[k])}</td><td>${zahl(p.rang[k])}</td>
+      <td style="${raqStil(v)}">${n > ref ? raqText(v) : ""}</td><td>${p.pos[k] ?? ""}</td></tr>`; }).join("")}</tbody></table></div></section>`;
+
+  linienDiagramm($("#d-rang"), alleRunden.map(n => ({ x: n, y: p.rang[String(n)] })), { log: true, invertiert: true, ref, format: zahl, titel: "Gesamtrang" });
+  balkenDiagramm($("#d-punkte"), alleRunden.map(n => ({ x: n, y: p.st_punkte[String(n)] })).filter(v => v.y != null), { ref });
+}
+
+function linienDiagramm(box, punkte, opt) {
+  const pts = punkte.filter(p => p.y != null && p.y > 0);
+  if (!pts.length) { box.innerHTML = '<p class="hinweis">Keine Daten.</p>'; return; }
+  const w = 560, h = 240, l = 58, r = 14, o = 14, u = 26;
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+  const xmin = Math.min(...xs), xmax = Math.max(...xs, xmin + 1);
+  const f = opt.log ? Math.log10 : v => v;
+  let ymin = f(Math.min(...ys)), ymax = f(Math.max(...ys));
+  if (ymin === ymax) { ymin -= 0.5; ymax += 0.5; }
+  const pad = (ymax - ymin) * 0.08; ymin -= pad; ymax += pad;
+  const X = x => l + (x - xmin) / (xmax - xmin) * (w - l - r);
+  const Y = y => { const t = (f(y) - ymin) / (ymax - ymin); return opt.invertiert ? o + t * (h - o - u) : h - u - t * (h - o - u); };
+  const svg = svgEl("svg", { viewBox: `0 0 ${w} ${h}`, width: "100%", role: "img", "aria-label": opt.titel });
+  box.appendChild(svg);
+  const ach = svgEl("g", { class: "achse" }, svg);
+  const ticks = opt.log ? [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000, 1000000].filter(t => f(t) >= ymin && f(t) <= ymax) : [];
+  ticks.forEach(t => {
+    svgEl("line", { x1: l, x2: w - r, y1: Y(t), y2: Y(t), class: "gitter" }, ach);
+    const tx = svgEl("text", { x: l - 6, y: Y(t) + 4, "text-anchor": "end" }, ach); tx.textContent = opt.format(t);
+  });
+  for (let x = xmin; x <= xmax; x++) if ((x - xmin) % Math.ceil((xmax - xmin + 1) / 12) === 0 || x === xmax) {
+    const tx = svgEl("text", { x: X(x), y: h - 8, "text-anchor": "middle" }, ach); tx.textContent = x;
+  }
+  if (opt.ref >= xmin && opt.ref <= xmax) {
+    svgEl("line", { x1: X(opt.ref), x2: X(opt.ref), y1: o, y2: h - u, stroke: "var(--accent)", "stroke-dasharray": "4 4" }, svg);
+    const t = svgEl("text", { x: X(opt.ref) + 4, y: o + 10, class: "achse-text" }, svg); t.textContent = "Start";
+  }
+  const dstr = pts.map((p, i) => `${i ? "L" : "M"}${X(p.x)} ${Y(p.y)}`).join("");
+  svgEl("path", { d: dstr, fill: "none", stroke: "var(--accent)", "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+  pts.forEach(p => {
+    const c = svgEl("circle", { cx: X(p.x), cy: Y(p.y), r: 3, fill: "var(--accent)" }, svg);
+    const hit = svgEl("circle", { cx: X(p.x), cy: Y(p.y), r: 10, fill: "transparent" }, svg);
+    hit.addEventListener("mousemove", ev => zeigeTip(`ST${p.x}: ${opt.titel} ${opt.format(p.y)}`, ev));
+    hit.addEventListener("mouseleave", versteckeTip);
+  });
+}
+
+function balkenDiagramm(box, punkte, opt) {
+  if (!punkte.length) { box.innerHTML = '<p class="hinweis">Keine Daten.</p>'; return; }
+  const w = 560, h = 240, l = 40, r = 10, o = 14, u = 26;
+  const xs = punkte.map(p => p.x);
+  const xmin = Math.min(...xs), xmax = Math.max(...xs);
+  const ymax = Math.max(10, ...punkte.map(p => p.y)), ymin = Math.min(0, ...punkte.map(p => p.y));
+  const n = xmax - xmin + 1, bw = (w - l - r) / n;
+  const Y = v => o + (ymax - v) / (ymax - ymin) * (h - o - u);
+  const svg = svgEl("svg", { viewBox: `0 0 ${w} ${h}`, width: "100%", role: "img", "aria-label": "Punkte je Spieltag" });
+  box.appendChild(svg);
+  const ach = svgEl("g", { class: "achse" }, svg);
+  const stepY = ymax > 120 ? 50 : 20;
+  for (let t = Math.ceil(ymin / stepY) * stepY; t <= ymax; t += stepY) {
+    svgEl("line", { x1: l, x2: w - r, y1: Y(t), y2: Y(t), class: "gitter" }, ach);
+    const tx = svgEl("text", { x: l - 6, y: Y(t) + 4, "text-anchor": "end" }, ach); tx.textContent = t;
+  }
+  punkte.forEach(p => {
+    const x = l + (p.x - xmin) * bw + 1;
+    const y0 = Y(Math.max(0, p.y)), y1 = Y(Math.min(0, p.y));
+    const nach = p.x > opt.ref;
+    const rect = svgEl("rect", { x, y: y0, width: Math.max(1, bw - 2), height: Math.max(1, y1 - y0), rx: 2, fill: nach ? "var(--accent)" : "var(--grau-linie)" }, svg);
+    rect.addEventListener("mousemove", ev => zeigeTip(`ST${p.x}: ${zahl(p.y)} Punkte`, ev));
+    rect.addEventListener("mouseleave", versteckeTip);
+    if ((p.x - xmin) % Math.ceil(n / 12) === 0 || p.x === xmax) {
+      const tx = svgEl("text", { x: x + bw / 2 - 1, y: h - 8, "text-anchor": "middle" }, ach); tx.textContent = p.x;
+    }
+  });
+  const t = svgEl("text", { x: w - r, y: o + 2, "text-anchor": "end", class: "achse-text" }, svg);
+  t.textContent = "grau = Hinrunde, blau = Rückrunde";
+}
+
+/* ---------- Namen ---------- */
+function renderNamen(el, d) {
+  const liste = gefiltert(d).sort((a, b) => anzeigeName(a).localeCompare(anzeigeName(b), "de"));
+  const fehlend = d.spieler.filter(p => !p.forum_name).length;
+  el.innerHTML = `<section class="karte">${werkzeuge()}
+    ${fehlend ? `<p class="hinweis" style="font-size:13px">${fehlend} Spieler haben noch keinen Forum-Namen. Nachtragen in der <a href="https://github.com/markooth/rrr/edit/main/data/spieler.csv" target="_blank" rel="noopener">Spielerliste auf GitHub</a>.</p>` : ""}
+    <div class="tabelle-rahmen"><table>
+      <thead><tr><th class="name">Forum-Name</th><th class="name">Kicker-Name</th><th class="name">Gruppe</th><th class="name">Profil</th></tr></thead>
+      <tbody>${liste.map(p => `<tr>
+        <td class="name"><a href="#/${state.saison}/spieler/${p.id}">${p.forum_name ? esc(p.forum_name) : '<span class="fehlt">fehlt</span>'}</a></td>
+        <td class="name">${esc(p.kicker_name)}</td>
+        <td class="name">${p.liga ? "RRR-Liga" : "Extra"}</td>
+        <td class="name"><a href="${esc(kickerLink(d, p))}" target="_blank" rel="noopener">Kicker ↗</a></td></tr>`).join("")}</tbody>
+    </table></div></section>`;
+  bindeWerkzeuge(el, () => renderNamen(el, d));
+}
+
+/* ---------- Start ---------- */
+(async function start() {
+  try {
+    const r = await fetch("data/index.json?v=" + Date.now().toString().slice(0, -5));
+    state.index = await r.json();
+  } catch (e) {
+    $("#inhalt").innerHTML = '<p class="hinweis">Daten konnten nicht geladen werden.</p>';
+    return;
+  }
+  const sel = $("#saison");
+  sel.innerHTML = state.index.saisons.map(s => `<option value="${s.id.slice(-4)}">${esc(s.name)}${s.aktuell ? " (aktuell)" : ""}</option>`).join("");
+  sel.addEventListener("change", () => { const { ansicht } = route(); location.hash = `#/${sel.value}/${ansicht === "spieler" ? "spieler" : ansicht}`; });
+  addEventListener("hashchange", render);
+  render();
+})();
