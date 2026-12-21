@@ -164,5 +164,9 @@ const AUTO = (() => {
   function bild(id, opt = {}) {
     return `<svg class="auto-bild" viewBox="-30 -16 200 84" role="img" aria-label="Rallyeauto von ${esc(opt.name)}"><defs>${DEFS}</defs>${svg(id, opt)}</svg>`;
   }
-  return { svg, bild, DEFS, merkmale, verteile, naechste };
+  /* Winzige Version ohne Namen, z. B. für Tabellen */
+  function mini(id, variante = 0) {
+    return `<svg class="auto-mini" viewBox="-8 -14 174 82" aria-hidden="true">${svg(id, { variante })}</svg>`;
+  }
+  return { svg, bild, mini, DEFS, merkmale, verteile, naechste };
 })();

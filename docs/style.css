@@ -114,7 +114,7 @@ td.name a:hover { text-decoration: underline; }
 th.fix1, th.fix2, th.fix3 { z-index: 3; }
 .fix1 { left: 0; width: 34px; min-width: 34px; max-width: 34px; text-align: center; }
 .fix2 { left: 34px; width: 36px; min-width: 36px; max-width: 36px; }
-.fix3 { left: 70px; max-width: 175px; overflow: hidden; text-overflow: ellipsis; border-right: 1px solid var(--line-2); }
+.fix3 { left: 70px; max-width: 210px; overflow: hidden; text-overflow: ellipsis; border-right: 1px solid var(--line-2); }
 .blau { background: var(--blue-col); }
 .blau2 { background: var(--blue-col-2); }
 td.raq { min-width: 44px; }
@@ -167,7 +167,7 @@ h3 { font-size: 22px; margin: 0 0 8px; }
   h1 { font-size: 34px; }
   .tabs a { font-size: 18px; padding: 4px 12px 3px; }
   main { padding: 12px; }
-  .fix3 { max-width: 120px; }
+  .fix3 { max-width: 150px; }
 }
 
 /* Rennstrecke im Kopf */
@@ -251,3 +251,4 @@ h3 { font-size: 22px; margin: 0 0 8px; }
 .garage-info code { font-size: 11px; word-break: break-all; }
 @media (max-width: 600px) { .spieler-garage-box { float: none; width: auto; margin: 0 0 10px; } }
 @media (prefers-reduced-motion: reduce) { .strecke .fahrt, .flamme, .spieler-garage .wagen { animation: none; } }
+.auto-mini { width: 30px; height: 15px; vertical-align: -3px; margin-right: 5px; flex: none; }
