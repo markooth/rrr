@@ -3,9 +3,10 @@ name: Kicker-Daten aktualisieren
 on:
   schedule:
     # Kicker wertet montags (in englischen Wochen auch donnerstags) bis etwa 11 Uhr aus.
-    # Dann stündlich 6 bis 12 Uhr deutscher Zeit prüfen (UTC), sonst einmal täglich als Rückfall.
+    # Dann stündlich von 8 bis 13 Uhr deutscher Zeit prüfen, sonst einmal täglich als Rückfall.
+    # Cron läuft in UTC; der Schritt "Uhrzeit prüfen" lässt nur 8 bis 13 Uhr Berliner Zeit durch (Sommer- wie Winterzeit).
     # Ein geplanter Lauf fragt alle Spieler nur ab, wenn ein neuer Spieltag final ist.
-    - cron: "23 5-11 * * 1,4"
+    - cron: "5 6-12 * * 1,4"
     - cron: "23 17 * * *"
   push:
     branches: [main]
@@ -32,18 +33,31 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
+      - name: Uhrzeit prüfen
+        id: zeit
+        run: |
+          h=$(TZ=Europe/Berlin date +%-H)
+          if [ "${{ github.event.schedule }}" = "5 6-12 * * 1,4" ] && { [ "$h" -lt 8 ] || [ "$h" -gt 13 ]; }; then
+            echo "Berlin $h Uhr, außerhalb 8 bis 13 Uhr: übersprungen."; echo "los=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "los=1" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
+        if: steps.zeit.outputs.los == '1'
         with:
           fetch-depth: 0
       - uses: actions/setup-python@v5
+        if: steps.zeit.outputs.los == '1'
         with:
           python-version: "3.12"
       - name: Daten abrufen
+        if: steps.zeit.outputs.los == '1'
         run: python scripts/update.py
         env:
           ALLE_SAISONS: ${{ inputs.alle_saisons && '1' || '0' }}
           NUR_WENN_NEU: ${{ github.event_name == 'schedule' && '1' || '0' }}
       - name: Änderungen speichern
+        if: steps.zeit.outputs.los == '1'
         run: |
           if [ -n "$(git status --porcelain data docs)" ]; then
             git config user.name "github-actions[bot]"
