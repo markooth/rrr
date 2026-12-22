@@ -237,6 +237,16 @@ def main():
         liga_ids = {e["userId"]: (e.get("name") or "").strip() for e in liga_entries}
 
         if ist_aktuell:
+            # Neue Mitglieder tauchen in der aktuellen Tabelle erst nach dem nächsten Spieltag auf.
+            # Die Liga-Tabellen älterer Saisons zeigen bei Kicker aber schon die heutigen Mitglieder,
+            # sofern sie damals gespielt haben. Die Saison direkt davor ist eingefroren und bleibt außen vor.
+            vorher = [x["id"] for x in cfg["saisons"] if x["id"] < saison]
+            for alt in sorted(vorher)[:-1]:
+                for e in liga_tabelle(alt, liga_id, 34) or []:
+                    liga_ids.setdefault(e["userId"], (e.get("name") or "").strip())
+            print(f"Liga-Mitglieder inkl. Neuzugänge aus älteren Tabellen: {len(liga_ids)}")
+
+        if ist_aktuell:
             # Spielerliste pflegen: neue Liga-Mitglieder ergänzen, Kicker-Namen aktualisieren
             vorgemerkt = load_vorgemerkt()
             neu = []
