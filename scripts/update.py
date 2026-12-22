@@ -291,7 +291,7 @@ def main():
             namen[p["id"]] = (s and s["forum_name"]) or p["forum_name"] or p["kicker_name"]
             bilanz.append({"id": p["id"], "saison": dd["saison"], "jahr": sz["id"][-4:], "raq": v,
                            "platz": p["pos"].get(a), "feld": feld,
-                           "start": p["rang"].get(str(dd["referenz_spieltag"])), "ende": p["rang"].get(a)})
+                           "start": p["rang"].get(str(dd["referenz_spieltag"])), "ende": p["rang"].get(a), "punkte": p["punkte"].get(a)})
     bilanz.sort(key=lambda r: (r["jahr"], r["platz"] or 9999))
     ruhm = [dict(r, name=namen[r["id"]]) for r in bilanz if r["raq"] >= 10]
     ruhm.sort(key=lambda r: (r["jahr"], -r["raq"]))

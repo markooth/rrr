@@ -361,7 +361,8 @@
    "platz": 1,
    "feld": 58,
    "start": 4225,
-   "ende": 646
+   "ende": 646,
+   "punkte": 1523
   },
   {
    "id": "5f48ced44b9b885cbed9210b",
@@ -371,7 +372,8 @@
    "platz": 2,
    "feld": 58,
    "start": 25084,
-   "ende": 5035
+   "ende": 5035,
+   "punkte": 1400
   },
   {
    "id": "5f48d3aa4b9b885cbeda0595",
@@ -381,7 +383,8 @@
    "platz": 3,
    "feld": 58,
    "start": 9075,
-   "ende": 2178
+   "ende": 2178,
+   "punkte": 1457
   },
   {
    "id": "5f48d8f04b9b885cbedc5902",
@@ -391,7 +394,8 @@
    "platz": 4,
    "feld": 58,
    "start": 4320,
-   "ende": 1198
+   "ende": 1198,
+   "punkte": 1492
   },
   {
    "id": "5f48d34d4b9b885cbed9dd9a",
@@ -401,7 +405,8 @@
    "platz": 5,
    "feld": 58,
    "start": 32309,
-   "ende": 11128
+   "ende": 11128,
+   "punkte": 1333
   },
   {
    "id": "5f48d32f07fda652fc3fa1e1",
@@ -411,7 +416,8 @@
    "platz": 6,
    "feld": 58,
    "start": 22479,
-   "ende": 7743
+   "ende": 7743,
+   "punkte": 1366
   },
   {
    "id": "5f48cef707fda652fc3f251f",
@@ -421,7 +427,8 @@
    "platz": 7,
    "feld": 58,
    "start": 8733,
-   "ende": 3959
+   "ende": 3959,
+   "punkte": 1418
   },
   {
    "id": "5f490ed207fda652fc41d62d",
@@ -431,7 +438,8 @@
    "platz": 8,
    "feld": 58,
    "start": 81723,
-   "ende": 40894
+   "ende": 40894,
+   "punkte": 1168
   },
   {
    "id": "5f48d8784b9b885cbedc3160",
@@ -441,7 +449,8 @@
    "platz": 9,
    "feld": 58,
    "start": 76869,
-   "ende": 40659
+   "ende": 40659,
+   "punkte": 1169
   },
   {
    "id": "5f48cfd407fda652fc3f8c45",
@@ -451,7 +460,8 @@
    "platz": 10,
    "feld": 58,
    "start": 96865,
-   "ende": 52409
+   "ende": 52409,
+   "punkte": 1118
   },
   {
    "id": "5f48daac4b9b885cbedd4495",
@@ -461,7 +471,8 @@
    "platz": 11,
    "feld": 58,
    "start": 1771,
-   "ende": 1074
+   "ende": 1074,
+   "punkte": 1497
   },
   {
    "id": "5f48d53a4b9b885cbedaad3a",
@@ -471,7 +482,8 @@
    "platz": 12,
    "feld": 58,
    "start": 50092,
-   "ende": 31714
+   "ende": 31714,
+   "punkte": 1210
   },
   {
    "id": "5f48d35c4b9b885cbed9e43d",
@@ -481,7 +493,8 @@
    "platz": 13,
    "feld": 58,
    "start": 60755,
-   "ende": 38659
+   "ende": 38659,
+   "punkte": 1178
   },
   {
    "id": "5f49024e4b9b885cbedf5c1e",
@@ -491,7 +504,8 @@
    "platz": 14,
    "feld": 58,
    "start": 1032,
-   "ende": 680
+   "ende": 680,
+   "punkte": 1520
   },
   {
    "id": "5f9aab81c5f34e449a1d7010",
@@ -501,7 +515,8 @@
    "platz": 15,
    "feld": 58,
    "start": 95438,
-   "ende": 64006
+   "ende": 64006,
+   "punkte": 1069
   },
   {
    "id": "5f48d3644b9b885cbed9e771",
@@ -511,7 +526,8 @@
    "platz": 16,
    "feld": 58,
    "start": 97586,
-   "ende": 68806
+   "ende": 68806,
+   "punkte": 1048
   },
   {
    "id": "5f48dbe14b9b885cbedd877f",
@@ -521,7 +537,8 @@
    "platz": 17,
    "feld": 58,
    "start": 14668,
-   "ende": 10681
+   "ende": 10681,
+   "punkte": 1337
   },
   {
    "id": "5f48dbdc4b9b885cbedd84a7",
@@ -531,7 +548,8 @@
    "platz": 18,
    "feld": 58,
    "start": 48345,
-   "ende": 37138
+   "ende": 37138,
+   "punkte": 1185
   },
   {
    "id": "5f48d38107fda652fc3fc8da",
@@ -541,7 +559,8 @@
    "platz": 19,
    "feld": 58,
    "start": 18618,
-   "ende": 14343
+   "ende": 14343,
+   "punkte": 1309
   },
   {
    "id": "5f48da9e4b9b885cbedd3cea",
@@ -551,7 +570,8 @@
    "platz": 20,
    "feld": 58,
    "start": 4320,
-   "ende": 3433
+   "ende": 3433,
+   "punkte": 1428
   },
   {
    "id": "5f48dc1e4b9b885cbedda895",
@@ -561,7 +581,8 @@
    "platz": 21,
    "feld": 58,
    "start": 65833,
-   "ende": 53760
+   "ende": 53760,
+   "punkte": 1112
   },
   {
    "id": "5f48d3a407fda652fc3fd9d1",
@@ -571,7 +592,8 @@
    "platz": 22,
    "feld": 58,
    "start": 18338,
-   "ende": 15231
+   "ende": 15231,
+   "punkte": 1303
   },
   {
    "id": "5f48cf0c4b9b885cbed93c41",
@@ -581,7 +603,8 @@
    "platz": 23,
    "feld": 58,
    "start": 11216,
-   "ende": 9376
+   "ende": 9376,
+   "punkte": 1349
   },
   {
    "id": "5f48cf8f07fda652fc3f6b65",
@@ -591,7 +614,8 @@
    "platz": 24,
    "feld": 58,
    "start": 12172,
-   "ende": 10316
+   "ende": 10316,
+   "punkte": 1340
   },
   {
    "id": "5f48dbb34b9b885cbedd7030",
@@ -601,7 +625,8 @@
    "platz": 25,
    "feld": 58,
    "start": 4417,
-   "ende": 3839
+   "ende": 3839,
+   "punkte": 1420
   },
   {
    "id": "5f48d93f4b9b885cbedc8323",
@@ -611,7 +636,8 @@
    "platz": 26,
    "feld": 58,
    "start": 1364,
-   "ende": 1198
+   "ende": 1198,
+   "punkte": 1492
   },
   {
    "id": "5f48d35b07fda652fc3fb6e9",
@@ -621,7 +647,8 @@
    "platz": 27,
    "feld": 58,
    "start": 10635,
-   "ende": 9376
+   "ende": 9376,
+   "punkte": 1349
   },
   {
    "id": "5f48dca24b9b885cbeddef3c",
@@ -631,7 +658,8 @@
    "platz": 28,
    "feld": 58,
    "start": 113484,
-   "ende": 101131
+   "ende": 101131,
+   "punkte": 879
   },
   {
    "id": "5f48da714b9b885cbedd24b2",
@@ -641,7 +669,8 @@
    "platz": 29,
    "feld": 58,
    "start": 94301,
-   "ende": 85455
+   "ende": 85455,
+   "punkte": 970
   },
   {
    "id": "5f48dbdc4b9b885cbedd84ea",
@@ -651,7 +680,8 @@
    "platz": 30,
    "feld": 58,
    "start": 11599,
-   "ende": 10573
+   "ende": 10573,
+   "punkte": 1338
   },
   {
    "id": "5f48cf314b9b885cbed94b98",
@@ -661,7 +691,8 @@
    "platz": 31,
    "feld": 58,
    "start": 19487,
-   "ende": 18970
+   "ende": 18970,
+   "punkte": 1278
   },
   {
    "id": "5f48cf0c07fda652fc3f2f67",
@@ -671,7 +702,8 @@
    "platz": 32,
    "feld": 58,
    "start": 98952,
-   "ende": 102153
+   "ende": 102153,
+   "punkte": 872
   },
   {
    "id": "5f48cf104b9b885cbed93e0f",
@@ -681,7 +713,8 @@
    "platz": 33,
    "feld": 58,
    "start": 38309,
-   "ende": 39777
+   "ende": 39777,
+   "punkte": 1173
   },
   {
    "id": "5f48dc884b9b885cbedde158",
@@ -691,7 +724,8 @@
    "platz": 34,
    "feld": 58,
    "start": 3405,
-   "ende": 3676
+   "ende": 3676,
+   "punkte": 1423
   },
   {
    "id": "5f636a4b1da839062c77300a",
@@ -701,7 +735,8 @@
    "platz": 35,
    "feld": 58,
    "start": 92700,
-   "ende": 104036
+   "ende": 104036,
+   "punkte": 859
   },
   {
    "id": "5f48d32207fda652fc3f9c04",
@@ -711,7 +746,8 @@
    "platz": 36,
    "feld": 58,
    "start": 97912,
-   "ende": 113713
+   "ende": 113713,
+   "punkte": 774
   },
   {
    "id": "5f575103a4c3633b4f13285c",
@@ -721,7 +757,8 @@
    "platz": 37,
    "feld": 58,
    "start": 15197,
-   "ende": 17689
+   "ende": 17689,
+   "punkte": 1286
   },
   {
    "id": "5f48d37f07fda652fc3fc828",
@@ -731,7 +768,8 @@
    "platz": 38,
    "feld": 58,
    "start": 38735,
-   "ende": 45848
+   "ende": 45848,
+   "punkte": 1146
   },
   {
    "id": "5f48cf954b9b885cbed974b0",
@@ -741,7 +779,8 @@
    "platz": 39,
    "feld": 58,
    "start": 1288,
-   "ende": 1631
+   "ende": 1631,
+   "punkte": 1474
   },
   {
    "id": "5f48cf6907fda652fc3f58d2",
@@ -751,7 +790,8 @@
    "platz": 40,
    "feld": 58,
    "start": 17472,
-   "ende": 22749
+   "ende": 22749,
+   "punkte": 1256
   },
   {
    "id": "5f48dcdc4b9b885cbede0daf",
@@ -761,7 +801,8 @@
    "platz": 41,
    "feld": 58,
    "start": 15197,
-   "ende": 20422
+   "ende": 20422,
+   "punkte": 1269
   },
   {
    "id": "5f48edaf07fda652fc403870",
@@ -771,7 +812,8 @@
    "platz": 42,
    "feld": 58,
    "start": 38735,
-   "ende": 52409
+   "ende": 52409,
+   "punkte": 1118
   },
   {
    "id": "5f48cf954b9b885cbed9748a",
@@ -781,7 +823,8 @@
    "platz": 43,
    "feld": 58,
    "start": 32694,
-   "ende": 45848
+   "ende": 45848,
+   "punkte": 1146
   },
   {
    "id": "5f48cef307fda652fc3f2380",
@@ -791,7 +834,8 @@
    "platz": 44,
    "feld": 58,
    "start": 11599,
-   "ende": 16472
+   "ende": 16472,
+   "punkte": 1294
   },
   {
    "id": "5f48cf9507fda652fc3f6e0c",
@@ -801,7 +845,8 @@
    "platz": 45,
    "feld": 58,
    "start": 10279,
-   "ende": 15480
+   "ende": 15480,
+   "punkte": 1301
   },
   {
    "id": "5f48da9c4b9b885cbedd3b8d",
@@ -811,7 +856,8 @@
    "platz": 46,
    "feld": 58,
    "start": 3559,
-   "ende": 5653
+   "ende": 5653,
+   "punkte": 1391
   },
   {
    "id": "5f48cfb14b9b885cbed980d1",
@@ -821,7 +867,8 @@
    "platz": 47,
    "feld": 58,
    "start": 17472,
-   "ende": 27842
+   "ende": 27842,
+   "punkte": 1229
   },
   {
    "id": "5f48dca04b9b885cbeddee66",
@@ -831,7 +878,8 @@
    "platz": 48,
    "feld": 58,
    "start": 6899,
-   "ende": 11015
+   "ende": 11015,
+   "punkte": 1334
   },
   {
    "id": "5f48d3724b9b885cbed9ed3c",
@@ -841,7 +889,8 @@
    "platz": 49,
    "feld": 58,
    "start": 33871,
-   "ende": 54688
+   "ende": 54688,
+   "punkte": 1108
   },
   {
    "id": "5f48cf6607fda652fc3f57c5",
@@ -851,7 +900,8 @@
    "platz": 50,
    "feld": 58,
    "start": 4015,
-   "ende": 6550
+   "ende": 6550,
+   "punkte": 1380
   },
   {
    "id": "5f48d9ac4b9b885cbedcbd2b",
@@ -861,7 +911,8 @@
    "platz": 51,
    "feld": 58,
    "start": 42160,
-   "ende": 70586
+   "ende": 70586,
+   "punkte": 1040
   },
   {
    "id": "5f50c98d1a9a885b3b358eb5",
@@ -871,7 +922,8 @@
    "platz": 52,
    "feld": 58,
    "start": 953,
-   "ende": 1672
+   "ende": 1672,
+   "punkte": 1473
   },
   {
    "id": "5f48d7cf4b9b885cbedbd9ca",
@@ -881,7 +933,8 @@
    "platz": 53,
    "feld": 58,
    "start": 3235,
-   "ende": 7558
+   "ende": 7558,
+   "punkte": 1368
   },
   {
    "id": "5f48dc0b4b9b885cbedd9df7",
@@ -891,7 +944,8 @@
    "platz": 54,
    "feld": 58,
    "start": 9075,
-   "ende": 22033
+   "ende": 22033,
+   "punkte": 1260
   },
   {
    "id": "5f48d99c4b9b885cbedcb471",
@@ -901,7 +955,8 @@
    "platz": 55,
    "feld": 58,
    "start": 6113,
-   "ende": 15356
+   "ende": 15356,
+   "punkte": 1302
   },
   {
    "id": "5f48dbe34b9b885cbedd88a7",
@@ -911,7 +966,8 @@
    "platz": 56,
    "feld": 58,
    "start": 4015,
-   "ende": 10893
+   "ende": 10893,
+   "punkte": 1335
   },
   {
    "id": "5f48d3cb07fda652fc3fec14",
@@ -921,7 +977,8 @@
    "platz": 57,
    "feld": 58,
    "start": 1922,
-   "ende": 7743
+   "ende": 7743,
+   "punkte": 1366
   },
   {
    "id": "5f48ceff4b9b885cbed9367c",
@@ -931,7 +988,8 @@
    "platz": 58,
    "feld": 58,
    "start": 1086,
-   "ende": 5653
+   "ende": 5653,
+   "punkte": 1391
   },
   {
    "id": "5f48cfb14b9b885cbed980d1",
@@ -941,7 +999,8 @@
    "platz": 1,
    "feld": 59,
    "start": 2696,
-   "ende": 93
+   "ende": 93,
+   "punkte": 2363
   },
   {
    "id": "5f48d3724b9b885cbed9ed3c",
@@ -951,7 +1010,8 @@
    "platz": 2,
    "feld": 59,
    "start": 13521,
-   "ende": 1303
+   "ende": 1303,
+   "punkte": 2204
   },
   {
    "id": "5f48dc884b9b885cbedde158",
@@ -961,7 +1021,8 @@
    "platz": 3,
    "feld": 59,
    "start": 7392,
-   "ende": 834
+   "ende": 834,
+   "punkte": 2234
   },
   {
    "id": "5f48cf954b9b885cbed9748a",
@@ -971,7 +1032,8 @@
    "platz": 4,
    "feld": 59,
    "start": 12291,
-   "ende": 2482
+   "ende": 2482,
+   "punkte": 2153
   },
   {
    "id": "5f48da9e4b9b885cbedd3cea",
@@ -981,7 +1043,8 @@
    "platz": 5,
    "feld": 59,
    "start": 919,
-   "ende": 193
+   "ende": 193,
+   "punkte": 2324
   },
   {
    "id": "5f48edaf07fda652fc403870",
@@ -991,7 +1054,8 @@
    "platz": 6,
    "feld": 59,
    "start": 11915,
-   "ende": 3014
+   "ende": 3014,
+   "punkte": 2137
   },
   {
    "id": "5f48d9ac4b9b885cbedcbd2b",
@@ -1001,7 +1065,8 @@
    "platz": 7,
    "feld": 59,
    "start": 13521,
-   "ende": 4287
+   "ende": 4287,
+   "punkte": 2103
   },
   {
    "id": "5f48dbe14b9b885cbedd877f",
@@ -1011,7 +1076,8 @@
    "platz": 8,
    "feld": 59,
    "start": 30270,
-   "ende": 12015
+   "ende": 12015,
+   "punkte": 1988
   },
   {
    "id": "5f48da714b9b885cbedd24b2",
@@ -1021,7 +1087,8 @@
    "platz": 9,
    "feld": 59,
    "start": 40425,
-   "ende": 16843
+   "ende": 16843,
+   "punkte": 1941
   },
   {
    "id": "5f490ed207fda652fc41d62d",
@@ -1031,7 +1098,8 @@
    "platz": 10,
    "feld": 59,
    "start": 990,
-   "ende": 458
+   "ende": 458,
+   "punkte": 2272
   },
   {
    "id": "5f48d3a407fda652fc3fd9d1",
@@ -1041,7 +1109,8 @@
    "platz": 11,
    "feld": 59,
    "start": 13149,
-   "ende": 6110
+   "ende": 6110,
+   "punkte": 2067
   },
   {
    "id": "5f48d53a4b9b885cbedaad3a",
@@ -1051,7 +1120,8 @@
    "platz": 12,
    "feld": 59,
    "start": 59649,
-   "ende": 28446
+   "ende": 28446,
+   "punkte": 1852
   },
   {
    "id": "5f48cf6607fda652fc3f57c5",
@@ -1061,7 +1131,8 @@
    "platz": 13,
    "feld": 59,
    "start": 12453,
-   "ende": 6169
+   "ende": 6169,
+   "punkte": 2066
   },
   {
    "id": "5f48d32207fda652fc3f9c04",
@@ -1071,7 +1142,8 @@
    "platz": 14,
    "feld": 59,
    "start": 278,
-   "ende": 138
+   "ende": 138,
+   "punkte": 2341
   },
   {
    "id": "5f48cf6907fda652fc3f58d2",
@@ -1081,7 +1153,8 @@
    "platz": 15,
    "feld": 59,
    "start": 23269,
-   "ende": 11836
+   "ende": 11836,
+   "punkte": 1990
   },
   {
    "id": "5f48dbb34b9b885cbedd7030",
@@ -1091,7 +1164,8 @@
    "platz": 16,
    "feld": 59,
    "start": 19737,
-   "ende": 10238
+   "ende": 10238,
+   "punkte": 2008
   },
   {
    "id": "5f48d38107fda652fc3fc8da",
@@ -1101,7 +1175,8 @@
    "platz": 17,
    "feld": 59,
    "start": 51291,
-   "ende": 29321
+   "ende": 29321,
+   "punkte": 1846
   },
   {
    "id": "5f48cf8f07fda652fc3f6b65",
@@ -1111,7 +1186,8 @@
    "platz": 18,
    "feld": 59,
    "start": 36943,
-   "ende": 21247
+   "ende": 21247,
+   "punkte": 1904
   },
   {
    "id": "5f48d8784b9b885cbedc3160",
@@ -1121,7 +1197,8 @@
    "platz": 19,
    "feld": 59,
    "start": 21042,
-   "ende": 12500
+   "ende": 12500,
+   "punkte": 1983
   },
   {
    "id": "5f48d35c4b9b885cbed9e43d",
@@ -1131,7 +1208,8 @@
    "platz": 20,
    "feld": 59,
    "start": 64281,
-   "ende": 38508
+   "ende": 38508,
+   "punkte": 1786
   },
   {
    "id": "5f48d3644b9b885cbed9e771",
@@ -1141,7 +1219,8 @@
    "platz": 21,
    "feld": 59,
    "start": 64281,
-   "ende": 39169
+   "ende": 39169,
+   "punkte": 1782
   },
   {
    "id": "5f48d3cb07fda652fc3fec14",
@@ -1151,7 +1230,8 @@
    "platz": 22,
    "feld": 59,
    "start": 113,
-   "ende": 79
+   "ende": 79,
+   "punkte": 2373
   },
   {
    "id": "5f48da9c4b9b885cbedd3b8d",
@@ -1161,7 +1241,8 @@
    "platz": 23,
    "feld": 59,
    "start": 6689,
-   "ende": 4717
+   "ende": 4717,
+   "punkte": 2093
   },
   {
    "id": "5f49024e4b9b885cbedf5c1e",
@@ -1171,7 +1252,8 @@
    "platz": 24,
    "feld": 59,
    "start": 43387,
-   "ende": 31726
+   "ende": 31726,
+   "punkte": 1830
   },
   {
    "id": "5f48ceff4b9b885cbed9367c",
@@ -1181,7 +1263,8 @@
    "platz": 25,
    "feld": 59,
    "start": 3519,
-   "ende": 2590
+   "ende": 2590,
+   "punkte": 2150
   },
   {
    "id": "5f48d34d4b9b885cbed9dd9a",
@@ -1191,7 +1274,8 @@
    "platz": 26,
    "feld": 59,
    "start": 81115,
-   "ende": 59973
+   "ende": 59973,
+   "punkte": 1656
   },
   {
    "id": "5f48d3aa4b9b885cbeda0595",
@@ -1201,7 +1285,8 @@
    "platz": 27,
    "feld": 59,
    "start": 110951,
-   "ende": 84157
+   "ende": 84157,
+   "punkte": 1495
   },
   {
    "id": "5f9aab81c5f34e449a1d7010",
@@ -1211,7 +1296,8 @@
    "platz": 28,
    "feld": 59,
    "start": 24618,
-   "ende": 18851
+   "ende": 18851,
+   "punkte": 1924
   },
   {
    "id": "5f48dc1e4b9b885cbedda895",
@@ -1221,7 +1307,8 @@
    "platz": 29,
    "feld": 59,
    "start": 9923,
-   "ende": 7624
+   "ende": 7624,
+   "punkte": 2043
   },
   {
    "id": "5f48d37f07fda652fc3fc828",
@@ -1231,7 +1318,8 @@
    "platz": 30,
    "feld": 59,
    "start": 69596,
-   "ende": 54195
+   "ende": 54195,
+   "punkte": 1691
   },
   {
    "id": "610d421391e9a17d14060ce7",
@@ -1241,7 +1329,8 @@
    "platz": 31,
    "feld": 59,
    "start": 39333,
-   "ende": 30776
+   "ende": 30776,
+   "punkte": 1836
   },
   {
    "id": "5f48cf9507fda652fc3f6e0c",
@@ -1251,7 +1340,8 @@
    "platz": 32,
    "feld": 59,
    "start": 23774,
-   "ende": 21247
+   "ende": 21247,
+   "punkte": 1904
   },
   {
    "id": "5f48dca04b9b885cbeddee66",
@@ -1261,7 +1351,8 @@
    "platz": 33,
    "feld": 59,
    "start": 1224,
-   "ende": 1099
+   "ende": 1099,
+   "punkte": 2215
   },
   {
    "id": "5f48cf0c4b9b885cbed93c41",
@@ -1271,7 +1362,8 @@
    "platz": 34,
    "feld": 59,
    "start": 55809,
-   "ende": 50643
+   "ende": 50643,
+   "punkte": 1712
   },
   {
    "id": "5f48d32f07fda652fc3fa1e1",
@@ -1281,7 +1373,8 @@
    "platz": 35,
    "feld": 59,
    "start": 12627,
-   "ende": 12015
+   "ende": 12015,
+   "punkte": 1988
   },
   {
    "id": "5f48dcdc4b9b885cbede0daf",
@@ -1291,7 +1384,8 @@
    "platz": 36,
    "feld": 59,
    "start": 3096,
-   "ende": 2975
+   "ende": 2975,
+   "punkte": 2138
   },
   {
    "id": "5f48dca24b9b885cbeddef3c",
@@ -1301,7 +1395,8 @@
    "platz": 37,
    "feld": 59,
    "start": 41511,
-   "ende": 40288
+   "ende": 40288,
+   "punkte": 1775
   },
   {
    "id": "5f48cfd407fda652fc3f8c45",
@@ -1311,7 +1406,8 @@
    "platz": 38,
    "feld": 59,
    "start": 105158,
-   "ende": 103154
+   "ende": 103154,
+   "punkte": 1325
   },
   {
    "id": "5f48dc0b4b9b885cbedd9df7",
@@ -1321,7 +1417,8 @@
    "platz": 39,
    "feld": 59,
    "start": 28101,
-   "ende": 27698
+   "ende": 27698,
+   "punkte": 1857
   },
   {
    "id": "5f636a4b1da839062c77300a",
@@ -1331,7 +1428,8 @@
    "platz": 40,
    "feld": 59,
    "start": 31855,
-   "ende": 33282
+   "ende": 33282,
+   "punkte": 1820
   },
   {
    "id": "5f48dbe34b9b885cbedd88a7",
@@ -1341,7 +1439,8 @@
    "platz": 41,
    "feld": 59,
    "start": 576,
-   "ende": 618
+   "ende": 618,
+   "punkte": 2253
   },
   {
    "id": "5f48d93f4b9b885cbedc8323",
@@ -1351,7 +1450,8 @@
    "platz": 42,
    "feld": 59,
    "start": 10881,
-   "ende": 11836
+   "ende": 11836,
+   "punkte": 1990
   },
   {
    "id": "5f48cf104b9b885cbed93e0f",
@@ -1361,7 +1461,8 @@
    "platz": 43,
    "feld": 59,
    "start": 32227,
-   "ende": 36173
+   "ende": 36173,
+   "punkte": 1801
   },
   {
    "id": "5f48ceea4b9b885cbed92c6a",
@@ -1371,7 +1472,8 @@
    "platz": 44,
    "feld": 59,
    "start": 33201,
-   "ende": 37707
+   "ende": 37707,
+   "punkte": 1791
   },
   {
    "id": "5f48cf954b9b885cbed974b0",
@@ -1381,7 +1483,8 @@
    "platz": 45,
    "feld": 59,
    "start": 3720,
-   "ende": 4498
+   "ende": 4498,
+   "punkte": 2098
   },
   {
    "id": "5f48d7cf4b9b885cbedbd9ca",
@@ -1391,7 +1494,8 @@
    "platz": 46,
    "feld": 59,
    "start": 37265,
-   "ende": 49232
+   "ende": 49232,
+   "punkte": 1721
   },
   {
    "id": "5f48ced44b9b885cbed9210b",
@@ -1401,7 +1505,8 @@
    "platz": 47,
    "feld": 59,
    "start": 11555,
-   "ende": 16628
+   "ende": 16628,
+   "punkte": 1943
   },
   {
    "id": "5f48d8f04b9b885cbedc5902",
@@ -1411,7 +1516,8 @@
    "platz": 48,
    "feld": 59,
    "start": 3796,
-   "ende": 5518
+   "ende": 5518,
+   "punkte": 2078
   },
   {
    "id": "5f48dbdc4b9b885cbedd84a7",
@@ -1421,7 +1527,8 @@
    "platz": 49,
    "feld": 59,
    "start": 14261,
-   "ende": 21247
+   "ende": 21247,
+   "punkte": 1904
   },
   {
    "id": "5f50c98d1a9a885b3b358eb5",
@@ -1431,7 +1538,8 @@
    "platz": 50,
    "feld": 59,
    "start": 6805,
-   "ende": 11353
+   "ende": 11353,
+   "punkte": 1995
   },
   {
    "id": "5f48cef307fda652fc3f2380",
@@ -1441,7 +1549,8 @@
    "platz": 51,
    "feld": 59,
    "start": 3308,
-   "ende": 5669
+   "ende": 5669,
+   "punkte": 2075
   },
   {
    "id": "5f48d35b07fda652fc3fb6e9",
@@ -1451,7 +1560,8 @@
    "platz": 52,
    "feld": 59,
    "start": 2423,
-   "ende": 4455
+   "ende": 4455,
+   "punkte": 2099
   },
   {
    "id": "5f48d99c4b9b885cbedcb471",
@@ -1461,7 +1571,8 @@
    "platz": 53,
    "feld": 59,
    "start": 4123,
-   "ende": 8540
+   "ende": 8540,
+   "punkte": 2030
   },
   {
    "id": "5f48daac4b9b885cbedd4495",
@@ -1471,7 +1582,8 @@
    "platz": 54,
    "feld": 59,
    "start": 8215,
-   "ende": 17806
+   "ende": 17806,
+   "punkte": 1933
   },
   {
    "id": "5f48cf314b9b885cbed94b98",
@@ -1481,7 +1593,8 @@
    "platz": 55,
    "feld": 59,
    "start": 1348,
-   "ende": 3382
+   "ende": 3382,
+   "punkte": 2126
   },
   {
    "id": "5f48dbdc4b9b885cbedd84ea",
@@ -1491,7 +1604,8 @@
    "platz": 56,
    "feld": 59,
    "start": 212,
-   "ende": 553
+   "ende": 553,
+   "punkte": 2260
   },
   {
    "id": "5f575103a4c3633b4f13285c",
@@ -1501,7 +1615,8 @@
    "platz": 57,
    "feld": 59,
    "start": 5576,
-   "ende": 15435
+   "ende": 15435,
+   "punkte": 1954
   },
   {
    "id": "5f48cef707fda652fc3f251f",
@@ -1511,7 +1626,8 @@
    "platz": 58,
    "feld": 59,
    "start": 711,
-   "ende": 4080
+   "ende": 4080,
+   "punkte": 2108
   },
   {
    "id": "5f48cf0c07fda652fc3f2f67",
@@ -1521,7 +1637,8 @@
    "platz": 59,
    "feld": 59,
    "start": 64,
-   "ende": 525
+   "ende": 525,
+   "punkte": 2263
   },
   {
    "id": "5f48dc884b9b885cbedde158",
@@ -1531,7 +1648,8 @@
    "platz": 1,
    "feld": 60,
    "start": 4299,
-   "ende": 185
+   "ende": 185,
+   "punkte": 2232
   },
   {
    "id": "5f48dbdc4b9b885cbedd84ea",
@@ -1541,7 +1659,8 @@
    "platz": 2,
    "feld": 60,
    "start": 16279,
-   "ende": 835
+   "ende": 835,
+   "punkte": 2160
   },
   {
    "id": "5f48d35b07fda652fc3fb6e9",
@@ -1551,7 +1670,8 @@
    "platz": 3,
    "feld": 60,
    "start": 14159,
-   "ende": 749
+   "ende": 749,
+   "punkte": 2167
   },
   {
    "id": "5f48cf954b9b885cbed9748a",
@@ -1561,7 +1681,8 @@
    "platz": 4,
    "feld": 60,
    "start": 55939,
-   "ende": 6026
+   "ende": 6026,
+   "punkte": 2026
   },
   {
    "id": "5f48dbe34b9b885cbedd88a7",
@@ -1571,7 +1692,8 @@
    "platz": 5,
    "feld": 60,
    "start": 3401,
-   "ende": 527
+   "ende": 527,
+   "punkte": 2183
   },
   {
    "id": "5f48dca04b9b885cbeddee66",
@@ -1581,7 +1703,8 @@
    "platz": 6,
    "feld": 60,
    "start": 3316,
-   "ende": 560
+   "ende": 560,
+   "punkte": 2180
   },
   {
    "id": "5f48daac4b9b885cbedd4495",
@@ -1591,7 +1714,8 @@
    "platz": 7,
    "feld": 60,
    "start": 3955,
-   "ende": 864
+   "ende": 864,
+   "punkte": 2158
   },
   {
    "id": "5f48d99c4b9b885cbedcb471",
@@ -1601,7 +1725,8 @@
    "platz": 8,
    "feld": 60,
    "start": 5145,
-   "ende": 1323
+   "ende": 1323,
+   "punkte": 2132
   },
   {
    "id": "5f48d8784b9b885cbedc3160",
@@ -1611,7 +1736,8 @@
    "platz": 9,
    "feld": 60,
    "start": 45956,
-   "ende": 13335
+   "ende": 13335,
+   "punkte": 1950
   },
   {
    "id": "5f49024e4b9b885cbedf5c1e",
@@ -1621,7 +1747,8 @@
    "platz": 10,
    "feld": 60,
    "start": 33062,
-   "ende": 10702
+   "ende": 10702,
+   "punkte": 1973
   },
   {
    "id": "5f48da714b9b885cbedd24b2",
@@ -1631,7 +1758,8 @@
    "platz": 11,
    "feld": 60,
    "start": 766,
-   "ende": 259
+   "ende": 259,
+   "punkte": 2217
   },
   {
    "id": "5f48cf6607fda652fc3f57c5",
@@ -1641,7 +1769,8 @@
    "platz": 12,
    "feld": 60,
    "start": 48033,
-   "ende": 18227
+   "ende": 18227,
+   "punkte": 1913
   },
   {
    "id": "5f48dcdc4b9b885cbede0daf",
@@ -1651,7 +1780,8 @@
    "platz": 13,
    "feld": 60,
    "start": 240,
-   "ende": 102
+   "ende": 102,
+   "punkte": 2256
   },
   {
    "id": "5f48cf6907fda652fc3f58d2",
@@ -1661,7 +1791,8 @@
    "platz": 14,
    "feld": 60,
    "start": 28861,
-   "ende": 12956
+   "ende": 12956,
+   "punkte": 1953
   },
   {
    "id": "5f48d3644b9b885cbed9e771",
@@ -1671,7 +1802,8 @@
    "platz": 15,
    "feld": 60,
    "start": 38543,
-   "ende": 18227
+   "ende": 18227,
+   "punkte": 1913
   },
   {
    "id": "5f48dbb34b9b885cbedd7030",
@@ -1681,7 +1813,8 @@
    "platz": 16,
    "feld": 60,
    "start": 30565,
-   "ende": 14848
+   "ende": 14848,
+   "punkte": 1938
   },
   {
    "id": "5f48dc1e4b9b885cbedda895",
@@ -1691,7 +1824,8 @@
    "platz": 17,
    "feld": 60,
    "start": 8336,
-   "ende": 4066
+   "ende": 4066,
+   "punkte": 2057
   },
   {
    "id": "5f48cf314b9b885cbed94b98",
@@ -1701,7 +1835,8 @@
    "platz": 18,
    "feld": 60,
    "start": 496,
-   "ende": 253
+   "ende": 253,
+   "punkte": 2219
   },
   {
    "id": "5f48d9ac4b9b885cbedcbd2b",
@@ -1711,7 +1846,8 @@
    "platz": 19,
    "feld": 60,
    "start": 52174,
-   "ende": 27329
+   "ende": 27329,
+   "punkte": 1857
   },
   {
    "id": "5f48dc0b4b9b885cbedd9df7",
@@ -1721,7 +1857,8 @@
    "platz": 20,
    "feld": 60,
    "start": 28506,
-   "ende": 15624
+   "ende": 15624,
+   "punkte": 1932
   },
   {
    "id": "5f48dca24b9b885cbeddef3c",
@@ -1731,7 +1868,8 @@
    "platz": 21,
    "feld": 60,
    "start": 8495,
-   "ende": 5138
+   "ende": 5138,
+   "punkte": 2039
   },
   {
    "id": "5f48cef307fda652fc3f2380",
@@ -1741,7 +1879,8 @@
    "platz": 22,
    "feld": 60,
    "start": 3474,
-   "ende": 2191
+   "ende": 2191,
+   "punkte": 2101
   },
   {
    "id": "627d59edb6c8d82028360933",
@@ -1751,7 +1890,8 @@
    "platz": 23,
    "feld": 60,
    "start": 64856,
-   "ende": 41230
+   "ende": 41230,
+   "punkte": 1786
   },
   {
    "id": "5f575103a4c3633b4f13285c",
@@ -1761,7 +1901,8 @@
    "platz": 24,
    "feld": 60,
    "start": 32324,
-   "ende": 21826
+   "ende": 21826,
+   "punkte": 1890
   },
   {
    "id": "5f48cfb14b9b885cbed980d1",
@@ -1771,7 +1912,8 @@
    "platz": 25,
    "feld": 60,
    "start": 8780,
-   "ende": 6026
+   "ende": 6026,
+   "punkte": 2026
   },
   {
    "id": "5f48dbdc4b9b885cbedd84a7",
@@ -1781,7 +1923,8 @@
    "platz": 26,
    "feld": 60,
    "start": 2224,
-   "ende": 1537
+   "ende": 1537,
+   "punkte": 2123
   },
   {
    "id": "5f490ed207fda652fc41d62d",
@@ -1791,7 +1934,8 @@
    "platz": 27,
    "feld": 60,
    "start": 13502,
-   "ende": 9755
+   "ende": 9755,
+   "punkte": 1982
   },
   {
    "id": "5f48d32f07fda652fc3fa1e1",
@@ -1801,7 +1945,8 @@
    "platz": 28,
    "feld": 60,
    "start": 19263,
-   "ende": 13973
+   "ende": 13973,
+   "punkte": 1945
   },
   {
    "id": "5f48cf954b9b885cbed974b0",
@@ -1811,7 +1956,8 @@
    "platz": 29,
    "feld": 60,
    "start": 44352,
-   "ende": 32227
+   "ende": 32227,
+   "punkte": 1831
   },
   {
    "id": "5f48d3a407fda652fc3fd9d1",
@@ -1821,7 +1967,8 @@
    "platz": 30,
    "feld": 60,
    "start": 14385,
-   "ende": 11124
+   "ende": 11124,
+   "punkte": 1969
   },
   {
    "id": "5f48ced44b9b885cbed9210b",
@@ -1831,7 +1978,8 @@
    "platz": 31,
    "feld": 60,
    "start": 7716,
-   "ende": 6090
+   "ende": 6090,
+   "punkte": 2025
   },
   {
    "id": "5f48d3cb07fda652fc3fec14",
@@ -1841,7 +1989,8 @@
    "platz": 32,
    "feld": 60,
    "start": 31945,
-   "ende": 26272
+   "ende": 26272,
+   "punkte": 1863
   },
   {
    "id": "5f48cf8f07fda652fc3f6b65",
@@ -1851,7 +2000,8 @@
    "platz": 33,
    "feld": 60,
    "start": 23170,
-   "ende": 20705
+   "ende": 20705,
+   "punkte": 1897
   },
   {
    "id": "5f48cf9507fda652fc3f6e0c",
@@ -1861,7 +2011,8 @@
    "platz": 34,
    "feld": 60,
    "start": 104633,
-   "ende": 95827
+   "ende": 95827,
+   "punkte": 1501
   },
   {
    "id": "610d421391e9a17d14060ce7",
@@ -1871,7 +2022,8 @@
    "platz": 35,
    "feld": 60,
    "start": 53358,
-   "ende": 51077
+   "ende": 51077,
+   "punkte": 1738
   },
   {
    "id": "5f636a4b1da839062c77300a",
@@ -1881,7 +2033,8 @@
    "platz": 36,
    "feld": 60,
    "start": 105258,
-   "ende": 103476
+   "ende": 103476,
+   "punkte": 1449
   },
   {
    "id": "5f48cfd407fda652fc3f8c45",
@@ -1891,7 +2044,8 @@
    "platz": 37,
    "feld": 60,
    "start": 78907,
-   "ende": 80918
+   "ende": 80918,
+   "punkte": 1590
   },
   {
    "id": "5f50c98d1a9a885b3b358eb5",
@@ -1901,7 +2055,8 @@
    "platz": 38,
    "feld": 60,
    "start": 78504,
-   "ende": 80568
+   "ende": 80568,
+   "punkte": 1592
   },
   {
    "id": "5f48da9e4b9b885cbedd3cea",
@@ -1911,7 +2066,8 @@
    "platz": 39,
    "feld": 60,
    "start": 16752,
-   "ende": 17517
+   "ende": 17517,
+   "punkte": 1918
   },
   {
    "id": "5f48cf0c4b9b885cbed93c41",
@@ -1921,7 +2077,8 @@
    "platz": 40,
    "feld": 60,
    "start": 16752,
-   "ende": 17649
+   "ende": 17649,
+   "punkte": 1917
   },
   {
    "id": "5f48cf0c07fda652fc3f2f67",
@@ -1931,7 +2088,8 @@
    "platz": 41,
    "feld": 60,
    "start": 16990,
-   "ende": 18684
+   "ende": 18684,
+   "punkte": 1910
   },
   {
    "id": "5f48edaf07fda652fc403870",
@@ -1941,7 +2099,8 @@
    "platz": 42,
    "feld": 60,
    "start": 13730,
-   "ende": 15218
+   "ende": 15218,
+   "punkte": 1935
   },
   {
    "id": "5f48d32207fda652fc3f9c04",
@@ -1951,7 +2110,8 @@
    "platz": 43,
    "feld": 60,
    "start": 33752,
-   "ende": 40374
+   "ende": 40374,
+   "punkte": 1790
   },
   {
    "id": "5f48d7cf4b9b885cbedbd9ca",
@@ -1961,7 +2121,8 @@
    "platz": 44,
    "feld": 60,
    "start": 30195,
-   "ende": 36848
+   "ende": 36848,
+   "punkte": 1807
   },
   {
    "id": "5f48ceff4b9b885cbed9367c",
@@ -1971,7 +2132,8 @@
    "platz": 45,
    "feld": 60,
    "start": 2802,
-   "ende": 3516
+   "ende": 3516,
+   "punkte": 2068
   },
   {
    "id": "5f48ceea4b9b885cbed92c6a",
@@ -1981,7 +2143,8 @@
    "platz": 46,
    "feld": 60,
    "start": 3551,
-   "ende": 4890
+   "ende": 4890,
+   "punkte": 2043
   },
   {
    "id": "5f48d38107fda652fc3fc8da",
@@ -1991,7 +2154,8 @@
    "platz": 47,
    "feld": 60,
    "start": 19512,
-   "ende": 28806
+   "ende": 28806,
+   "punkte": 1849
   },
   {
    "id": "5f48d8f04b9b885cbedc5902",
@@ -2001,7 +2165,8 @@
    "platz": 48,
    "feld": 60,
    "start": 2056,
-   "ende": 3180
+   "ende": 3180,
+   "punkte": 2075
   },
   {
    "id": "5f48d35c4b9b885cbed9e43d",
@@ -2011,7 +2176,8 @@
    "platz": 49,
    "feld": 60,
    "start": 2014,
-   "ende": 3556
+   "ende": 3556,
+   "punkte": 2067
   },
   {
    "id": "5f48d53a4b9b885cbedaad3a",
@@ -2021,7 +2187,8 @@
    "platz": 50,
    "feld": 60,
    "start": 19018,
-   "ende": 34201
+   "ende": 34201,
+   "punkte": 1821
   },
   {
    "id": "5f48d34d4b9b885cbed9dd9a",
@@ -2031,7 +2198,8 @@
    "platz": 51,
    "feld": 60,
    "start": 6405,
-   "ende": 11575
+   "ende": 11575,
+   "punkte": 1965
   },
   {
    "id": "5f9aab81c5f34e449a1d7010",
@@ -2041,7 +2209,8 @@
    "platz": 52,
    "feld": 60,
    "start": 10638,
-   "ende": 19442
+   "ende": 19442,
+   "punkte": 1905
   },
   {
    "id": "5f48cf104b9b885cbed93e0f",
@@ -2051,7 +2220,8 @@
    "platz": 53,
    "feld": 60,
    "start": 7441,
-   "ende": 13973
+   "ende": 13973,
+   "punkte": 1945
   },
   {
    "id": "5f48dbe14b9b885cbedd877f",
@@ -2061,7 +2231,8 @@
    "platz": 54,
    "feld": 60,
    "start": 10999,
-   "ende": 26625
+   "ende": 26625,
+   "punkte": 1861
   },
   {
    "id": "5f48d3aa4b9b885cbeda0595",
@@ -2071,7 +2242,8 @@
    "platz": 55,
    "feld": 60,
    "start": 17515,
-   "ende": 52080
+   "ende": 52080,
+   "punkte": 1733
   },
   {
    "id": "5f48d37f07fda652fc3fc828",
@@ -2081,7 +2253,8 @@
    "platz": 56,
    "feld": 60,
    "start": 18020,
-   "ende": 63259
+   "ende": 63259,
+   "punkte": 1680
   },
   {
    "id": "5f48d3724b9b885cbed9ed3c",
@@ -2091,7 +2264,8 @@
    "platz": 57,
    "feld": 60,
    "start": 2056,
-   "ende": 9063
+   "ende": 9063,
+   "punkte": 1989
   },
   {
    "id": "5f48da9c4b9b885cbedd3b8d",
@@ -2101,7 +2275,8 @@
    "platz": 58,
    "feld": 60,
    "start": 8780,
-   "ende": 45701
+   "ende": 45701,
+   "punkte": 1764
   },
   {
    "id": "5f48d93f4b9b885cbedc8323",
@@ -2111,7 +2286,8 @@
    "platz": 59,
    "feld": 60,
    "start": 1377,
-   "ende": 7839
+   "ende": 7839,
+   "punkte": 2003
   },
   {
    "id": "5f48cef707fda652fc3f251f",
@@ -2121,7 +2297,8 @@
    "platz": 60,
    "feld": 60,
    "start": 172,
-   "ende": 1661
+   "ende": 1661,
+   "punkte": 2118
   },
   {
    "id": "5f48dcdc4b9b885cbede0daf",
@@ -2131,7 +2308,8 @@
    "platz": 1,
    "feld": 61,
    "start": 1953,
-   "ende": 102
+   "ende": 102,
+   "punkte": 2678
   },
   {
    "id": "5f48cfb14b9b885cbed980d1",
@@ -2141,7 +2319,8 @@
    "platz": 2,
    "feld": 61,
    "start": 1738,
-   "ende": 162
+   "ende": 162,
+   "punkte": 2654
   },
   {
    "id": "5f48d9ac4b9b885cbedcbd2b",
@@ -2151,7 +2330,8 @@
    "platz": 3,
    "feld": 61,
    "start": 15790,
-   "ende": 1946
+   "ende": 1946,
+   "punkte": 2472
   },
   {
    "id": "5f48da9e4b9b885cbedd3cea",
@@ -2161,7 +2341,8 @@
    "platz": 4,
    "feld": 61,
    "start": 6436,
-   "ende": 863
+   "ende": 863,
+   "punkte": 2543
   },
   {
    "id": "5f48dca04b9b885cbeddee66",
@@ -2171,7 +2352,8 @@
    "platz": 5,
    "feld": 61,
    "start": 15600,
-   "ende": 2629
+   "ende": 2629,
+   "punkte": 2444
   },
   {
    "id": "5f48dbdc4b9b885cbedd84a7",
@@ -2181,7 +2363,8 @@
    "platz": 6,
    "feld": 61,
    "start": 24859,
-   "ende": 5189
+   "ende": 5189,
+   "punkte": 2376
   },
   {
    "id": "5f48dbdc4b9b885cbedd84ea",
@@ -2191,7 +2374,8 @@
    "platz": 7,
    "feld": 61,
    "start": 2990,
-   "ende": 670
+   "ende": 670,
+   "punkte": 2562
   },
   {
    "id": "5f48ceff4b9b885cbed9367c",
@@ -2201,7 +2385,8 @@
    "platz": 8,
    "feld": 61,
    "start": 30077,
-   "ende": 7818
+   "ende": 7818,
+   "punkte": 2327
   },
   {
    "id": "5f48d35b07fda652fc3fb6e9",
@@ -2211,7 +2396,8 @@
    "platz": 9,
    "feld": 61,
    "start": 7637,
-   "ende": 2096
+   "ende": 2096,
+   "punkte": 2465
   },
   {
    "id": "5f48cf104b9b885cbed93e0f",
@@ -2221,7 +2407,8 @@
    "platz": 10,
    "feld": 61,
    "start": 84230,
-   "ende": 23565
+   "ende": 23565,
+   "punkte": 2153
   },
   {
    "id": "5f48d3cb07fda652fc3fec14",
@@ -2231,7 +2418,8 @@
    "platz": 11,
    "feld": 61,
    "start": 13020,
-   "ende": 3854
+   "ende": 3854,
+   "punkte": 2408
   },
   {
    "id": "5f48cef307fda652fc3f2380",
@@ -2241,7 +2429,8 @@
    "platz": 12,
    "feld": 61,
    "start": 19829,
-   "ende": 6403
+   "ende": 6403,
+   "punkte": 2352
   },
   {
    "id": "5f48cf0c07fda652fc3f2f67",
@@ -2251,7 +2440,8 @@
    "platz": 13,
    "feld": 61,
    "start": 61405,
-   "ende": 24626
+   "ende": 24626,
+   "punkte": 2144
   },
   {
    "id": "5f575103a4c3633b4f13285c",
@@ -2261,7 +2451,8 @@
    "platz": 14,
    "feld": 61,
    "start": 39147,
-   "ende": 16223
+   "ende": 16223,
+   "punkte": 2221
   },
   {
    "id": "5f490ed207fda652fc41d62d",
@@ -2271,7 +2462,8 @@
    "platz": 15,
    "feld": 61,
    "start": 39147,
-   "ende": 16600
+   "ende": 16600,
+   "punkte": 2217
   },
   {
    "id": "5f48d34d4b9b885cbed9dd9a",
@@ -2281,7 +2473,8 @@
    "platz": 16,
    "feld": 61,
    "start": 59172,
-   "ende": 27219
+   "ende": 27219,
+   "punkte": 2124
   },
   {
    "id": "5f48cef707fda652fc3f251f",
@@ -2291,7 +2484,8 @@
    "platz": 17,
    "feld": 61,
    "start": 77602,
-   "ende": 36484
+   "ende": 36484,
+   "punkte": 2057
   },
   {
    "id": "5f48d93f4b9b885cbedc8323",
@@ -2301,7 +2495,8 @@
    "platz": 18,
    "feld": 61,
    "start": 32798,
-   "ende": 16110
+   "ende": 16110,
+   "punkte": 2222
   },
   {
    "id": "5f48d35c4b9b885cbed9e43d",
@@ -2311,7 +2506,8 @@
    "platz": 19,
    "feld": 61,
    "start": 12712,
-   "ende": 6294
+   "ende": 6294,
+   "punkte": 2354
   },
   {
    "id": "64cced3d7fe1cd2de4777997",
@@ -2321,7 +2517,8 @@
    "platz": 20,
    "feld": 61,
    "start": 2630,
-   "ende": 1397
+   "ende": 1397,
+   "punkte": 2500
   },
   {
    "id": "5f49024e4b9b885cbedf5c1e",
@@ -2331,7 +2528,8 @@
    "platz": 21,
    "feld": 61,
    "start": 698,
-   "ende": 434
+   "ende": 434,
+   "punkte": 2593
   },
   {
    "id": "5f48d99c4b9b885cbedcb471",
@@ -2341,7 +2539,8 @@
    "platz": 22,
    "feld": 61,
    "start": 52577,
-   "ende": 33255
+   "ende": 33255,
+   "punkte": 2080
   },
   {
    "id": "5f48dca24b9b885cbeddef3c",
@@ -2351,7 +2550,8 @@
    "platz": 23,
    "feld": 61,
    "start": 82335,
-   "ende": 53250
+   "ende": 53250,
+   "punkte": 1948
   },
   {
    "id": "5f48cf314b9b885cbed94b98",
@@ -2361,7 +2561,8 @@
    "platz": 24,
    "feld": 61,
    "start": 46640,
-   "ende": 30474
+   "ende": 30474,
+   "punkte": 2100
   },
   {
    "id": "5f48da714b9b885cbedd24b2",
@@ -2371,7 +2572,8 @@
    "platz": 25,
    "feld": 61,
    "start": 4385,
-   "ende": 2899
+   "ende": 2899,
+   "punkte": 2434
   },
   {
    "id": "5f48dbe34b9b885cbedd88a7",
@@ -2381,7 +2583,8 @@
    "platz": 26,
    "feld": 61,
    "start": 3053,
-   "ende": 2027
+   "ende": 2027,
+   "punkte": 2468
   },
   {
    "id": "5f48d8f04b9b885cbedc5902",
@@ -2391,7 +2594,8 @@
    "platz": 27,
    "feld": 61,
    "start": 42550,
-   "ende": 28527
+   "ende": 28527,
+   "punkte": 2114
   },
   {
    "id": "5f48cf954b9b885cbed9748a",
@@ -2401,7 +2605,8 @@
    "platz": 28,
    "feld": 61,
    "start": 38562,
-   "ende": 26972
+   "ende": 26972,
+   "punkte": 2126
   },
   {
    "id": "5f48d8784b9b885cbedc3160",
@@ -2411,7 +2616,8 @@
    "platz": 29,
    "feld": 61,
    "start": 83276,
-   "ende": 58520
+   "ende": 58520,
+   "punkte": 1915
   },
   {
    "id": "5f636a4b1da839062c77300a",
@@ -2421,7 +2627,8 @@
    "platz": 30,
    "feld": 61,
    "start": 120547,
-   "ende": 87335
+   "ende": 87335,
+   "punkte": 1732
   },
   {
    "id": "5f48cf9507fda652fc3f6e0c",
@@ -2431,7 +2638,8 @@
    "platz": 31,
    "feld": 61,
    "start": 86384,
-   "ende": 63455
+   "ende": 63455,
+   "punkte": 1884
   },
   {
    "id": "5f48d3644b9b885cbed9e771",
@@ -2441,7 +2649,8 @@
    "platz": 32,
    "feld": 61,
    "start": 93376,
-   "ende": 69185
+   "ende": 69185,
+   "punkte": 1849
   },
   {
    "id": "5f48cf954b9b885cbed974b0",
@@ -2451,7 +2660,8 @@
    "platz": 33,
    "feld": 61,
    "start": 23088,
-   "ende": 17132
+   "ende": 17132,
+   "punkte": 2212
   },
   {
    "id": "5f48ceea4b9b885cbed92c6a",
@@ -2461,7 +2671,8 @@
    "platz": 34,
    "feld": 61,
    "start": 36979,
-   "ende": 28127
+   "ende": 28127,
+   "punkte": 2117
   },
   {
    "id": "5f48dc1e4b9b885cbedda895",
@@ -2471,7 +2682,8 @@
    "platz": 35,
    "feld": 61,
    "start": 31292,
-   "ende": 24989
+   "ende": 24989,
+   "punkte": 2141
   },
   {
    "id": "5f48d3724b9b885cbed9ed3c",
@@ -2481,7 +2693,8 @@
    "platz": 36,
    "feld": 61,
    "start": 25088,
-   "ende": 20059
+   "ende": 20059,
+   "punkte": 2184
   },
   {
    "id": "5f48da9c4b9b885cbedd3b8d",
@@ -2491,7 +2704,8 @@
    "platz": 37,
    "feld": 61,
    "start": 62699,
-   "ende": 50226
+   "ende": 50226,
+   "punkte": 1967
   },
   {
    "id": "5f48d38107fda652fc3fc8da",
@@ -2501,7 +2715,8 @@
    "platz": 38,
    "feld": 61,
    "start": 32798,
-   "ende": 26836
+   "ende": 26836,
+   "punkte": 2127
   },
   {
    "id": "5f48dc884b9b885cbedde158",
@@ -2511,7 +2726,8 @@
    "platz": 39,
    "feld": 61,
    "start": 54699,
-   "ende": 46425
+   "ende": 46425,
+   "punkte": 1991
   },
   {
    "id": "5f48d37f07fda652fc3fc828",
@@ -2521,7 +2737,8 @@
    "platz": 40,
    "feld": 61,
    "start": 134408,
-   "ende": 114381
+   "ende": 114381,
+   "punkte": 1520
   },
   {
    "id": "5f48ced44b9b885cbed9210b",
@@ -2531,7 +2748,8 @@
    "platz": 41,
    "feld": 61,
    "start": 48063,
-   "ende": 41430
+   "ende": 41430,
+   "punkte": 2024
   },
   {
    "id": "5f48daac4b9b885cbedd4495",
@@ -2541,7 +2759,8 @@
    "platz": 42,
    "feld": 61,
    "start": 111161,
-   "ende": 97020
+   "ende": 97020,
+   "punkte": 1664
   },
   {
    "id": "5f48dbe14b9b885cbedd877f",
@@ -2551,7 +2770,8 @@
    "platz": 43,
    "feld": 61,
    "start": 3264,
-   "ende": 2854
+   "ende": 2854,
+   "punkte": 2436
   },
   {
    "id": "5f48edaf07fda652fc403870",
@@ -2561,7 +2781,8 @@
    "platz": 44,
    "feld": 61,
    "start": 31562,
-   "ende": 28254
+   "ende": 28254,
+   "punkte": 2116
   },
   {
    "id": "5f48cfd407fda652fc3f8c45",
@@ -2571,7 +2792,8 @@
    "platz": 45,
    "feld": 61,
    "start": 45710,
-   "ende": 41430
+   "ende": 41430,
+   "punkte": 2024
   },
   {
    "id": "5f48d32f07fda652fc3fa1e1",
@@ -2581,7 +2803,8 @@
    "platz": 46,
    "feld": 61,
    "start": 89150,
-   "ende": 81083
+   "ende": 81083,
+   "punkte": 1773
   },
   {
    "id": "5f48cf0c4b9b885cbed93c41",
@@ -2591,7 +2814,8 @@
    "platz": 47,
    "feld": 61,
    "start": 4880,
-   "ende": 4456
+   "ende": 4456,
+   "punkte": 2393
   },
   {
    "id": "5f48d32207fda652fc3f9c04",
@@ -2601,7 +2825,8 @@
    "platz": 48,
    "feld": 61,
    "start": 52577,
-   "ende": 49582
+   "ende": 49582,
+   "punkte": 1971
   },
   {
    "id": "5f48d3aa4b9b885cbeda0595",
@@ -2611,7 +2836,8 @@
    "platz": 49,
    "feld": 61,
    "start": 17044,
-   "ende": 16824
+   "ende": 16824,
+   "punkte": 2215
   },
   {
    "id": "5f48d7cf4b9b885cbedbd9ca",
@@ -2621,7 +2847,8 @@
    "platz": 50,
    "feld": 61,
    "start": 4734,
-   "ende": 4792
+   "ende": 4792,
+   "punkte": 2385
   },
   {
    "id": "610d421391e9a17d14060ce7",
@@ -2631,7 +2858,8 @@
    "platz": 51,
    "feld": 61,
    "start": 2208,
-   "ende": 2606
+   "ende": 2606,
+   "punkte": 2445
   },
   {
    "id": "627d59edb6c8d82028360933",
@@ -2641,7 +2869,8 @@
    "platz": 52,
    "feld": 61,
    "start": 23306,
-   "ende": 27726
+   "ende": 27726,
+   "punkte": 2120
   },
   {
    "id": "5f50c98d1a9a885b3b358eb5",
@@ -2651,7 +2880,8 @@
    "platz": 53,
    "feld": 61,
    "start": 647,
-   "ende": 773
+   "ende": 773,
+   "punkte": 2551
   },
   {
    "id": "5f48cf8f07fda652fc3f6b65",
@@ -2661,7 +2891,8 @@
    "platz": 54,
    "feld": 61,
    "start": 9492,
-   "ende": 12283
+   "ende": 12283,
+   "punkte": 2265
   },
   {
    "id": "5f9aab81c5f34e449a1d7010",
@@ -2671,7 +2902,8 @@
    "platz": 55,
    "feld": 61,
    "start": 31562,
-   "ende": 44948
+   "ende": 44948,
+   "punkte": 2001
   },
   {
    "id": "5f48dc0b4b9b885cbedd9df7",
@@ -2681,7 +2913,8 @@
    "platz": 56,
    "feld": 61,
    "start": 2289,
-   "ende": 3375
+   "ende": 3375,
+   "punkte": 2420
   },
   {
    "id": "5f48cf6607fda652fc3f57c5",
@@ -2691,7 +2924,8 @@
    "platz": 57,
    "feld": 61,
    "start": 1395,
-   "ende": 2967
+   "ende": 2967,
+   "punkte": 2432
   },
   {
    "id": "5f48dbb34b9b885cbedd7030",
@@ -2701,7 +2935,8 @@
    "platz": 58,
    "feld": 61,
    "start": 5452,
-   "ende": 11763
+   "ende": 11763,
+   "punkte": 2271
   },
   {
    "id": "5f48d53a4b9b885cbedaad3a",
@@ -2711,7 +2946,8 @@
    "platz": 59,
    "feld": 61,
    "start": 2672,
-   "ende": 8262
+   "ende": 8262,
+   "punkte": 2320
   },
   {
    "id": "5f48d3a407fda652fc3fd9d1",
@@ -2721,7 +2957,8 @@
    "platz": 60,
    "feld": 61,
    "start": 1342,
-   "ende": 8823
+   "ende": 8823,
+   "punkte": 2311
   },
   {
    "id": "5f48cf6907fda652fc3f58d2",
@@ -2731,7 +2968,8 @@
    "platz": 61,
    "feld": 61,
    "start": 155,
-   "ende": 1202
+   "ende": 1202,
+   "punkte": 2514
   },
   {
    "id": "5f48cfb14b9b885cbed980d1",
@@ -2741,7 +2979,8 @@
    "platz": 1,
    "feld": 62,
    "start": 26969,
-   "ende": 250
+   "ende": 250,
+   "punkte": 2264
   },
   {
    "id": "5f48cf0c07fda652fc3f2f67",
@@ -2751,7 +2990,8 @@
    "platz": 2,
    "feld": 62,
    "start": 9989,
-   "ende": 208
+   "ende": 208,
+   "punkte": 2274
   },
   {
    "id": "5f48cef307fda652fc3f2380",
@@ -2761,7 +3001,8 @@
    "platz": 3,
    "feld": 62,
    "start": 15937,
-   "ende": 591
+   "ende": 591,
+   "punkte": 2213
   },
   {
    "id": "5f48da9e4b9b885cbedd3cea",
@@ -2771,7 +3012,8 @@
    "platz": 4,
    "feld": 62,
    "start": 4604,
-   "ende": 265
+   "ende": 265,
+   "punkte": 2261
   },
   {
    "id": "5f48d32207fda652fc3f9c04",
@@ -2781,7 +3023,8 @@
    "platz": 5,
    "feld": 62,
    "start": 20386,
-   "ende": 1688
+   "ende": 1688,
+   "punkte": 2146
   },
   {
    "id": "5f48d35b07fda652fc3fb6e9",
@@ -2791,7 +3034,8 @@
    "platz": 6,
    "feld": 62,
    "start": 28284,
-   "ende": 2402
+   "ende": 2402,
+   "punkte": 2119
   },
   {
    "id": "5f48d34d4b9b885cbed9dd9a",
@@ -2801,7 +3045,8 @@
    "platz": 7,
    "feld": 62,
    "start": 27989,
-   "ende": 2530
+   "ende": 2530,
+   "punkte": 2115
   },
   {
    "id": "5f48d99c4b9b885cbedcb471",
@@ -2811,7 +3056,8 @@
    "platz": 8,
    "feld": 62,
    "start": 8250,
-   "ende": 755
+   "ende": 755,
+   "punkte": 2198
   },
   {
    "id": "610d421391e9a17d14060ce7",
@@ -2821,7 +3067,8 @@
    "platz": 9,
    "feld": 62,
    "start": 7560,
-   "ende": 719
+   "ende": 719,
+   "punkte": 2201
   },
   {
    "id": "5f48cf954b9b885cbed9748a",
@@ -2831,7 +3078,8 @@
    "platz": 10,
    "feld": 62,
    "start": 41784,
-   "ende": 4028
+   "ende": 4028,
+   "punkte": 2079
   },
   {
    "id": "5f48d3cb07fda652fc3fec14",
@@ -2841,7 +3089,8 @@
    "platz": 11,
    "feld": 62,
    "start": 757,
-   "ende": 75
+   "ende": 75,
+   "punkte": 2324
   },
   {
    "id": "5f48d38107fda652fc3fc8da",
@@ -2851,7 +3100,8 @@
    "platz": 12,
    "feld": 62,
    "start": 22754,
-   "ende": 2325
+   "ende": 2325,
+   "punkte": 2122
   },
   {
    "id": "5f48dca24b9b885cbeddef3c",
@@ -2861,7 +3111,8 @@
    "platz": 13,
    "feld": 62,
    "start": 8250,
-   "ende": 961
+   "ende": 961,
+   "punkte": 2183
   },
   {
    "id": "5f48cf8f07fda652fc3f6b65",
@@ -2871,7 +3122,8 @@
    "platz": 14,
    "feld": 62,
    "start": 4604,
-   "ende": 591
+   "ende": 591,
+   "punkte": 2213
   },
   {
    "id": "5f48cf104b9b885cbed93e0f",
@@ -2881,7 +3133,8 @@
    "platz": 15,
    "feld": 62,
    "start": 2665,
-   "ende": 348
+   "ende": 348,
+   "punkte": 2246
   },
   {
    "id": "5f50c98d1a9a885b3b358eb5",
@@ -2891,7 +3144,8 @@
    "platz": 16,
    "feld": 62,
    "start": 31087,
-   "ende": 4410
+   "ende": 4410,
+   "punkte": 2071
   },
   {
    "id": "5f490ed207fda652fc41d62d",
@@ -2901,7 +3155,8 @@
    "platz": 17,
    "feld": 62,
    "start": 15937,
-   "ende": 2325
+   "ende": 2325,
+   "punkte": 2122
   },
   {
    "id": "5f48cf314b9b885cbed94b98",
@@ -2911,7 +3166,8 @@
    "platz": 18,
    "feld": 62,
    "start": 27989,
-   "ende": 4215
+   "ende": 4215,
+   "punkte": 2075
   },
   {
    "id": "5f48ceff4b9b885cbed9367c",
@@ -2921,7 +3177,8 @@
    "platz": 19,
    "feld": 62,
    "start": 93225,
-   "ende": 14443
+   "ende": 14443,
+   "punkte": 1949
   },
   {
    "id": "5f48d93f4b9b885cbedc8323",
@@ -2931,7 +3188,8 @@
    "platz": 20,
    "feld": 62,
    "start": 47593,
-   "ende": 7434
+   "ende": 7434,
+   "punkte": 2023
   },
   {
    "id": "5f48dbe34b9b885cbedd88a7",
@@ -2941,7 +3199,8 @@
    "platz": 21,
    "feld": 62,
    "start": 61549,
-   "ende": 9962
+   "ende": 9962,
+   "punkte": 1992
   },
   {
    "id": "5f48d3aa4b9b885cbeda0595",
@@ -2951,7 +3210,8 @@
    "platz": 22,
    "feld": 62,
    "start": 36058,
-   "ende": 6002
+   "ende": 6002,
+   "punkte": 2043
   },
   {
    "id": "5f48edaf07fda652fc403870",
@@ -2961,7 +3221,8 @@
    "platz": 23,
    "feld": 62,
    "start": 3065,
-   "ende": 577
+   "ende": 577,
+   "punkte": 2215
   },
   {
    "id": "5f48cf6907fda652fc3f58d2",
@@ -2971,7 +3232,8 @@
    "platz": 24,
    "feld": 62,
    "start": 16160,
-   "ende": 3076
+   "ende": 3076,
+   "punkte": 2101
   },
   {
    "id": "5f48cf0c4b9b885cbed93c41",
@@ -2981,7 +3243,8 @@
    "platz": 25,
    "feld": 62,
    "start": 82300,
-   "ende": 18528
+   "ende": 18528,
+   "punkte": 1917
   },
   {
    "id": "5f48d35c4b9b885cbed9e43d",
@@ -2991,7 +3254,8 @@
    "platz": 26,
    "feld": 62,
    "start": 3918,
-   "ende": 907
+   "ende": 907,
+   "punkte": 2187
   },
   {
    "id": "5f48dbb34b9b885cbedd7030",
@@ -3001,7 +3265,8 @@
    "platz": 27,
    "feld": 62,
    "start": 21234,
-   "ende": 4999
+   "ende": 4999,
+   "punkte": 2060
   },
   {
    "id": "64cced3d7fe1cd2de4777997",
@@ -3011,7 +3276,8 @@
    "platz": 28,
    "feld": 62,
    "start": 2981,
-   "ende": 719
+   "ende": 719,
+   "punkte": 2201
   },
   {
    "id": "5f48d9ac4b9b885cbedcbd2b",
@@ -3021,7 +3287,8 @@
    "platz": 29,
    "feld": 62,
    "start": 10343,
-   "ende": 2577
+   "ende": 2577,
+   "punkte": 2114
   },
   {
    "id": "5f48da714b9b885cbedd24b2",
@@ -3031,7 +3298,8 @@
    "platz": 30,
    "feld": 62,
    "start": 5712,
-   "ende": 1536
+   "ende": 1536,
+   "punkte": 2152
   },
   {
    "id": "5f48dbdc4b9b885cbedd84ea",
@@ -3041,7 +3309,8 @@
    "platz": 31,
    "feld": 62,
    "start": 15711,
-   "ende": 4310
+   "ende": 4310,
+   "punkte": 2073
   },
   {
    "id": "5f48d3724b9b885cbed9ed3c",
@@ -3051,7 +3320,8 @@
    "platz": 32,
    "feld": 62,
    "start": 61549,
-   "ende": 16945
+   "ende": 16945,
+   "punkte": 1929
   },
   {
    "id": "5f49024e4b9b885cbedf5c1e",
@@ -3061,7 +3331,8 @@
    "platz": 33,
    "feld": 62,
    "start": 1695,
-   "ende": 480
+   "ende": 480,
+   "punkte": 2226
   },
   {
    "id": "5f9aab81c5f34e449a1d7010",
@@ -3071,7 +3342,8 @@
    "platz": 34,
    "feld": 62,
    "start": 36058,
-   "ende": 10621
+   "ende": 10621,
+   "punkte": 1985
   },
   {
    "id": "5f48d8784b9b885cbedc3160",
@@ -3081,7 +3353,8 @@
    "platz": 35,
    "feld": 62,
    "start": 13475,
-   "ende": 4410
+   "ende": 4410,
+   "punkte": 2071
   },
   {
    "id": "5f48dc884b9b885cbedde158",
@@ -3091,7 +3364,8 @@
    "platz": 36,
    "feld": 62,
    "start": 69407,
-   "ende": 23015
+   "ende": 23015,
+   "punkte": 1886
   },
   {
    "id": "5f48dbe14b9b885cbedd877f",
@@ -3101,7 +3375,8 @@
    "platz": 37,
    "feld": 62,
    "start": 47593,
-   "ende": 17743
+   "ende": 17743,
+   "punkte": 1923
   },
   {
    "id": "5f48cf6607fda652fc3f57c5",
@@ -3111,7 +3386,8 @@
    "platz": 38,
    "feld": 62,
    "start": 69874,
-   "ende": 26725
+   "ende": 26725,
+   "punkte": 1863
   },
   {
    "id": "5f48ced44b9b885cbed9210b",
@@ -3121,7 +3397,8 @@
    "platz": 39,
    "feld": 62,
    "start": 21841,
-   "ende": 8360
+   "ende": 8360,
+   "punkte": 2011
   },
   {
    "id": "5f48d32f07fda652fc3fa1e1",
@@ -3131,7 +3408,8 @@
    "platz": 40,
    "feld": 62,
    "start": 13245,
-   "ende": 5434
+   "ende": 5434,
+   "punkte": 2052
   },
   {
    "id": "5f48dcdc4b9b885cbede0daf",
@@ -3141,7 +3419,8 @@
    "platz": 41,
    "feld": 62,
    "start": 32894,
-   "ende": 13665
+   "ende": 13665,
+   "punkte": 1956
   },
   {
    "id": "5f48dc1e4b9b885cbedda895",
@@ -3151,7 +3430,8 @@
    "platz": 42,
    "feld": 62,
    "start": 589,
-   "ende": 250
+   "ende": 250,
+   "punkte": 2264
   },
   {
    "id": "5f48dbdc4b9b885cbedd84a7",
@@ -3161,7 +3441,8 @@
    "platz": 43,
    "feld": 62,
    "start": 12040,
-   "ende": 5549
+   "ende": 5549,
+   "punkte": 2050
   },
   {
    "id": "5f48da9c4b9b885cbedd3b8d",
@@ -3171,7 +3452,8 @@
    "platz": 44,
    "feld": 62,
    "start": 53113,
-   "ende": 28296
+   "ende": 28296,
+   "punkte": 1854
   },
   {
    "id": "5f48daac4b9b885cbedd4495",
@@ -3181,7 +3463,8 @@
    "platz": 45,
    "feld": 62,
    "start": 65945,
-   "ende": 37109
+   "ende": 37109,
+   "punkte": 1806
   },
   {
    "id": "5f48d37f07fda652fc3fc828",
@@ -3191,7 +3474,8 @@
    "platz": 46,
    "feld": 62,
    "start": 104499,
-   "ende": 64179
+   "ende": 64179,
+   "punkte": 1676
   },
   {
    "id": "5f48d3a407fda652fc3fd9d1",
@@ -3201,7 +3485,8 @@
    "platz": 47,
    "feld": 62,
    "start": 2267,
-   "ende": 1412
+   "ende": 1412,
+   "punkte": 2158
   },
   {
    "id": "5f48dca04b9b885cbeddee66",
@@ -3211,7 +3496,8 @@
    "platz": 48,
    "feld": 62,
    "start": 19234,
-   "ende": 11989
+   "ende": 11989,
+   "punkte": 1971
   },
   {
    "id": "5f48dc0b4b9b885cbedd9df7",
@@ -3221,7 +3507,8 @@
    "platz": 49,
    "feld": 62,
    "start": 13937,
-   "ende": 8997
+   "ende": 8997,
+   "punkte": 2003
   },
   {
    "id": "5f48ceea4b9b885cbed92c6a",
@@ -3231,7 +3518,8 @@
    "platz": 50,
    "feld": 62,
    "start": 96167,
-   "ende": 63748
+   "ende": 63748,
+   "punkte": 1678
   },
   {
    "id": "5f48d3644b9b885cbed9e771",
@@ -3241,7 +3529,8 @@
    "platz": 51,
    "feld": 62,
    "start": 43521,
-   "ende": 30782
+   "ende": 30782,
+   "punkte": 1840
   },
   {
    "id": "5f48d7cf4b9b885cbedbd9ca",
@@ -3251,7 +3540,8 @@
    "platz": 52,
    "feld": 62,
    "start": 5593,
-   "ende": 3970
+   "ende": 3970,
+   "punkte": 2080
   },
   {
    "id": "5f48cef707fda652fc3f251f",
@@ -3261,7 +3551,8 @@
    "platz": 53,
    "feld": 62,
    "start": 1587,
-   "ende": 1163
+   "ende": 1163,
+   "punkte": 2171
   },
   {
    "id": "5f575103a4c3633b4f13285c",
@@ -3271,7 +3562,8 @@
    "platz": 54,
    "feld": 62,
    "start": 94857,
-   "ende": 69639
+   "ende": 69639,
+   "punkte": 1651
   },
   {
    "id": "5f48cf9507fda652fc3f6e0c",
@@ -3281,7 +3573,8 @@
    "platz": 55,
    "feld": 62,
    "start": 89150,
-   "ende": 68103
+   "ende": 68103,
+   "punkte": 1658
   },
   {
    "id": "627d59edb6c8d82028360933",
@@ -3291,7 +3584,8 @@
    "platz": 56,
    "feld": 62,
    "start": 108084,
-   "ende": 85748
+   "ende": 85748,
+   "punkte": 1574
   },
   {
    "id": "5f48d8f04b9b885cbedc5902",
@@ -3301,7 +3595,8 @@
    "platz": 57,
    "feld": 62,
    "start": 5077,
-   "ende": 4626
+   "ende": 4626,
+   "punkte": 2067
   },
   {
    "id": "5f48cfd407fda652fc3f8c45",
@@ -3311,7 +3606,8 @@
    "platz": 58,
    "feld": 62,
    "start": 61549,
-   "ende": 70958
+   "ende": 70958,
+   "punkte": 1645
   },
   {
    "id": "65db47f2219ff333ea1bf1cb",
@@ -3321,7 +3617,8 @@
    "platz": 59,
    "feld": 62,
    "start": 110841,
-   "ende": 130973
+   "ende": 130973,
+   "punkte": 1232
   },
   {
    "id": "5f48cf954b9b885cbed974b0",
@@ -3331,7 +3628,8 @@
    "platz": 60,
    "feld": 62,
    "start": 17158,
-   "ende": 32767
+   "ende": 32767,
+   "punkte": 1829
   },
   {
    "id": "5f636a4b1da839062c77300a",
@@ -3341,7 +3639,8 @@
    "platz": 61,
    "feld": 62,
    "start": 2900,
-   "ende": 11570
+   "ende": 11570,
+   "punkte": 1975
   },
   {
    "id": "5f48d53a4b9b885cbedaad3a",
@@ -3351,7 +3650,8 @@
    "platz": 62,
    "feld": 62,
    "start": 27,
-   "ende": 5498
+   "ende": 5498,
+   "punkte": 2051
   },
   {
    "id": "5f48dbdc4b9b885cbedd84a7",
@@ -3361,7 +3661,8 @@
    "platz": 1,
    "feld": 60,
    "start": 5190,
-   "ende": 370
+   "ende": 370,
+   "punkte": 2458
   },
   {
    "id": "5f48cf6607fda652fc3f57c5",
@@ -3371,7 +3672,8 @@
    "platz": 2,
    "feld": 60,
    "start": 42967,
-   "ende": 3785
+   "ende": 3785,
+   "punkte": 2272
   },
   {
    "id": "5f48d3cb07fda652fc3fec14",
@@ -3381,7 +3683,8 @@
    "platz": 3,
    "feld": 60,
    "start": 2394,
-   "ende": 215
+   "ende": 215,
+   "punkte": 2487
   },
   {
    "id": "5f48dbe34b9b885cbedd88a7",
@@ -3391,7 +3694,8 @@
    "platz": 4,
    "feld": 60,
    "start": 5571,
-   "ende": 514
+   "ende": 514,
+   "punkte": 2435
   },
   {
    "id": "5f48da9e4b9b885cbedd3cea",
@@ -3401,7 +3705,8 @@
    "platz": 5,
    "feld": 60,
    "start": 5802,
-   "ende": 640
+   "ende": 640,
+   "punkte": 2418
   },
   {
    "id": "5f48d8784b9b885cbedc3160",
@@ -3411,7 +3716,8 @@
    "platz": 6,
    "feld": 60,
    "start": 48435,
-   "ende": 6271
+   "ende": 6271,
+   "punkte": 2220
   },
   {
    "id": "5f48cf6907fda652fc3f58d2",
@@ -3421,7 +3727,8 @@
    "platz": 7,
    "feld": 60,
    "start": 226,
-   "ende": 40
+   "ende": 40,
+   "punkte": 2566
   },
   {
    "id": "5f48d93f4b9b885cbedc8323",
@@ -3431,7 +3738,8 @@
    "platz": 8,
    "feld": 60,
    "start": 8784,
-   "ende": 1717
+   "ende": 1717,
+   "punkte": 2344
   },
   {
    "id": "5f48d32207fda652fc3f9c04",
@@ -3441,7 +3749,8 @@
    "platz": 9,
    "feld": 60,
    "start": 1112,
-   "ende": 237
+   "ende": 237,
+   "punkte": 2483
   },
   {
    "id": "5f48d3724b9b885cbed9ed3c",
@@ -3451,7 +3760,8 @@
    "platz": 10,
    "feld": 60,
    "start": 13929,
-   "ende": 3614
+   "ende": 3614,
+   "punkte": 2276
   },
   {
    "id": "5f48dc1e4b9b885cbedda895",
@@ -3461,7 +3771,8 @@
    "platz": 11,
    "feld": 60,
    "start": 2003,
-   "ende": 545
+   "ende": 545,
+   "punkte": 2431
   },
   {
    "id": "5f9aab81c5f34e449a1d7010",
@@ -3471,7 +3782,8 @@
    "platz": 12,
    "feld": 60,
    "start": 4555,
-   "ende": 1252
+   "ende": 1252,
+   "punkte": 2370
   },
   {
    "id": "5f48cf954b9b885cbed974b0",
@@ -3481,7 +3793,8 @@
    "platz": 13,
    "feld": 60,
    "start": 7739,
-   "ende": 2272
+   "ende": 2272,
+   "punkte": 2320
   },
   {
    "id": "5f48dbdc4b9b885cbedd84ea",
@@ -3491,7 +3804,8 @@
    "platz": 14,
    "feld": 60,
    "start": 25405,
-   "ende": 7821
+   "ende": 7821,
+   "punkte": 2193
   },
   {
    "id": "5f48cf104b9b885cbed93e0f",
@@ -3501,7 +3815,8 @@
    "platz": 15,
    "feld": 60,
    "start": 1001,
-   "ende": 326
+   "ende": 326,
+   "punkte": 2465
   },
   {
    "id": "5f49024e4b9b885cbedf5c1e",
@@ -3511,7 +3826,8 @@
    "platz": 16,
    "feld": 60,
    "start": 547,
-   "ende": 179
+   "ende": 179,
+   "punkte": 2494
   },
   {
    "id": "5f48dbe14b9b885cbedd877f",
@@ -3521,7 +3837,8 @@
    "platz": 17,
    "feld": 60,
    "start": 5382,
-   "ende": 1900
+   "ende": 1900,
+   "punkte": 2336
   },
   {
    "id": "5f48ceff4b9b885cbed9367c",
@@ -3531,7 +3848,8 @@
    "platz": 18,
    "feld": 60,
    "start": 682,
-   "ende": 245
+   "ende": 245,
+   "punkte": 2481
   },
   {
    "id": "5f636a4b1da839062c77300a",
@@ -3541,7 +3859,8 @@
    "platz": 19,
    "feld": 60,
    "start": 19473,
-   "ende": 7110
+   "ende": 7110,
+   "punkte": 2205
   },
   {
    "id": "5f48dc884b9b885cbedde158",
@@ -3551,7 +3870,8 @@
    "platz": 20,
    "feld": 60,
    "start": 27392,
-   "ende": 10290
+   "ende": 10290,
+   "punkte": 2157
   },
   {
    "id": "5f48d8f04b9b885cbedc5902",
@@ -3561,7 +3881,8 @@
    "platz": 21,
    "feld": 60,
    "start": 11137,
-   "ende": 4348
+   "ende": 4348,
+   "punkte": 2259
   },
   {
    "id": "5f50c98d1a9a885b3b358eb5",
@@ -3571,7 +3892,8 @@
    "platz": 22,
    "feld": 60,
    "start": 24516,
-   "ende": 9606
+   "ende": 9606,
+   "punkte": 2166
   },
   {
    "id": "610d421391e9a17d14060ce7",
@@ -3581,7 +3903,8 @@
    "platz": 23,
    "feld": 60,
    "start": 8121,
-   "ende": 3244
+   "ende": 3244,
+   "punkte": 2286
   },
   {
    "id": "5f48cfb14b9b885cbed980d1",
@@ -3591,7 +3914,8 @@
    "platz": 24,
    "feld": 60,
    "start": 42238,
-   "ende": 16923
+   "ende": 16923,
+   "punkte": 2085
   },
   {
    "id": "5f48cef707fda652fc3f251f",
@@ -3601,7 +3925,8 @@
    "platz": 25,
    "feld": 60,
    "start": 730,
-   "ende": 370
+   "ende": 370,
+   "punkte": 2458
   },
   {
    "id": "5f48d53a4b9b885cbedaad3a",
@@ -3611,7 +3936,8 @@
    "platz": 26,
    "feld": 60,
    "start": 16482,
-   "ende": 8381
+   "ende": 8381,
+   "punkte": 2184
   },
   {
    "id": "5f48cf9507fda652fc3f6e0c",
@@ -3621,7 +3947,8 @@
    "platz": 27,
    "feld": 60,
    "start": 18028,
-   "ende": 9739
+   "ende": 9739,
+   "punkte": 2164
   },
   {
    "id": "5f48dca24b9b885cbeddef3c",
@@ -3631,7 +3958,8 @@
    "platz": 28,
    "feld": 60,
    "start": 16932,
-   "ende": 9828
+   "ende": 9828,
+   "punkte": 2163
   },
   {
    "id": "5f48cef307fda652fc3f2380",
@@ -3641,7 +3969,8 @@
    "platz": 29,
    "feld": 60,
    "start": 82,
-   "ende": 49
+   "ende": 49,
+   "punkte": 2559
   },
   {
    "id": "5f48da714b9b885cbedd24b2",
@@ -3651,7 +3980,8 @@
    "platz": 30,
    "feld": 60,
    "start": 62626,
-   "ende": 37978
+   "ende": 37978,
+   "punkte": 1931
   },
   {
    "id": "5f48cf0c4b9b885cbed93c41",
@@ -3661,7 +3991,8 @@
    "platz": 31,
    "feld": 60,
    "start": 13929,
-   "ende": 8846
+   "ende": 8846,
+   "punkte": 2177
   },
   {
    "id": "5f48d3644b9b885cbed9e771",
@@ -3671,7 +4002,8 @@
    "platz": 32,
    "feld": 60,
    "start": 93345,
-   "ende": 59386
+   "ende": 59386,
+   "punkte": 1811
   },
   {
    "id": "5f48dcdc4b9b885cbede0daf",
@@ -3681,7 +4013,8 @@
    "platz": 33,
    "feld": 60,
    "start": 15404,
-   "ende": 10593
+   "ende": 10593,
+   "punkte": 2153
   },
   {
    "id": "627d59edb6c8d82028360933",
@@ -3691,7 +4024,8 @@
    "platz": 34,
    "feld": 60,
    "start": 36432,
-   "ende": 25693
+   "ende": 25693,
+   "punkte": 2012
   },
   {
    "id": "5f48dbb34b9b885cbedd7030",
@@ -3701,7 +4035,8 @@
    "platz": 35,
    "feld": 60,
    "start": 348,
-   "ende": 250
+   "ende": 250,
+   "punkte": 2480
   },
   {
    "id": "5f48ced44b9b885cbed9210b",
@@ -3711,7 +4046,8 @@
    "platz": 36,
    "feld": 60,
    "start": 33718,
-   "ende": 24908
+   "ende": 24908,
+   "punkte": 2018
   },
   {
    "id": "5f575103a4c3633b4f13285c",
@@ -3721,7 +4057,8 @@
    "platz": 37,
    "feld": 60,
    "start": 10803,
-   "ende": 8136
+   "ende": 8136,
+   "punkte": 2188
   },
   {
    "id": "5f48d38107fda652fc3fc8da",
@@ -3731,7 +4068,8 @@
    "platz": 38,
    "feld": 60,
    "start": 99774,
-   "ende": 79537
+   "ende": 79537,
+   "punkte": 1703
   },
   {
    "id": "5f48d34d4b9b885cbed9dd9a",
@@ -3741,7 +4079,8 @@
    "platz": 39,
    "feld": 60,
    "start": 11512,
-   "ende": 9386
+   "ende": 9386,
+   "punkte": 2169
   },
   {
    "id": "5f48daac4b9b885cbedd4495",
@@ -3751,7 +4090,8 @@
    "platz": 40,
    "feld": 60,
    "start": 59624,
-   "ende": 52957
+   "ende": 52957,
+   "punkte": 1845
   },
   {
    "id": "5f48da9c4b9b885cbedd3b8d",
@@ -3761,7 +4101,8 @@
    "platz": 41,
    "feld": 60,
    "start": 29548,
-   "ende": 27395
+   "ende": 27395,
+   "punkte": 2000
   },
   {
    "id": "5f48d37f07fda652fc3fc828",
@@ -3771,7 +4112,8 @@
    "platz": 42,
    "feld": 60,
    "start": 90389,
-   "ende": 85088
+   "ende": 85088,
+   "punkte": 1672
   },
   {
    "id": "5f48edaf07fda652fc403870",
@@ -3781,7 +4123,8 @@
    "platz": 43,
    "feld": 60,
    "start": 3,
-   "ende": 3
+   "ende": 3,
+   "punkte": 2679
   },
   {
    "id": "5f48d35c4b9b885cbed9e43d",
@@ -3791,7 +4134,8 @@
    "platz": 44,
    "feld": 60,
    "start": 2514,
-   "ende": 2693
+   "ende": 2693,
+   "punkte": 2304
   },
   {
    "id": "5f48cf0c07fda652fc3f2f67",
@@ -3801,7 +4145,8 @@
    "platz": 45,
    "feld": 60,
    "start": 29210,
-   "ende": 33216
+   "ende": 33216,
+   "punkte": 1961
   },
   {
    "id": "5f48d9ac4b9b885cbedcbd2b",
@@ -3811,7 +4156,8 @@
    "platz": 46,
    "feld": 60,
    "start": 19260,
-   "ende": 21975
+   "ende": 21975,
+   "punkte": 2041
   },
   {
    "id": "5f48d3aa4b9b885cbeda0595",
@@ -3821,7 +4167,8 @@
    "platz": 47,
    "feld": 60,
    "start": 4651,
-   "ende": 5535
+   "ende": 5535,
+   "punkte": 2234
   },
   {
    "id": "5f48dc0b4b9b885cbedd9df7",
@@ -3831,7 +4178,8 @@
    "platz": 48,
    "feld": 60,
    "start": 149,
-   "ende": 202
+   "ende": 202,
+   "punkte": 2489
   },
   {
    "id": "5f48cfd407fda652fc3f8c45",
@@ -3841,7 +4189,8 @@
    "platz": 49,
    "feld": 60,
    "start": 7231,
-   "ende": 10358
+   "ende": 10358,
+   "punkte": 2156
   },
   {
    "id": "5f48d3a407fda652fc3fd9d1",
@@ -3851,7 +4200,8 @@
    "platz": 50,
    "feld": 60,
    "start": 30161,
-   "ende": 43291
+   "ende": 43291,
+   "punkte": 1900
   },
   {
    "id": "5f48dca04b9b885cbeddee66",
@@ -3861,7 +4211,8 @@
    "platz": 51,
    "feld": 60,
    "start": 1164,
-   "ende": 1672
+   "ende": 1672,
+   "punkte": 2346
   },
   {
    "id": "5f48ceea4b9b885cbed92c6a",
@@ -3871,7 +4222,8 @@
    "platz": 52,
    "feld": 60,
    "start": 20424,
-   "ende": 31686
+   "ende": 31686,
+   "punkte": 1971
   },
   {
    "id": "64cced3d7fe1cd2de4777997",
@@ -3881,7 +4233,8 @@
    "platz": 53,
    "feld": 60,
    "start": 6879,
-   "ende": 12457
+   "ende": 12457,
+   "punkte": 2131
   },
   {
    "id": "5f48d35b07fda652fc3fb6e9",
@@ -3891,7 +4244,8 @@
    "platz": 54,
    "feld": 60,
    "start": 9558,
-   "ende": 18882
+   "ende": 18882,
+   "punkte": 2067
   },
   {
    "id": "5f48cf314b9b885cbed94b98",
@@ -3901,7 +4255,8 @@
    "platz": 55,
    "feld": 60,
    "start": 1227,
-   "ende": 2899
+   "ende": 2899,
+   "punkte": 2297
   },
   {
    "id": "5f490ed207fda652fc41d62d",
@@ -3911,7 +4266,8 @@
    "platz": 56,
    "feld": 60,
    "start": 217,
-   "ende": 670
+   "ende": 670,
+   "punkte": 2416
   },
   {
    "id": "5f48cf954b9b885cbed9748a",
@@ -3921,7 +4277,8 @@
    "platz": 57,
    "feld": 60,
    "start": 197,
-   "ende": 904
+   "ende": 904,
+   "punkte": 2394
   },
   {
    "id": "5f48cf8f07fda652fc3f6b65",
@@ -3931,7 +4288,8 @@
    "platz": 58,
    "feld": 60,
    "start": 2336,
-   "ende": 10808
+   "ende": 10808,
+   "punkte": 2150
   },
   {
    "id": "5f48d99c4b9b885cbedcb471",
@@ -3941,7 +4299,8 @@
    "platz": 59,
    "feld": 60,
    "start": 167,
-   "ende": 1672
+   "ende": 1672,
+   "punkte": 2346
   },
   {
    "id": "5f48d7cf4b9b885cbedbd9ca",
@@ -3951,7 +4310,8 @@
    "platz": 60,
    "feld": 60,
    "start": 4,
-   "ende": 410
+   "ende": 410,
+   "punkte": 2451
   }
  ],
  "namen": {

@@ -87,7 +87,7 @@ async function render() {
     (d.aktualisiert ? ` · aktualisiert ${new Date(d.aktualisiert).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" })}` : "");
   document.querySelectorAll("#tabs a").forEach(a => {
     a.href = `#/${ziel}/${a.dataset.tab}`;
-    a.classList.toggle("aktiv", a.dataset.tab === ansicht);
+    a.classList.toggle("aktiv", a.dataset.tab === (ansicht === "kicker" ? "allzeit" : ansicht));
   });
   zeigeTop3(d, rr);
   const el = $("#inhalt");
@@ -96,6 +96,7 @@ async function render() {
   else if (ansicht === "namen") renderNamen(el, d);
   else if (ansicht === "ruhm") renderRuhm(el);
   else if (ansicht === "allzeit") renderAllzeit(el);
+  else if (ansicht === "kicker") renderKickerAllzeit(el);
   else renderRaq(el, d, rr);
 }
 
@@ -671,7 +672,7 @@ function renderAllzeit(el) {
   const jahre = [...new Set(bilanz.map(r => r.saison))].sort();
   const seg = (gruppe, wert, text, an) => `<button data-${gruppe}="${wert}" class="${an ? "an" : ""}">${text}</button>`;
   el.innerHTML = `<section class="karte">
-    <div class="spieler-kopf"><h2>All-Time-Ranking</h2>
+    <div class="spieler-kopf"><h2>RRR-All-Time-Ranking</h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <div class="segment" role="group" aria-label="Wertung">${seg("modus", "log", "Rallye-Punkte", modus === "log")}${seg("modus", "f1", "Platzierungspunkte", modus === "f1")}</div>
       </div></div>
@@ -694,8 +695,55 @@ function renderAllzeit(el) {
         ${jahre.map(j => { const r = g.e.find(x => x.saison === j); return r ? `<td class="raq" style="${raqStil(r.raq)}" title="Platz ${r.platz} von ${r.feld}">${raqText(r.raq)}</td>` : '<td class="raq leer"></td>'; }).join("")}
       </tr>`).join("")}</tbody></table></div>
     <p class="erklaerung"><b>Ø Platz</b> durchschnittlicher RAQ-Platz am Saisonende · Saisonspalten zeigen den End-RAQ, Mouseover den Platz.</p>
+    <p class="hinweis" style="font-size:13px;margin-top:10px">Wer war insgesamt am erfolgreichsten im Managerspiel, unabhängig von der Rückrunde? <a href="#/${state.saison}/kicker">→ Kicker-All-Time-Ranking mit den echten Endplatzierungen</a></p>
   </section>`;
   el.querySelectorAll("[data-modus]").forEach(b => b.addEventListener("click", () => { state.allzeit.modus = b.dataset.modus; renderAllzeit(el); }));
+}
+
+/* ---------- Kicker-All-Time (echte Endplatzierungen) ---------- */
+state.kickerSort = "typisch";
+function rangStil(r) {
+  if (r == null) return "";
+  const st = [[1000, "#2b8a3e", "#fff"], [5000, "#40c057", "#fff"], [10000, "#8ce99a", "#111"], [25000, "#d3f9d8", "#111"], [50000, "#f1f3f5", "#111"]];
+  const t = st.find(x => r <= x[0]);
+  return t ? `background:${t[1]};color:${t[2]}` : "background:#ffe3e3;color:#111";
+}
+function renderKickerAllzeit(el) {
+  const bilanz = (state.index.bilanz || []).filter(r => r.ende != null), namen = state.index.namen || {};
+  const pro = {};
+  bilanz.forEach(r => (pro[r.id] ||= { id: r.id, e: [] }).e.push(r));
+  const jahre = [...new Set(bilanz.map(r => r.saison))].sort();
+  let liste = Object.values(pro).map(g => {
+    const n = g.e.length;
+    const typisch = Math.round(Math.exp(g.e.reduce((a, r) => a + Math.log(r.ende), 0) / n));
+    const best = g.e.reduce((m, r) => !m || r.ende < m.ende ? r : m, null);
+    const punkte = g.e.reduce((a, r) => a + (r.punkte || 0), 0);
+    return { ...g, name: namen[g.id] || g.id, n, typisch, best, punkte, schnittPunkte: punkte / n,
+      top1k: g.e.filter(r => r.ende <= 1000).length, top10k: g.e.filter(r => r.ende <= 10000).length };
+  });
+  const sorts = { typisch: (a, b) => a.typisch - b.typisch, best: (a, b) => a.best.ende - b.best.ende, punkte: (a, b) => b.schnittPunkte - a.schnittPunkte };
+  liste.sort(sorts[state.kickerSort]);
+  const seg = (w, t) => `<button data-ks="${w}" class="${state.kickerSort === w ? "an" : ""}">${t}</button>`;
+  el.innerHTML = `<section class="karte">
+    <div class="spieler-kopf"><h2>Kicker-All-Time-Ranking</h2>
+      <div class="segment" role="group" aria-label="Sortierung">${seg("typisch", "Typischer Endrang")}${seg("best", "Bester Endrang")}${seg("punkte", "Ø Punkte")}</div></div>
+    <p class="hinweis" style="font-size:13px;margin:4px 0 12px">Die echten Endplatzierungen im Kicker-Managerspiel, ganz ohne RAQ. Der <b>typische Endrang</b> ist der Mittelwert auf logarithmischer Skala: Ein Ausrutscher auf Rang 80.000 zieht ihn weniger stark nach unten als beim normalen Durchschnitt. Gewertet sind die Saisons ${esc(jahre[0] || "")} bis ${esc(jahre[jahre.length - 1] || "")}. <a href="#/${state.saison}/allzeit">← zurück zum RRR-All-Time-Ranking</a></p>
+    <div class="tabelle-rahmen"><table class="allzeit">
+      <thead><tr><th>#</th><th class="name">Name</th><th>Saisons</th><th>Typischer Endrang</th><th>Bester Endrang</th><th>Top 1.000</th><th>Top 10.000</th><th>Ø Punkte</th>${jahre.map(j => `<th>${esc(j)}</th>`).join("")}</tr></thead>
+      <tbody>${liste.map((g, i) => `<tr class="${i < 3 ? "top" : ""}">
+        <td>${i < 3 ? `<span class="podest p${i + 1}">${i + 1}</span>` : i + 1}</td>
+        <td class="name"><a href="#/${state.saison}/spieler/${esc(g.id)}">${AUTO.mini(g.id, autoVariante(g.id))}${esc(g.name)}</a>${sterne(g.id)}</td>
+        <td>${g.n}</td>
+        <td><b>${zahl(g.typisch)}</b></td>
+        <td><span class="zelle-raq" style="${rangStil(g.best.ende)}">${zahl(g.best.ende)}</span> <span class="hinweis" style="font-size:11px">${esc(g.best.saison)}</span></td>
+        <td>${g.top1k || ""}</td>
+        <td>${g.top10k || ""}</td>
+        <td>${zahl(Math.round(g.schnittPunkte))}</td>
+        ${jahre.map(j => { const r = g.e.find(x => x.saison === j); return r ? `<td class="raq" style="${rangStil(r.ende)}" title="${zahl(r.punkte)} Punkte">${zahl(r.ende)}</td>` : '<td class="raq leer"></td>'; }).join("")}
+      </tr>`).join("")}</tbody></table></div>
+    <p class="erklaerung">Saisonspalten: Kicker-Gesamtrang nach dem 34. Spieltag (Mouseover: Punkte) · Farben: dunkelgrün Top 1.000, grün Top 5.000, hellgrün Top 10.000 / 25.000, grau bis 50.000, rot dahinter</p>
+  </section>`;
+  el.querySelectorAll("[data-ks]").forEach(b => b.addEventListener("click", () => { state.kickerSort = b.dataset.ks; renderKickerAllzeit(el); }));
 }
 
 /* ---------- Start ---------- */
