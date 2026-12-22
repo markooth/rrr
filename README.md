@@ -25,6 +25,7 @@ eine Verschlechterung wird als negativer Kehrwert gezeigt (Rang verdoppelt = −
 
 Jeder Spieler bekommt ein prozedural erzeugtes, einmaliges Rallyeauto (`docs/auto.js`).
 Über die Spalte `auto` in `data/spieler.csv` lässt sich bei Bedarf ein anderer Wagen festlegen (Zahl = Variante, leer = Grundauto).
+Einzelne Spieler haben ein fest gezeichnetes Wunschauto (Bulli, Traktor), siehe `WUNSCHAUTOS` in `docs/auto.js`.
 
 ## Forum-Namen vormerken
 
