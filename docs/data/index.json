@@ -58,6 +58,7 @@
   "5f48dbdc4b9b885cbedd84ea": 0,
   "5f9aab81c5f34e449a1d7010": 0,
   "5f48da9e4b9b885cbedd3cea": 0,
+  "62da9eb4cba4e61dc3b1b6e6": 0,
   "5f48d53f4b9b885cbedab02f": 0,
   "5f50c98d1a9a885b3b358eb5": 0,
   "65db47f2219ff333ea1bf1cb": 0,
@@ -346,7 +347,7 @@
    "jahr": "2025",
    "raq": 14.027,
    "platz": 1,
-   "feld": 63,
+   "feld": 64,
    "start": 5190,
    "ende": 370,
    "punkte": 2458,
@@ -358,7 +359,7 @@
    "jahr": "2025",
    "raq": 11.3519,
    "platz": 2,
-   "feld": 63,
+   "feld": 64,
    "start": 42967,
    "ende": 3785,
    "punkte": 2272,
@@ -370,7 +371,7 @@
    "jahr": "2025",
    "raq": 11.1349,
    "platz": 3,
-   "feld": 63,
+   "feld": 64,
    "start": 2394,
    "ende": 215,
    "punkte": 2487,
@@ -382,7 +383,7 @@
    "jahr": "2025",
    "raq": 10.8385,
    "platz": 4,
-   "feld": 63,
+   "feld": 64,
    "start": 5571,
    "ende": 514,
    "punkte": 2435,
@@ -4191,7 +4192,7 @@
    "jahr": "2025",
    "raq": 14.027,
    "platz": 1,
-   "feld": 63,
+   "feld": 64,
    "start": 5190,
    "ende": 370,
    "punkte": 2458
@@ -4202,7 +4203,7 @@
    "jahr": "2025",
    "raq": 11.3519,
    "platz": 2,
-   "feld": 63,
+   "feld": 64,
    "start": 42967,
    "ende": 3785,
    "punkte": 2272
@@ -4213,7 +4214,7 @@
    "jahr": "2025",
    "raq": 11.1349,
    "platz": 3,
-   "feld": 63,
+   "feld": 64,
    "start": 2394,
    "ende": 215,
    "punkte": 2487
@@ -4224,7 +4225,7 @@
    "jahr": "2025",
    "raq": 10.8385,
    "platz": 4,
-   "feld": 63,
+   "feld": 64,
    "start": 5571,
    "ende": 514,
    "punkte": 2435
@@ -4235,7 +4236,7 @@
    "jahr": "2025",
    "raq": 9.0656,
    "platz": 5,
-   "feld": 63,
+   "feld": 64,
    "start": 5802,
    "ende": 640,
    "punkte": 2418
@@ -4246,7 +4247,7 @@
    "jahr": "2025",
    "raq": 7.7236,
    "platz": 6,
-   "feld": 63,
+   "feld": 64,
    "start": 48435,
    "ende": 6271,
    "punkte": 2220
@@ -4257,7 +4258,7 @@
    "jahr": "2025",
    "raq": 5.65,
    "platz": 7,
-   "feld": 63,
+   "feld": 64,
    "start": 226,
    "ende": 40,
    "punkte": 2566
@@ -4268,7 +4269,7 @@
    "jahr": "2025",
    "raq": 5.1159,
    "platz": 8,
-   "feld": 63,
+   "feld": 64,
    "start": 8784,
    "ende": 1717,
    "punkte": 2344
@@ -4279,7 +4280,7 @@
    "jahr": "2025",
    "raq": 4.692,
    "platz": 9,
-   "feld": 63,
+   "feld": 64,
    "start": 1112,
    "ende": 237,
    "punkte": 2483
@@ -4290,7 +4291,7 @@
    "jahr": "2025",
    "raq": 3.8542,
    "platz": 10,
-   "feld": 63,
+   "feld": 64,
    "start": 13929,
    "ende": 3614,
    "punkte": 2276
@@ -4301,7 +4302,7 @@
    "jahr": "2025",
    "raq": 3.6752,
    "platz": 11,
-   "feld": 63,
+   "feld": 64,
    "start": 2003,
    "ende": 545,
    "punkte": 2431
@@ -4312,7 +4313,7 @@
    "jahr": "2025",
    "raq": 3.6382,
    "platz": 12,
-   "feld": 63,
+   "feld": 64,
    "start": 4555,
    "ende": 1252,
    "punkte": 2370
@@ -4323,7 +4324,7 @@
    "jahr": "2025",
    "raq": 3.4062,
    "platz": 13,
-   "feld": 63,
+   "feld": 64,
    "start": 7739,
    "ende": 2272,
    "punkte": 2320
@@ -4334,7 +4335,7 @@
    "jahr": "2025",
    "raq": 3.2483,
    "platz": 14,
-   "feld": 63,
+   "feld": 64,
    "start": 25405,
    "ende": 7821,
    "punkte": 2193
@@ -4345,7 +4346,7 @@
    "jahr": "2025",
    "raq": 3.0706,
    "platz": 15,
-   "feld": 63,
+   "feld": 64,
    "start": 1001,
    "ende": 326,
    "punkte": 2465
@@ -4356,7 +4357,7 @@
    "jahr": "2025",
    "raq": 3.0559,
    "platz": 16,
-   "feld": 63,
+   "feld": 64,
    "start": 547,
    "ende": 179,
    "punkte": 2494
@@ -4367,7 +4368,7 @@
    "jahr": "2025",
    "raq": 2.8326,
    "platz": 17,
-   "feld": 63,
+   "feld": 64,
    "start": 5382,
    "ende": 1900,
    "punkte": 2336
@@ -4378,7 +4379,7 @@
    "jahr": "2025",
    "raq": 2.7837,
    "platz": 18,
-   "feld": 63,
+   "feld": 64,
    "start": 682,
    "ende": 245,
    "punkte": 2481
@@ -4389,7 +4390,7 @@
    "jahr": "2025",
    "raq": 2.7388,
    "platz": 19,
-   "feld": 63,
+   "feld": 64,
    "start": 19473,
    "ende": 7110,
    "punkte": 2205
@@ -4400,7 +4401,7 @@
    "jahr": "2025",
    "raq": 2.662,
    "platz": 20,
-   "feld": 63,
+   "feld": 64,
    "start": 27392,
    "ende": 10290,
    "punkte": 2157
@@ -4411,7 +4412,7 @@
    "jahr": "2025",
    "raq": 2.5614,
    "platz": 21,
-   "feld": 63,
+   "feld": 64,
    "start": 11137,
    "ende": 4348,
    "punkte": 2259
@@ -4422,7 +4423,7 @@
    "jahr": "2025",
    "raq": 2.5522,
    "platz": 22,
-   "feld": 63,
+   "feld": 64,
    "start": 24516,
    "ende": 9606,
    "punkte": 2166
@@ -4433,7 +4434,7 @@
    "jahr": "2025",
    "raq": 2.5034,
    "platz": 23,
-   "feld": 63,
+   "feld": 64,
    "start": 8121,
    "ende": 3244,
    "punkte": 2286
@@ -4444,7 +4445,7 @@
    "jahr": "2025",
    "raq": 2.4959,
    "platz": 24,
-   "feld": 63,
+   "feld": 64,
    "start": 42238,
    "ende": 16923,
    "punkte": 2085
@@ -4455,7 +4456,7 @@
    "jahr": "2025",
    "raq": 1.973,
    "platz": 25,
-   "feld": 63,
+   "feld": 64,
    "start": 730,
    "ende": 370,
    "punkte": 2458
@@ -4466,7 +4467,7 @@
    "jahr": "2025",
    "raq": 1.9666,
    "platz": 26,
-   "feld": 63,
+   "feld": 64,
    "start": 16482,
    "ende": 8381,
    "punkte": 2184
@@ -4477,7 +4478,7 @@
    "jahr": "2025",
    "raq": 1.8511,
    "platz": 27,
-   "feld": 63,
+   "feld": 64,
    "start": 18028,
    "ende": 9739,
    "punkte": 2164
@@ -4488,7 +4489,7 @@
    "jahr": "2025",
    "raq": 1.7228,
    "platz": 28,
-   "feld": 63,
+   "feld": 64,
    "start": 16932,
    "ende": 9828,
    "punkte": 2163
@@ -4499,7 +4500,7 @@
    "jahr": "2025",
    "raq": 1.6735,
    "platz": 29,
-   "feld": 63,
+   "feld": 64,
    "start": 82,
    "ende": 49,
    "punkte": 2559
@@ -4510,7 +4511,7 @@
    "jahr": "2025",
    "raq": 1.649,
    "platz": 30,
-   "feld": 63,
+   "feld": 64,
    "start": 62626,
    "ende": 37978,
    "punkte": 1931
@@ -4521,7 +4522,7 @@
    "jahr": "2025",
    "raq": 1.6238,
    "platz": 31,
-   "feld": 63,
+   "feld": 64,
    "start": 67372,
    "ende": 41490,
    "punkte": 1910
@@ -4532,7 +4533,7 @@
    "jahr": "2025",
    "raq": 1.5746,
    "platz": 32,
-   "feld": 63,
+   "feld": 64,
    "start": 13929,
    "ende": 8846,
    "punkte": 2177
@@ -4543,7 +4544,7 @@
    "jahr": "2025",
    "raq": 1.5718,
    "platz": 33,
-   "feld": 63,
+   "feld": 64,
    "start": 93345,
    "ende": 59386,
    "punkte": 1811
@@ -4554,7 +4555,7 @@
    "jahr": "2025",
    "raq": 1.4542,
    "platz": 34,
-   "feld": 63,
+   "feld": 64,
    "start": 15404,
    "ende": 10593,
    "punkte": 2153
@@ -4565,7 +4566,7 @@
    "jahr": "2025",
    "raq": 1.4425,
    "platz": 35,
-   "feld": 63,
+   "feld": 64,
    "start": 54567,
    "ende": 37828,
    "punkte": 1932
@@ -4576,7 +4577,7 @@
    "jahr": "2025",
    "raq": 1.418,
    "platz": 36,
-   "feld": 63,
+   "feld": 64,
    "start": 36432,
    "ende": 25693,
    "punkte": 2012
@@ -4587,7 +4588,7 @@
    "jahr": "2025",
    "raq": 1.392,
    "platz": 37,
-   "feld": 63,
+   "feld": 64,
    "start": 348,
    "ende": 250,
    "punkte": 2480
@@ -4598,7 +4599,7 @@
    "jahr": "2025",
    "raq": 1.3537,
    "platz": 38,
-   "feld": 63,
+   "feld": 64,
    "start": 33718,
    "ende": 24908,
    "punkte": 2018
@@ -4609,7 +4610,7 @@
    "jahr": "2025",
    "raq": 1.3278,
    "platz": 39,
-   "feld": 63,
+   "feld": 64,
    "start": 10803,
    "ende": 8136,
    "punkte": 2188
@@ -4620,7 +4621,7 @@
    "jahr": "2025",
    "raq": 1.2544,
    "platz": 40,
-   "feld": 63,
+   "feld": 64,
    "start": 99774,
    "ende": 79537,
    "punkte": 1703
@@ -4631,7 +4632,7 @@
    "jahr": "2025",
    "raq": 1.2265,
    "platz": 41,
-   "feld": 63,
+   "feld": 64,
    "start": 11512,
    "ende": 9386,
    "punkte": 2169
@@ -4642,7 +4643,7 @@
    "jahr": "2025",
    "raq": 1.1259,
    "platz": 42,
-   "feld": 63,
+   "feld": 64,
    "start": 59624,
    "ende": 52957,
    "punkte": 1845
@@ -4653,7 +4654,7 @@
    "jahr": "2025",
    "raq": 1.0786,
    "platz": 43,
-   "feld": 63,
+   "feld": 64,
    "start": 29548,
    "ende": 27395,
    "punkte": 2000
@@ -4664,7 +4665,7 @@
    "jahr": "2025",
    "raq": 1.0623,
    "platz": 44,
-   "feld": 63,
+   "feld": 64,
    "start": 90389,
    "ende": 85088,
    "punkte": 1672
@@ -4675,7 +4676,7 @@
    "jahr": "2025",
    "raq": 1.0,
    "platz": 45,
-   "feld": 63,
+   "feld": 64,
    "start": 3,
    "ende": 3,
    "punkte": 2679
@@ -4686,7 +4687,7 @@
    "jahr": "2025",
    "raq": -1.0712,
    "platz": 46,
-   "feld": 63,
+   "feld": 64,
    "start": 2514,
    "ende": 2693,
    "punkte": 2304
@@ -4697,7 +4698,7 @@
    "jahr": "2025",
    "raq": -1.1371,
    "platz": 47,
-   "feld": 63,
+   "feld": 64,
    "start": 29210,
    "ende": 33216,
    "punkte": 1961
@@ -4708,7 +4709,7 @@
    "jahr": "2025",
    "raq": -1.141,
    "platz": 48,
-   "feld": 63,
+   "feld": 64,
    "start": 19260,
    "ende": 21975,
    "punkte": 2041
@@ -4719,7 +4720,7 @@
    "jahr": "2025",
    "raq": -1.1901,
    "platz": 49,
-   "feld": 63,
+   "feld": 64,
    "start": 4651,
    "ende": 5535,
    "punkte": 2234
@@ -4730,7 +4731,7 @@
    "jahr": "2025",
    "raq": -1.3557,
    "platz": 50,
-   "feld": 63,
+   "feld": 64,
    "start": 149,
    "ende": 202,
    "punkte": 2489
@@ -4741,7 +4742,7 @@
    "jahr": "2025",
    "raq": -1.4324,
    "platz": 51,
-   "feld": 63,
+   "feld": 64,
    "start": 7231,
    "ende": 10358,
    "punkte": 2156
@@ -4752,7 +4753,7 @@
    "jahr": "2025",
    "raq": -1.4353,
    "platz": 52,
-   "feld": 63,
+   "feld": 64,
    "start": 30161,
    "ende": 43291,
    "punkte": 1900
@@ -4763,7 +4764,7 @@
    "jahr": "2025",
    "raq": -1.4364,
    "platz": 53,
-   "feld": 63,
+   "feld": 64,
    "start": 1164,
    "ende": 1672,
    "punkte": 2346
@@ -4774,7 +4775,7 @@
    "jahr": "2025",
    "raq": -1.5514,
    "platz": 54,
-   "feld": 63,
+   "feld": 64,
    "start": 20424,
    "ende": 31686,
    "punkte": 1971
@@ -4785,7 +4786,7 @@
    "jahr": "2025",
    "raq": -1.8109,
    "platz": 55,
-   "feld": 63,
+   "feld": 64,
    "start": 6879,
    "ende": 12457,
    "punkte": 2131
@@ -4796,7 +4797,7 @@
    "jahr": "2025",
    "raq": -1.9755,
    "platz": 56,
-   "feld": 63,
+   "feld": 64,
    "start": 9558,
    "ende": 18882,
    "punkte": 2067
@@ -4807,7 +4808,7 @@
    "jahr": "2025",
    "raq": -2.171,
    "platz": 57,
-   "feld": 63,
+   "feld": 64,
    "start": 13356,
    "ende": 28996,
    "punkte": 1989
@@ -4818,18 +4819,29 @@
    "jahr": "2025",
    "raq": -2.3627,
    "platz": 58,
-   "feld": 63,
+   "feld": 64,
    "start": 1227,
    "ende": 2899,
    "punkte": 2297
+  },
+  {
+   "id": "62da9eb4cba4e61dc3b1b6e6",
+   "saison": "2025/26",
+   "jahr": "2025",
+   "raq": -2.5192,
+   "platz": 59,
+   "feld": 64,
+   "start": 12260,
+   "ende": 30885,
+   "punkte": 1976
   },
   {
    "id": "5f490ed207fda652fc41d62d",
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -3.0876,
-   "platz": 59,
-   "feld": 63,
+   "platz": 60,
+   "feld": 64,
    "start": 217,
    "ende": 670,
    "punkte": 2416
@@ -4839,8 +4851,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -4.5888,
-   "platz": 60,
-   "feld": 63,
+   "platz": 61,
+   "feld": 64,
    "start": 197,
    "ende": 904,
    "punkte": 2394
@@ -4850,8 +4862,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -4.6267,
-   "platz": 61,
-   "feld": 63,
+   "platz": 62,
+   "feld": 64,
    "start": 2336,
    "ende": 10808,
    "punkte": 2150
@@ -4861,8 +4873,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -10.012,
-   "platz": 62,
-   "feld": 63,
+   "platz": 63,
+   "feld": 64,
    "start": 167,
    "ende": 1672,
    "punkte": 2346
@@ -4872,8 +4884,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -102.5,
-   "platz": 63,
-   "feld": 63,
+   "platz": 64,
+   "feld": 64,
    "start": 4,
    "ende": 410,
    "punkte": 2451
@@ -4938,6 +4950,7 @@
   "5f48d35b07fda652fc3fb6e9": "mik_muc",
   "5f48cee04b9b885cbed92710": "Pluto",
   "5f48cf314b9b885cbed94b98": "Tyrion",
+  "62da9eb4cba4e61dc3b1b6e6": "Fantinho",
   "5f490ed207fda652fc41d62d": "Trüff El",
   "5f48cf954b9b885cbed9748a": "moorhead",
   "5f48cf8f07fda652fc3f6b65": "alemao82",
@@ -4951,7 +4964,6 @@
   "5f48d32f07fda652fc3fa1e1": "Kaot50",
   "5f48dc994b9b885cbeddea22": "Harald HH",
   "665ef6e2b2267400dff70444": "viertelfünf",
-  "62da9eb4cba4e61dc3b1b6e6": "giovane mittermair",
   "65db47f2219ff333ea1bf1cb": "Frau J",
   "5f48da2c4b9b885cbedcfff5": "Sven"
  }
