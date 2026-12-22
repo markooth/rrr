@@ -205,6 +205,14 @@ def main():
     spieler = load_spieler()
     by_id = {s["kicker_id"]: s for s in spieler}
 
+    if os.environ.get("NUR_WENN_NEU") == "1" and datei(aktuell).exists():
+        # Geplanter Lauf: erst mit einer einzigen Abfrage schauen, ob ein neuer Spieltag final ist.
+        # Nur dann werden alle Spieler abgefragt. Manuelle Läufe und Änderungen an der Spielerliste rechnen immer.
+        stand = json.loads(datei(aktuell).read_text(encoding="utf-8")).get("aktueller_spieltag") or 0
+        if stand < 34 and not liga_tabelle(aktuell, liga_id, stand + 1):
+            print(f"Spieltag {stand + 1} noch nicht final, nichts zu tun.")
+            return
+
     def eintrag(uid, name, in_liga):
         s = by_id.get(uid)
         return {

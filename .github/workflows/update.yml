@@ -2,8 +2,11 @@ name: Kicker-Daten aktualisieren
 
 on:
   schedule:
-    # Viermal täglich (UTC). Es wird nur committet, wenn sich etwas geändert hat.
-    - cron: "17 5,11,17,23 * * *"
+    # Kicker wertet montags (in englischen Wochen auch donnerstags) bis etwa 11 Uhr aus.
+    # Dann stündlich 6 bis 12 Uhr deutscher Zeit prüfen (UTC), sonst einmal täglich als Rückfall.
+    # Ein geplanter Lauf fragt alle Spieler nur ab, wenn ein neuer Spieltag final ist.
+    - cron: "23 5-11 * * 1,4"
+    - cron: "23 17 * * *"
   push:
     branches: [main]
     paths:
@@ -39,6 +42,7 @@ jobs:
         run: python scripts/update.py
         env:
           ALLE_SAISONS: ${{ inputs.alle_saisons && '1' || '0' }}
+          NUR_WENN_NEU: ${{ github.event_name == 'schedule' && '1' || '0' }}
       - name: Änderungen speichern
         run: |
           if [ -n "$(git status --porcelain data docs)" ]; then
