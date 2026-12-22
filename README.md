@@ -26,6 +26,12 @@ eine Verschlechterung wird als negativer Kehrwert gezeigt (Rang verdoppelt = −
 Jeder Spieler bekommt ein prozedural erzeugtes, einmaliges Rallyeauto (`docs/auto.js`).
 Über die Spalte `auto` in `data/spieler.csv` lässt sich bei Bedarf ein anderer Wagen festlegen (Zahl = Variante, leer = Grundauto).
 
+## Bilder fürs Forum
+
+`scripts/bilder.js` zeichnet nach jedem Spieltag pro Spieler eine Team-Grafik nach `docs/bilder/<Jahr>/st<Spieltag>/<name>.png`.
+Bilder früherer Spieltage bleiben unverändert, damit Links in alten Beiträgen weiter stimmen. Auf der Spielerseite gibt es dazu
+den Knopf „Fürs Forum kopieren“. Die Trikots stehen in `docs/trikots.js`, ein neuer Verein braucht dort eine Zeile.
+
 ## Forum-Namen vormerken
 
 Taucht ein neues Liga-Mitglied noch nicht in der Kicker-Tabelle auf (das passiert erst mit dem

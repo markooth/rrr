@@ -433,6 +433,7 @@ function renderSpieler(el, d, rr, id) {
   </div>
   <section class="karte" id="historie"><h3>RAQ-Bilanz aller Jahre</h3><p class="hinweis">Lade …</p></section>
   ${teamHtml(d, p)}
+  <section class="karte" id="forumbild" hidden></section>
   <section class="karte"><h3>Alle Spieltage</h3><div class="tabelle-rahmen"><table>
     <thead><tr><th>Spieltag</th><th>Punkte</th><th>Gesamtpunkte</th><th>Gesamtrang</th><th>RAQ</th><th>RAQ-Platz</th></tr></thead>
     <tbody>${alleRunden.slice().reverse().map(n => { const k = String(n); const v = p.raq[k]; return `<tr${n === ref ? ' class="blau"' : ""}>
@@ -440,6 +441,7 @@ function renderSpieler(el, d, rr, id) {
       <td style="${raqStil(v)}">${n > ref ? raqText(v) : ""}</td><td>${p.pos[k] ?? ""}</td></tr>`; }).join("")}</tbody></table></div></section>`;
 
   bindeTeam(el, d, p);
+  zeigeForumbild(p);
   zeigeHistorie(p.id);
   linienDiagramm($("#d-rang"), alleRunden.map(n => ({ x: n, y: p.rang[String(n)] })), { log: true, invertiert: true, ref, format: zahl, titel: "Gesamtrang" });
   balkenDiagramm($("#d-punkte"), alleRunden.map(n => ({ x: n, y: p.st_punkte[String(n)] })).filter(v => v.y != null), { ref });
@@ -590,7 +592,8 @@ function teamRunde(d, p, runde) {
   const bank = k.spieler.filter(x => !x[2]).sort((a, b) => (bankOrdnung[fussballer(d, a[0]).pos] ?? 9) - (bankOrdnung[fussballer(d, b[0]).pos] ?? 9));
   const reihen = [[], [], [], []];
   start.forEach(x => { const f = fussballer(d, x[0]); reihen[POS_REIHE[f.pos] ?? 2].push({ ...f, pkt: x[1] }); });
-  const karte = f => `<div class="trikot" title="${esc(f.name)} · ${esc(f.verein)}"><span class="pkt ${f.pkt < 0 ? "neg" : ""}">${zahl(f.pkt)}</span><span class="nm">${esc(f.name)}</span><span class="vn">${esc(f.verein)}</span></div>`;
+  const max = Math.max(...start.map(x => x[1] || 0));
+  const karte = f => `<div class="trikot" title="${esc(f.name)} · ${esc(f.verein)}"><span class="hemd">${TRIKOT.svg(f.verein, f.pos === "GOALKEEPER")}<span class="pkt ${f.pkt < 0 ? "neg" : f.pkt > 0 && f.pkt === max ? "top" : ""}">${zahl(f.pkt)}</span></span><span class="nm">${esc(f.name)}</span><span class="vn">${esc(TRIKOT.kurz(f.verein))}</span></div>`;
   const formation = k.formation ? k.formation.slice(1).split("").join("-") : "";
   const summe = start.reduce((a, x) => a + (x[1] || 0), 0);
   const bankSumme = bank.reduce((a, x) => a + (x[1] || 0), 0);
@@ -614,6 +617,45 @@ function bindeTeam(el, d, p) {
     el.querySelectorAll("[data-runde]").forEach(x => x.classList.toggle("an", x === b));
     $("#team-inhalt").innerHTML = teamRunde(d, p, b.dataset.runde);
   }));
+}
+
+/* ---------- Grafik fürs Forum (Bilder erzeugt scripts/bilder.js) ---------- */
+const SEITE = "https://markooth.github.io/rrr/";
+async function zeigeForumbild(p) {
+  const box = $("#forumbild"), jahr = state.saison;
+  try {
+    if (!state.bilder) {
+      const r = await fetch("bilder/index.json?v=" + Date.now().toString().slice(0, -5));
+      if (!r.ok) return;
+      state.bilder = await r.json();
+    }
+  } catch (e) { return; }
+  const proTag = state.bilder[jahr] || {};
+  const tage = Object.keys(proTag).filter(st => proTag[st][p.id]).sort((a, b) => b - a);
+  if (!tage.length || !box || !box.isConnected) return;
+  box.hidden = false;
+  box.innerHTML = `<div class="spieler-kopf"><h3>Spieltag fürs Forum</h3>${tage.length > 1 ? `<label class="hinweis">Spieltag <select id="fb-tag">${tage.map(t => `<option value="${t}">ST${t}</option>`).join("")}</select></label>` : ""}</div>
+    <p class="hinweis" style="font-size:13px;margin:4px 0 10px">Code kopieren und in deinen Beitrag einfügen. Das Bild bleibt dauerhaft unter diesem Link.</p>
+    <img id="fb-bild" class="forumbild" width="560" alt="">
+    <div class="werkzeuge" style="margin:10px 0 0"><button class="fb-knopf" id="fb-code">Fürs Forum kopieren</button><button class="fb-knopf zweit" id="fb-link">Nur Bild-Link</button><span class="hinweis" id="fb-info" role="status"></span></div>`;
+  let pfad;
+  const waehle = st => {
+    const [datei, stand] = proTag[st][p.id];
+    pfad = `bilder/${jahr}/st${st}/${datei}`;
+    const bild = $("#fb-bild");
+    bild.src = `${pfad}?v=${stand}`;
+    bild.alt = `Team von ${anzeigeName(p)} am ${st}. Spieltag`;
+    $("#fb-info").textContent = "";
+  };
+  const kopiere = async text => {
+    const info = $("#fb-info");
+    try { await navigator.clipboard.writeText(text); info.textContent = "Kopiert!"; }
+    catch (e) { info.innerHTML = `Bitte von Hand kopieren: <code>${esc(text)}</code>`; }
+  };
+  waehle(tage[0]);
+  $("#fb-tag")?.addEventListener("change", e => waehle(e.target.value));
+  $("#fb-code").addEventListener("click", () => kopiere(`[url=${SEITE}#/${jahr}/spieler/${p.id}][img]${SEITE}${pfad}[/img][/url]`));
+  $("#fb-link").addEventListener("click", () => kopiere(SEITE + pfad));
 }
 
 /* ---------- Namen ---------- */
