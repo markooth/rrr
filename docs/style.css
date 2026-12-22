@@ -115,7 +115,8 @@ th.fix1, th.fix2, th.fix3 { z-index: 3; }
 .fix1 { left: 0; width: 34px; min-width: 34px; max-width: 34px; text-align: center; }
 .fix2 { left: 34px; width: 36px; min-width: 36px; max-width: 36px; }
 .fix3 { left: 70px; max-width: 210px; overflow: hidden; text-overflow: ellipsis; border-right: 1px solid var(--line-2); }
-.blau { background: var(--blue-col); }
+.blau { background: var(--blue-col); min-width: 64px; }
+th.blau, td.blau { min-width: 64px; }
 .blau2 { background: var(--blue-col-2); }
 td.raq { min-width: 44px; }
 td.leer { color: var(--text-2); }
