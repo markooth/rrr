@@ -253,13 +253,26 @@ h3 { font-size: 22px; margin: 0 0 8px; }
 @media (prefers-reduced-motion: reduce) { .strecke .fahrt, .flamme, .spieler-garage .wagen { animation: none; } }
 .auto-mini { width: 30px; height: 15px; vertical-align: -3px; margin-right: 5px; flex: none; }
 /* Ruhmeshalle (RAQ 10+) */
-tr.ruhm td.fix3 { background: linear-gradient(90deg, #fff3bf, var(--surface)); }
-tr.ruhm td.fix1 { box-shadow: inset 4px 0 0 #f2c14e; }
+tr.medaille.gold td.fix3 { background: linear-gradient(90deg, #fff3bf, var(--surface)); }
+tr.medaille.gold td.fix1 { box-shadow: inset 4px 0 0 #f2c14e; }
+tr.medaille.silber td.fix3 { background: linear-gradient(90deg, #e9ecef, var(--surface)); }
+tr.medaille.silber td.fix1 { box-shadow: inset 4px 0 0 #adb5bd; }
+tr.medaille.bronze td.fix3 { background: linear-gradient(90deg, #f6e3d4, var(--surface)); }
+tr.medaille.bronze td.fix1 { box-shadow: inset 4px 0 0 #c4824f; }
 .ruhm-stern { color: #e0a800; margin-left: 5px; font-size: 13px; text-shadow: 0 0 1px #8a6500; }
 tr.ruhm-trenner td { padding: 0; height: 22px; background: repeating-linear-gradient(-45deg, #f2c14e 0 10px, #ffd43b 10px 20px); border-top: 2px solid #111; border-bottom: 2px solid #111; }
 tr.ruhm-trenner td.ruhm-label { background: #111; white-space: nowrap; overflow: visible; z-index: 2; }
 tr.ruhm-trenner span { display: inline-block; margin-left: 6px; font: 15px/22px "Bebas Neue", Impact, sans-serif; letter-spacing: 1.5px; color: #111; padding: 0 10px; background: #ffd43b; transform: skew(-10deg); }
-@media (prefers-color-scheme: dark) { tr.ruhm td.fix3 { background: linear-gradient(90deg, #4a3b00, var(--surface)); } }
+tr.ruhm-trenner.silber td { background: repeating-linear-gradient(-45deg, #ced4da 0 10px, #e9ecef 10px 20px); }
+tr.ruhm-trenner.silber span { background: #dee2e6; }
+tr.ruhm-trenner.bronze td { background: repeating-linear-gradient(-45deg, #c4824f 0 10px, #dba274 10px 20px); }
+tr.ruhm-trenner.bronze span { background: #dba274; }
+tr.ruhm-trenner td.ruhm-label { background: #111 !important; }
+@media (prefers-color-scheme: dark) {
+  tr.medaille.gold td.fix3 { background: linear-gradient(90deg, #4a3b00, var(--surface)); }
+  tr.medaille.silber td.fix3 { background: linear-gradient(90deg, #3a3d40, var(--surface)); }
+  tr.medaille.bronze td.fix3 { background: linear-gradient(90deg, #4a2e1a, var(--surface)); }
+}
 /* RAQ-Bilanz aller Jahre */
 .jahre { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
 .jahr { display: block; text-decoration: none; color: var(--text); border: 2px solid var(--ink); border-radius: 8px; padding: 8px 10px; background: var(--surface); box-shadow: 3px 3px 0 var(--ink); }
