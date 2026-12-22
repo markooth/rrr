@@ -74,7 +74,21 @@ const AUTO = (() => {
     // Unterteil mit der typischen Schwinge zum Bug, dazu Zierleiste, Türfugen und Lüftungsschlitze
     muster: (a1, a2) => `<path d="M-10 18 H126 Q146 18 158 44 V72 H-10 Z" fill="${a1}"/><path d="M-10 18 H126 Q146 18 158 44" fill="none" stroke="${a2}" stroke-width="2"/><path d="M89 -4V56M117.5 -4V40M62 20V56" stroke="#111" stroke-width=".7" opacity=".4"/><path d="M8 24h9M8 27h9M8 30h9" stroke="#111" stroke-width="1.2" opacity=".5"/>`,
   };
+  const TRAKTOR = {
+    body: "M34 32 L38 -9 L80 -9 L85 13 L141 14 Q149 15 150 23 L150 41 L112 44 L72 48 L40 46 Z",
+    fenster: ["M43 -5 H58 V17 H40.5 Z", "M62 -5 H77 L81 17 H62 Z"],
+    glanz: "M48 -5 L53 -5 L47 17 L42 17 Z",
+    raeder: [40, 131], r: 14, cy: 50, radR: [25, 14],
+    licht: [146, 22], name: [115, 26.5], band: 30, front: 150, heck: 19, nummer: [76, 28],
+    // Motorhaube mit gelbem Streifen und Lüftungsschlitzen
+    muster: (a1, a2) => `<path d="M84 30.5 H152 V34 H84 Z" fill="${a2}"/><path d="M34 40 H152 V50 H34 Z" fill="${a1}"/><path d="M85 12V48" stroke="#111" stroke-width="1" opacity=".5"/>`,
+    // Auspuff und Dach liegen hinter bzw. über der Karosserie
+    dahinter: () => `<path d="M100 15V-7l4-4" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/><g fill="#adb5bd" opacity=".55"><circle cx="99" cy="-12" r="2.5"/><circle cx="93" cy="-13" r="3"/></g>`,
+    davor: (lack, ink) => `<rect x="32" y="-13.5" width="54" height="6" rx="2.5" fill="${lack}" stroke="${ink}" stroke-width="1.5"/>`,
+    kotfluegel: (lack, ink) => `<path d="M14 25 A29 29 0 0 1 67 27" fill="none" stroke="${ink}" stroke-width="7"/><path d="M14.5 24.5 A29 29 0 0 1 66.5 26.5" fill="none" stroke="${lack}" stroke-width="4"/>`,
+  };
   const WUNSCHAUTOS = {
+    "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
     "65db47f2219ff333ea1bf1cb": { formName: "bulli", f: BULLI, lack: "#fffdf7", a1: "#8a1220", a2: "#e9ecef", felge: "#f1f3f5" }, // Frau J
   };
 
@@ -147,10 +161,15 @@ const AUTO = (() => {
     if (name.length > 13) name = name.slice(0, 12) + "…";
     const nameGroesse = name.length > 10 ? 10 : 11.5;
 
-    const rad = x => `<g class="rad"><circle cx="${x}" cy="${f.cy}" r="${f.r}" fill="${ink}"/><circle cx="${x}" cy="${f.cy}" r="${f.r * 0.58}" fill="${felge}"/><path d="M${x} ${f.cy - f.r * 0.55}v${f.r * 1.1}M${x - f.r * 0.55} ${f.cy}h${f.r * 1.1}" stroke="${ink}" stroke-width="1.4" opacity=".45"/><circle cx="${x}" cy="${f.cy}" r="2" fill="${ink}"/></g>`;
+    const rad = (x, i) => {
+      const r = f.radR ? f.radR[i] : f.r, cy = f.radR ? 64 - r : f.cy; // Traktor: hinten größer als vorn
+      const stollen = f.radR ? `<circle cx="${x}" cy="${cy}" r="${r - 1}" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="3 3.2"/>` : "";
+      return `<g class="rad"><circle cx="${x}" cy="${cy}" r="${r}" fill="${ink}"/>${stollen}<circle cx="${x}" cy="${cy}" r="${r * 0.58}" fill="${felge}"/><path d="M${x} ${cy - r * 0.55}v${r * 1.1}M${x - r * 0.55} ${cy}h${r * 1.1}" stroke="${ink}" stroke-width="1.4" opacity=".45"/><circle cx="${x}" cy="${cy}" r="2" fill="${ink}"/></g>`;
+    };
     const kotfluegel = x => `<path d="M${x - f.r - 3} ${f.cy + 4} A${f.r + 4} ${f.r + 4} 0 0 1 ${x + f.r + 3} ${f.cy + 4}" fill="none" stroke="${ink}" stroke-width="4.5"/>`;
     const [lx, ly] = f.licht;
-    const nr = opt.nummer != null ? `<circle cx="${f.raeder[1] - 4}" cy="${f.cy - f.r - 9}" r="6.5" fill="#fff" stroke="${ink}" stroke-width="1"/><text x="${f.raeder[1] - 4}" y="${f.cy - f.r - 5.8}" text-anchor="middle" class="auto-nr">${esc(opt.nummer)}</text>` : "";
+    const [nx, ny] = f.nummer || [f.raeder[1] - 4, f.cy - f.r - 9];
+    const nr = opt.nummer != null ? `<circle cx="${nx}" cy="${ny}" r="6.5" fill="#fff" stroke="${ink}" stroke-width="1"/><text x="${nx}" y="${ny + 3.2}" text-anchor="middle" class="auto-nr">${esc(opt.nummer)}</text>` : "";
 
     return `<g class="wagen ${opt.klasse || ""}" data-form="${formName}">
       <ellipse cx="80" cy="64.5" rx="${f.front / 2 + 4}" ry="3.2" fill="#000" opacity=".35"/>
@@ -158,7 +177,7 @@ const AUTO = (() => {
       ${opt.flamme ? `<path class="flamme" d="M${f.heck} 50 L${f.heck - 14} 47 L${f.heck - 8} 50 L${f.heck - 18} 52 L${f.heck} 53 Z" fill="#ff922b"/>` : ""}
       ${mitFluegel ? `<path d="${f.pfosten}" stroke="${ink}" stroke-width="3"/><path d="${f.fluegel}" fill="${m.fluegelFarbe}" stroke="${ink}" stroke-width="1.2"/>` : ""}
       ${f.dachtraeger ? `<path d="M38 -3 L38 -7 M98 -3 L98 -7 M36 -7 L102 -7" stroke="${ink}" stroke-width="2"/>${[50, 62, 74, 86].map(x => `<circle cx="${x}" cy="-10" r="3.6" fill="#ffe066" stroke="${ink}" stroke-width="1"/>`).join("")}` : ""}
-      <clipPath id="${clip}"><path d="${f.body}"/></clipPath>
+      ${f.dahinter ? f.dahinter() : ""}<clipPath id="${clip}"><path d="${f.body}"/></clipPath>
       <path d="${f.body}" fill="${lack}"/>
       <g clip-path="url(#${clip})">${liv}<rect x="-10" y="-10" width="180" height="80" fill="url(#autoGlanz)" opacity=".35"/></g>
       <path d="${f.body}" fill="none" stroke="${ink}" stroke-width="1.7" stroke-linejoin="round"/>
@@ -166,11 +185,12 @@ const AUTO = (() => {
       <path d="${f.glanz}" fill="#fff" opacity=".25"/>
       ${mitHutze ? `<path d="${f.hutze}" fill="${ink}"/>` : ""}
       ${name ? `<text x="${f.name[0]}" y="${f.name[1]}" text-anchor="middle" class="auto-name" font-size="${nameGroesse}" fill="${nameFarbe}">${esc(name)}</text>` : ""}
-      ${muster === "wunsch" ? `<circle cx="${lx}" cy="${ly}" r="4.2" fill="#ffe066" stroke="${ink}" stroke-width="1.2"/><path d="M${f.front - 10} 55h13" stroke="#dee2e6" stroke-width="3.5" stroke-linecap="round"/>` : mitLicht ? `<rect x="${lx}" y="${ly}" width="16" height="7" rx="2" fill="${ink}"/><circle cx="${lx + 4}" cy="${ly + 3.5}" r="2.5" fill="#ffe066"/><circle cx="${lx + 12}" cy="${ly + 3.5}" r="2.5" fill="#ffe066"/>`
+      ${muster === "wunsch" ? `<circle cx="${lx}" cy="${ly}" r="4.2" fill="#ffe066" stroke="${ink}" stroke-width="1.2"/>${f.radR ? "" : `<path d="M${f.front - 10} 55h13" stroke="#dee2e6" stroke-width="3.5" stroke-linecap="round"/>`}` : mitLicht ? `<rect x="${lx}" y="${ly}" width="16" height="7" rx="2" fill="${ink}"/><circle cx="${lx + 4}" cy="${ly + 3.5}" r="2.5" fill="#ffe066"/><circle cx="${lx + 12}" cy="${ly + 3.5}" r="2.5" fill="#ffe066"/>`
         : `<path d="M${f.front - 9} ${ly + 1} L${f.front - 1} ${ly + 2} L${f.front} ${ly + 6} L${f.front - 8} ${ly + 5} Z" fill="#ffe066" stroke="${ink}" stroke-width=".8"/>`}
-      ${f.raeder.map(kotfluegel).join("")}
-      <rect x="${f.raeder[0] + f.r + 4}" y="${f.cy - 2}" width="4" height="${64 - f.cy - 1}" fill="${a1}" stroke="${ink}" stroke-width=".8"/>
-      ${f.raeder.map(rad).join("")}
+      ${f.davor ? f.davor(lack, ink) : ""}
+      ${f.kotfluegel ? "" : `${f.raeder.map(kotfluegel).join("")}
+      <rect x="${f.raeder[0] + f.r + 4}" y="${f.cy - 2}" width="4" height="${64 - f.cy - 1}" fill="${a1}" stroke="${ink}" stroke-width=".8"/>`}
+      ${f.raeder.map(rad).join("")}${f.kotfluegel ? f.kotfluegel(lack, ink) : ""}
       ${nr}
     </g>`;
   }
