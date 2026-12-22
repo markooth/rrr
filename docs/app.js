@@ -197,9 +197,12 @@ function renderRaq(el, d, rr) {
     return auf ? c : -c;
   });
   const th = (k, t, cls = "", tipp = "") => `<th data-k="${k}" data-tip="${esc(tipp)}" class="${cls} ${key === k ? "sortiert" + (auf ? " auf" : "") : ""}">${t}</th>`;
+  // Schmale Bildschirme: Start/aktueller Rang werden nicht festgehalten, sonst bleibt kein Platz für die RAQ-Werte
+  const schmal = innerWidth < 560;
+  const fixK = schmal ? "" : " fix4", fixK5 = schmal ? "" : " fix5";
+  const rangKopf = `${th("start", "Start", "blau" + fixK, `Kicker-Gesamtrang nach Spieltag ${ref}, dem Referenzspieltag`)}${rr.length ? th("rang", `ST${akt}`, "blau" + fixK5, `Kicker-Gesamtrang nach Spieltag ${akt}`) : ""}${laufend ? th("stDelta", "ST+/-", "blau2", "Rangveränderung im Kicker-Gesamtranking zum Vor-Spieltag (+ = Plätze gewonnen)") : ""}`;
   const kopf = `<tr>${th("pos", "Pos", "fix1", rr.length ? `Platz in der RAQ-Wertung nach Spieltag ${akt}` : `Platz nach Startrang (Spieltag ${ref})`)}${th("posDelta", "+/-", "fix2", "Plätze gewonnen oder verloren in der RAQ-Wertung gegenüber dem Vor-Spieltag")}${th("name", "Name", "name fix3", "Forum-Name, sonst Kicker-Name. Klick öffnet die Spielerseite.")}
-    ${th("start", "Start", "blau fix4", `Kicker-Gesamtrang nach Spieltag ${ref}, dem Referenzspieltag`)}${rr.length ? th("rang", `ST${akt}`, "blau fix5", `Kicker-Gesamtrang nach Spieltag ${akt}`) : ""}${laufend ? th("stDelta", "ST+/-", "blau2", "Rangveränderung im Kicker-Gesamtranking zum Vor-Spieltag (+ = Plätze gewonnen)") : ""}
-    ${rr.map(n => th("r" + n, `RAQ${n}`, "", `RAQ nach Spieltag ${n} = Startrang ÷ Gesamtrang nach Spieltag ${n}`)).join("")}</tr>`;
+    ${rangKopf}${rr.map(n => th("r" + n, `RAQ${n}`, "", `RAQ nach Spieltag ${n} = Startrang ÷ Gesamtrang nach Spieltag ${n}`)).join("")}</tr>`;
   const STUFEN_MEDAILLE = [
     { min: 10, kl: "gold", text: "★ Ruhmeshalle · RAQ 10+" },
     { min: 5, kl: "silber", text: "Silber · RAQ 5+" },
@@ -208,13 +211,12 @@ function renderRaq(el, d, rr) {
   const medaille = v => v == null ? null : STUFEN_MEDAILLE.find(m => v >= m.min) || null;
   const spalten = 3 + 1 + (rr.length ? 1 : 0) + (laufend ? 1 : 0) + rr.length;
   const trennen = key === "pos" && auf && rr.length;
+  const rangZellen = z => `<td class="blau${fixK}">${zahl(z.start)}</td>${rr.length ? `<td class="blau${fixK5}">${zahl(z.rang)}</td>` : ""}${laufend ? `<td class="blau2 ${klasse(z.stDelta)}">${z.stDelta == null ? "" : signed(z.stDelta)}</td>` : ""}`;
   const body = zeilen.map((z, i) => { const m = medaille(z.raq), mNext = i + 1 < zeilen.length ? medaille(zeilen[i + 1].raq) : null; return `<tr class="${m ? "medaille " + m.kl : ""}">
       <td class="fix1">${rr.length && z.pos && z.pos <= 3 ? `<span class="podest p${z.pos}">${z.pos}</span>` : z.pos ?? "–"}</td>
       <td class="fix2 ${klasse(z.posDelta)}">${z.posDelta == null ? "" : signed(z.posDelta)}</td>
       <td class="name fix3" title="${esc(z.p.kicker_name)}"><a href="#/${state.saison}/spieler/${z.p.id}">${AUTO.mini(z.p.id, autoVariante(z.p.id))}${esc(anzeigeName(z.p))}</a>${z.p.liga ? "" : '<span class="badge">Extra</span>'}${sterne(z.p.id)}</td>
-      <td class="blau fix4">${zahl(z.start)}</td>
-      ${rr.length ? `<td class="blau fix5">${zahl(z.rang)}</td>` : ""}
-      ${laufend ? `<td class="blau2 ${klasse(z.stDelta)}">${z.stDelta == null ? "" : signed(z.stDelta)}</td>` : ""}
+      ${rangZellen(z)}
       ${rr.map(n => { const v = z.p.raq[String(n)]; return `<td class="raq ${v == null ? "leer" : ""}" style="${raqStil(v)}">${raqText(v)}</td>`; }).join("")}
     </tr>${trennen && m && m !== mNext ? `<tr class="ruhm-trenner ${m.kl}"><td colspan="3" class="fix1 ruhm-label"><span>${m.text}</span></td><td colspan="${spalten - 3}"></td></tr>` : ""}`; }).join("");
   const vorStart = !rr.length
@@ -232,7 +234,14 @@ function renderRaq(el, d, rr) {
   const l4 = fixBreite("fix1") + fixBreite("fix2") + fixBreite("fix3");
   tabelle.style.setProperty("--l4", l4 + "px");
   tabelle.style.setProperty("--l5", (l4 + fixBreite("fix4")) + "px");
-  requestAnimationFrame(() => { rahmen.scrollLeft = rahmen.scrollWidth; }); // neuester Spieltag sichtbar
+  // Einrasten an Spaltengrenzen, damit keine RAQ-Spalte halb unter den festen Spalten steckt
+  rahmen.style.scrollPaddingLeft = (schmal ? l4 : l4 + fixBreite("fix4") + fixBreite("fix5")) + "px";
+  requestAnimationFrame(() => {
+    // neuester Spieltag sichtbar
+    rahmen.style.scrollSnapType = "none";
+    rahmen.scrollLeft = rahmen.scrollWidth;
+    requestAnimationFrame(() => { rahmen.style.scrollSnapType = ""; });
+  });
   el.querySelectorAll("th[data-tip]").forEach(h => {
     h.addEventListener("mousemove", ev => { if (h.dataset.tip) zeigeTip(esc(h.dataset.tip), ev); });
     h.addEventListener("mouseleave", versteckeTip);
@@ -751,6 +760,12 @@ function renderKickerAllzeit(el) {
   </section>`;
   el.querySelectorAll("[data-ks]").forEach(b => b.addEventListener("click", () => { state.kickerSort = b.dataset.ks; renderKickerAllzeit(el); }));
 }
+
+let warSchmal = innerWidth < 560;
+addEventListener("resize", () => {
+  const jetzt = innerWidth < 560;
+  if (jetzt !== warSchmal) { warSchmal = jetzt; if (route().ansicht === "raq" || !route().ansicht) render(); }
+});
 
 /* ---------- Start ---------- */
 (async function start() {

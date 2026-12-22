@@ -168,7 +168,7 @@ h3 { font-size: 22px; margin: 0 0 8px; }
   h1 { font-size: 34px; }
   .tabs a { font-size: 18px; padding: 4px 12px 3px; }
   main { padding: 12px; }
-  .fix3 { max-width: 150px; }
+  .fix3 { max-width: 118px; width: 118px; }
 }
 
 /* Rennstrecke im Kopf */
@@ -312,7 +312,7 @@ tr.ruhm-trenner td.ruhm-label { background: #111 !important; }
 .zelle-raq { padding: 0 5px; border-radius: 3px; }
 @media (prefers-color-scheme: dark) { .allzeit tr.top td { background: #3a3000; } }
 /* Start und aktueller Rang fixiert (nur auf breiten Bildschirmen) */
-@media (min-width: 800px) {
+@media (min-width: 560px) {
   .fix4, .fix5 { position: sticky; z-index: 1; }
   th.fix4, th.fix5 { z-index: 3; }
   .fix4 { left: var(--l4, 280px); }
@@ -320,3 +320,14 @@ tr.ruhm-trenner td.ruhm-label { background: #111 !important; }
   table:has(.fix5) .fix5, table:not(:has(.fix5)) .fix4 { box-shadow: inset -1px 0 0 var(--line-2); }
   .fix3 { border-right: 0; }
 }
+/* Seitliches Scrollen rastet an Spaltengrenzen ein */
+.tabelle-rahmen { scroll-snap-type: x mandatory; }
+.tabelle-rahmen th[data-k^="r"] { scroll-snap-align: start; }
+@media (min-width: 560px) {
+  table:has(.fix5) th.fix5, table:has(.fix5) td.fix5 { box-shadow: 3px 0 4px -2px rgba(0,0,0,.25), inset -1px 0 0 var(--line-2); }
+}
+/* Kompakte RAQ-Spalten: am PC passt die ganze Rückrunde ohne Scrollen */
+td.raq, th[data-k^="r"]:not([data-k="rang"]) { padding: 0 3px; min-width: 40px; font-size: 12.5px; }
+th[data-k^="r"]:not([data-k="rang"]) { font-size: 11px; letter-spacing: -.2px; }
+@media (min-width: 900px) { .fix3 { max-width: 190px; } }
+main { max-width: 1600px; }
