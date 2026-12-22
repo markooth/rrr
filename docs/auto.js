@@ -154,8 +154,8 @@ const AUTO = (() => {
     else if (muster === "pfeile") liv = [0, 1, 2].map(i => `<path d="M${14 + i * 12} ${yb - 14} L${24 + i * 12} ${yb + 2} L${14 + i * 12} ${yb + 18} L${8 + i * 12} ${yb + 18} L${18 + i * 12} ${yb + 2} L${8 + i * 12} ${yb - 14} Z" fill="${i === 1 ? a2 : a1}"/>`).join("") + `<rect x="-10" y="${yb + 9}" width="180" height="3" fill="${a1}"/>`;
     else liv = `<rect x="-10" y="-10" width="180" height="${yb - 18}" fill="${a1}"/><rect x="-10" y="${yb + 6}" width="180" height="3.5" fill="${a2}"/>`;
 
-    // Namensfarbe: gegen Lack (bzw. Zweifarb-Unterteil) kontrastieren
-    const grund = muster === "zweifarbig" || muster === "wunsch" ? a1 : lack;
+    // Namensfarbe: gegen die Fläche hinter dem Namen kontrastieren. Bei Zweifarbigen steht er über dem Farbwechsel, also auf dem Lack.
+    const grund = muster === "wunsch" ? a1 : lack;
     const nameFarbe = hell(grund) > 0.55 ? "#111" : "#fff";
     let name = String(opt.name || "");
     if (name.length > 13) name = name.slice(0, 12) + "…";
