@@ -223,7 +223,11 @@ def main():
         path = datei(saison)
         index.append({"id": saison, "name": name, "datei": f"data/{path.name}", "aktuell": ist_aktuell})
         if not ist_aktuell and path.exists() and not neu_berechnen:
-            continue  # abgeschlossene Saison, schon berechnet
+            # abgeschlossene Saison: nur neu rechnen, wenn seitdem Spieler in die Namensliste dazugekommen sind
+            alt = json.loads(path.read_text(encoding="utf-8"))
+            bekannt = set(alt.get("geprueft", [])) | {p["id"] for p in alt["spieler"]}
+            if all(s["kicker_id"] in bekannt for s in spieler):
+                continue
 
         akt, liga_entries = latest_round(saison, liga_id)
         if not akt:
@@ -270,6 +274,7 @@ def main():
             "abgeschlossen": akt == 34,
             "spieler": players,
             "fussballer": fussballer,
+            "geprueft": sorted(s["kicker_id"] for s in spieler),
         })
 
     # Namen in bereits berechneten Saisons auf den aktuellen Stand der Namensliste bringen
