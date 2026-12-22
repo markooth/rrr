@@ -63,12 +63,29 @@ const AUTO = (() => {
   };
   const FORM_NAMEN = Object.keys(FORMEN);
 
+  /* Wunschautos: feste Sonderanfertigungen, die der Generator niemandem sonst gibt.
+     Gelten, solange beim Spieler keine andere Variante eingetragen ist. */
+  const BULLI = {
+    body: "M4 56 L4 4 Q4 -9 17 -9 L126 -9 Q137 -9 142 1 L152 21 Q156 28 156 38 L156 56 Z",
+    fenster: ["M12 -2 H33 V12 H12 Z", "M37 -2 H60 V12 H37 Z", "M64 -2 H87 V12 H64 Z", "M91 -2 H115 V12 H91 Z", "M120 -2 H131 Q134 -2 136 2 L141 12 H120 Z"],
+    glanz: "M43 -2 L49 -2 L42 12 L37 12 L37 10 Z",
+    raeder: [33, 127], r: 12.5, cy: 51.5,
+    licht: [147, 37], name: [78, 34], band: 18, front: 156, heck: 4,
+    // Unterteil mit der typischen Schwinge zum Bug, dazu Zierleiste, Türfugen und Lüftungsschlitze
+    muster: (a1, a2) => `<path d="M-10 18 H126 Q146 18 158 44 V72 H-10 Z" fill="${a1}"/><path d="M-10 18 H126 Q146 18 158 44" fill="none" stroke="${a2}" stroke-width="2"/><path d="M89 -4V56M117.5 -4V40M62 20V56" stroke="#111" stroke-width=".7" opacity=".4"/><path d="M8 24h9M8 27h9M8 30h9" stroke="#111" stroke-width="1.2" opacity=".5"/>`,
+  };
+  const WUNSCHAUTOS = {
+    "65db47f2219ff333ea1bf1cb": { formName: "bulli", f: BULLI, lack: "#fffdf7", a1: "#8a1220", a2: "#e9ecef", felge: "#f1f3f5" }, // Frau J
+  };
+
   let zaehler = 0;
 
   /* Erzeugt den SVG-Inhalt (eine <g>) eines Autos.
      opt: { name, nummer, flamme, staub, klasse } */
   /* Merkmale eines Autos aus ID und Variante (0 = Grundauto) */
   function merkmale(id, variante = 0) {
+    const wunsch = !variante && WUNSCHAUTOS[id];
+    if (wunsch) return { muster: "wunsch", ...wunsch, schluessel: "wunsch|" + id };
     const r = rng(hash(String(id) + (variante ? ":" + variante : "")));
     const formName = wahl(r, FORM_NAMEN);
     const f = FORMEN[formName];
@@ -116,14 +133,15 @@ const AUTO = (() => {
     const ink = "#111";
     const yb = f.band;
     let liv = "";
-    if (muster === "streifen") liv = `<rect x="-10" y="${yb}" width="180" height="5" fill="${a1}"/><rect x="-10" y="${yb + 5}" width="180" height="3.5" fill="${a2}"/>`;
+    if (muster === "wunsch") liv = f.muster(a1, a2);
+    else if (muster === "streifen") liv = `<rect x="-10" y="${yb}" width="180" height="5" fill="${a1}"/><rect x="-10" y="${yb + 5}" width="180" height="3.5" fill="${a2}"/>`;
     else if (muster === "schraeg") liv = `<path d="M-10 ${yb} L60 ${yb} L95 ${yb - 22} L118 ${yb - 22} L83 ${yb} L170 ${yb} L170 ${yb + 6} L-10 ${yb + 6} Z" fill="${a1}"/><rect x="-10" y="${yb + 6}" width="180" height="3" fill="${a2}"/>`;
     else if (muster === "zweifarbig") liv = `<rect x="-10" y="${yb - 2}" width="180" height="30" fill="${a1}"/><rect x="-10" y="${yb - 4}" width="180" height="2.5" fill="${a2}"/>`;
     else if (muster === "pfeile") liv = [0, 1, 2].map(i => `<path d="M${14 + i * 12} ${yb - 14} L${24 + i * 12} ${yb + 2} L${14 + i * 12} ${yb + 18} L${8 + i * 12} ${yb + 18} L${18 + i * 12} ${yb + 2} L${8 + i * 12} ${yb - 14} Z" fill="${i === 1 ? a2 : a1}"/>`).join("") + `<rect x="-10" y="${yb + 9}" width="180" height="3" fill="${a1}"/>`;
     else liv = `<rect x="-10" y="-10" width="180" height="${yb - 18}" fill="${a1}"/><rect x="-10" y="${yb + 6}" width="180" height="3.5" fill="${a2}"/>`;
 
     // Namensfarbe: gegen Lack (bzw. Zweifarb-Unterteil) kontrastieren
-    const grund = muster === "zweifarbig" ? a1 : lack;
+    const grund = muster === "zweifarbig" || muster === "wunsch" ? a1 : lack;
     const nameFarbe = hell(grund) > 0.55 ? "#111" : "#fff";
     let name = String(opt.name || "");
     if (name.length > 13) name = name.slice(0, 12) + "…";
@@ -148,7 +166,7 @@ const AUTO = (() => {
       <path d="${f.glanz}" fill="#fff" opacity=".25"/>
       ${mitHutze ? `<path d="${f.hutze}" fill="${ink}"/>` : ""}
       ${name ? `<text x="${f.name[0]}" y="${f.name[1]}" text-anchor="middle" class="auto-name" font-size="${nameGroesse}" fill="${nameFarbe}">${esc(name)}</text>` : ""}
-      ${mitLicht ? `<rect x="${lx}" y="${ly}" width="16" height="7" rx="2" fill="${ink}"/><circle cx="${lx + 4}" cy="${ly + 3.5}" r="2.5" fill="#ffe066"/><circle cx="${lx + 12}" cy="${ly + 3.5}" r="2.5" fill="#ffe066"/>`
+      ${muster === "wunsch" ? `<circle cx="${lx}" cy="${ly}" r="4.2" fill="#ffe066" stroke="${ink}" stroke-width="1.2"/><path d="M${f.front - 10} 55h13" stroke="#dee2e6" stroke-width="3.5" stroke-linecap="round"/>` : mitLicht ? `<rect x="${lx}" y="${ly}" width="16" height="7" rx="2" fill="${ink}"/><circle cx="${lx + 4}" cy="${ly + 3.5}" r="2.5" fill="#ffe066"/><circle cx="${lx + 12}" cy="${ly + 3.5}" r="2.5" fill="#ffe066"/>`
         : `<path d="M${f.front - 9} ${ly + 1} L${f.front - 1} ${ly + 2} L${f.front} ${ly + 6} L${f.front - 8} ${ly + 5} Z" fill="#ffe066" stroke="${ink}" stroke-width=".8"/>`}
       ${f.raeder.map(kotfluegel).join("")}
       <rect x="${f.raeder[0] + f.r + 4}" y="${f.cy - 2}" width="4" height="${64 - f.cy - 1}" fill="${a1}" stroke="${ink}" stroke-width=".8"/>
