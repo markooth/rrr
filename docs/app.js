@@ -660,7 +660,7 @@ function renderAllzeit(el) {
     const best = g.e.reduce((m, r) => !m || r.raq > m.raq ? r : m, null);
     return { ...g, name: namen[g.id] || g.id, n: g.e.length, punkte, schnitt: punkte / g.e.length, best,
       siege: g.e.filter(r => r.platz === 1).length, podien: g.e.filter(r => r.platz && r.platz <= 3).length,
-      platzSchnitt: g.e.reduce((a, r) => a + (r.platz / r.feld), 0) / g.e.length };
+      platzSchnitt: g.e.reduce((a, r) => a + r.platz, 0) / g.e.length };
   }).filter(g => g.n >= min);
   liste.sort((a, b) => b.punkte - a.punkte || b.best.raq - a.best.raq);
   const jahre = [...new Set(bilanz.map(r => r.saison))].sort();
@@ -669,7 +669,6 @@ function renderAllzeit(el) {
     <div class="spieler-kopf"><h2>All-Time-Ranking</h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <div class="segment" role="group" aria-label="Wertung">${seg("modus", "log", "Rallye-Punkte", modus === "log")}${seg("modus", "f1", "Platzierungspunkte", modus === "f1")}</div>
-        <div class="segment" role="group" aria-label="Mindestens">${seg("min", 1, "alle", min === 1)}${seg("min", 3, "ab 3 Saisons", min === 3)}</div>
       </div></div>
     <p class="hinweis" style="font-size:13px;margin:4px 0 12px">${modus === "log"
       ? "Jede Saison zählt den Logarithmus des End-RAQ: RAQ 2 = 1 Punkt, 4 = 2, 10 = 3,3, 100 = 6,6. Ein negativer RAQ gibt Minuspunkte (−2 = −1). So zählt ein Ausreißer wie 107,9 doppelt so viel wie eine 10, aber nicht zehnmal so viel."
@@ -685,14 +684,13 @@ function renderAllzeit(el) {
         <td>${punkteText(g.schnitt)}</td>
         <td>${g.siege || ""}</td>
         <td>${g.podien || ""}</td>
-        <td title="im Schnitt im vordersten ${Math.round(g.platzSchnitt * 100)} % des Felds">${Math.round(g.platzSchnitt * 100)} %</td>
+        <td>${g.platzSchnitt.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</td>
         <td><span class="zelle-raq" style="${raqStil(g.best.raq)}">${raqText(g.best.raq)}</span> <span class="hinweis" style="font-size:11px">${esc(g.best.saison)}</span></td>
         ${jahre.map(j => { const r = g.e.find(x => x.saison === j); return r ? `<td class="raq" style="${raqStil(r.raq)}" title="Platz ${r.platz} von ${r.feld}">${raqText(r.raq)}</td>` : '<td class="raq leer"></td>'; }).join("")}
       </tr>`).join("")}</tbody></table></div>
-    <p class="erklaerung"><b>Ø Platz</b> durchschnittliche Platzierung relativ zur Feldgröße (10 % = im Schnitt im vordersten Zehntel) · Saisonspalten zeigen den End-RAQ, Mouseover den Platz.</p>
+    <p class="erklaerung"><b>Ø Platz</b> durchschnittlicher RAQ-Platz am Saisonende · Saisonspalten zeigen den End-RAQ, Mouseover den Platz.</p>
   </section>`;
   el.querySelectorAll("[data-modus]").forEach(b => b.addEventListener("click", () => { state.allzeit.modus = b.dataset.modus; renderAllzeit(el); }));
-  el.querySelectorAll("[data-min]").forEach(b => b.addEventListener("click", () => { state.allzeit.min = Number(b.dataset.min); renderAllzeit(el); }));
 }
 
 /* ---------- Start ---------- */
