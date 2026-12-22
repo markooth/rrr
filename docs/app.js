@@ -669,13 +669,15 @@ function renderRuhm(el) {
 const F1 = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
 const logPunkte = v => v == null ? 0 : Math.sign(v) * Math.log2(Math.abs(v));
 const punkteText = n => n.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-state.allzeit = { modus: "log", min: 1 };
+const MIN_SAISONS = 3;
+state.allzeit = { modus: "log", min: MIN_SAISONS };
 function renderAllzeit(el) {
   const bilanz = state.index.bilanz || [], namen = state.index.namen || {};
   const { modus, min } = state.allzeit;
   const wert = r => modus === "log" ? logPunkte(r.raq) : (r.platz && r.platz <= 10 ? F1[r.platz - 1] : 0);
   const pro = {};
   bilanz.forEach(r => (pro[r.id] ||= { id: r.id, e: [] }).e.push(r));
+  const ohne = Object.values(pro).filter(g => g.e.length < min).length;
   let liste = Object.values(pro).map(g => {
     const punkte = g.e.reduce((a, r) => a + wert(r), 0);
     const best = g.e.reduce((m, r) => !m || r.raq > m.raq ? r : m, null);
@@ -694,7 +696,7 @@ function renderAllzeit(el) {
     <p class="hinweis" style="font-size:13px;margin:4px 0 12px">${modus === "log"
       ? "Jede Saison zählt den Logarithmus des End-RAQ: RAQ 2 = 1 Punkt, 4 = 2, 10 = 3,3, 100 = 6,6. Ein negativer RAQ gibt Minuspunkte (−2 = −1). So zählt ein Ausreißer wie 107,9 doppelt so viel wie eine 10, aber nicht zehnmal so viel."
       : "Jede Saison zählt die Platzierung in der RAQ-Wertung wie in der Formel 1: Platz 1 = 25, 2 = 18, 3 = 15, 4 = 12, 5 = 10, 6 = 8, 7 = 6, 8 = 4, 9 = 2, 10 = 1. Wie hoch der RAQ war, spielt keine Rolle."}
-      Gewertet sind die abgeschlossenen Saisons ${esc(jahre[0] || "")} bis ${esc(jahre[jahre.length - 1] || "")}.</p>
+      Gewertet sind die abgeschlossenen Saisons ${esc(jahre[0] || "")} bis ${esc(jahre[jahre.length - 1] || "")}. Eingeordnet wird, wer mindestens ${min} Saisons vorzuweisen hat${ohne ? ` (${ohne} Spieler noch nicht)` : ""}.</p>
     <div class="tabelle-rahmen"><table class="allzeit">
       <thead><tr><th>#</th><th class="name">Name</th><th>Saisons</th><th>Punkte</th><th>Ø je Saison</th><th>Siege</th><th>Podien</th><th>Ø Platz</th><th>Bester RAQ</th>${jahre.map(j => `<th>${esc(j)}</th>`).join("")}</tr></thead>
       <tbody>${liste.map((g, i) => `<tr class="${i < 3 ? "top" : ""}">
@@ -736,13 +738,15 @@ function renderKickerAllzeit(el) {
     return { ...g, name: namen[g.id] || g.id, n, typisch, best, punkte, schnittPunkte: punkte / n,
       top1k: g.e.filter(r => r.ende <= 1000).length, top10k: g.e.filter(r => r.ende <= 10000).length };
   });
+  const ohne = liste.filter(g => g.n < MIN_SAISONS).length;
+  liste = liste.filter(g => g.n >= MIN_SAISONS);
   const sorts = { typisch: (a, b) => a.typisch - b.typisch, best: (a, b) => a.best.ende - b.best.ende, punkte: (a, b) => b.schnittPunkte - a.schnittPunkte };
   liste.sort(sorts[state.kickerSort]);
   const seg = (w, t) => `<button data-ks="${w}" class="${state.kickerSort === w ? "an" : ""}">${t}</button>`;
   el.innerHTML = `<section class="karte">
     <div class="spieler-kopf"><h2>Kicker-All-Time-Ranking</h2>
       <div class="segment" role="group" aria-label="Sortierung">${seg("typisch", "Typischer Endrang")}${seg("best", "Bester Endrang")}${seg("punkte", "Ø Punkte")}</div></div>
-    <p class="hinweis" style="font-size:13px;margin:4px 0 12px">Die echten Endplatzierungen im Kicker-Managerspiel, ganz ohne RAQ. Der <b>typische Endrang</b> ist der Mittelwert auf logarithmischer Skala: Ein Ausrutscher auf Rang 80.000 zieht ihn weniger stark nach unten als beim normalen Durchschnitt. Gewertet sind die Saisons ${esc(jahre[0] || "")} bis ${esc(jahre[jahre.length - 1] || "")}. <a href="#/${state.saison}/allzeit">← zurück zum RRR-All-Time-Ranking</a></p>
+    <p class="hinweis" style="font-size:13px;margin:4px 0 12px">Die echten Endplatzierungen im Kicker-Managerspiel, ganz ohne RAQ. Der <b>typische Endrang</b> ist der Mittelwert auf logarithmischer Skala: Ein Ausrutscher auf Rang 80.000 zieht ihn weniger stark nach unten als beim normalen Durchschnitt. Gewertet sind die Saisons ${esc(jahre[0] || "")} bis ${esc(jahre[jahre.length - 1] || "")}, eingeordnet wird ab ${MIN_SAISONS} Saisons${ohne ? ` (${ohne} Spieler noch nicht)` : ""}. <a href="#/${state.saison}/allzeit">← zurück zum RRR-All-Time-Ranking</a></p>
     <div class="tabelle-rahmen"><table class="allzeit">
       <thead><tr><th>#</th><th class="name">Name</th><th>Saisons</th><th>Typischer Endrang</th><th>Bester Endrang</th><th>Top 1.000</th><th>Top 10.000</th><th>Ø Punkte</th>${jahre.map(j => `<th>${esc(j)}</th>`).join("")}</tr></thead>
       <tbody>${liste.map((g, i) => `<tr class="${i < 3 ? "top" : ""}">
