@@ -198,7 +198,7 @@ function renderRaq(el, d, rr) {
   });
   const th = (k, t, cls = "", tipp = "") => `<th data-k="${k}" data-tip="${esc(tipp)}" class="${cls} ${key === k ? "sortiert" + (auf ? " auf" : "") : ""}">${t}</th>`;
   const kopf = `<tr>${th("pos", "Pos", "fix1", rr.length ? `Platz in der RAQ-Wertung nach Spieltag ${akt}` : `Platz nach Startrang (Spieltag ${ref})`)}${th("posDelta", "+/-", "fix2", "Plätze gewonnen oder verloren in der RAQ-Wertung gegenüber dem Vor-Spieltag")}${th("name", "Name", "name fix3", "Forum-Name, sonst Kicker-Name. Klick öffnet die Spielerseite.")}
-    ${th("start", "Start", "blau", `Kicker-Gesamtrang nach Spieltag ${ref}, dem Referenzspieltag`)}${rr.length ? th("rang", `ST${akt}`, "blau", `Kicker-Gesamtrang nach Spieltag ${akt}`) : ""}${laufend ? th("stDelta", "ST+/-", "blau2", "Rangveränderung im Kicker-Gesamtranking zum Vor-Spieltag (+ = Plätze gewonnen)") : ""}
+    ${th("start", "Start", "blau fix4", `Kicker-Gesamtrang nach Spieltag ${ref}, dem Referenzspieltag`)}${rr.length ? th("rang", `ST${akt}`, "blau fix5", `Kicker-Gesamtrang nach Spieltag ${akt}`) : ""}${laufend ? th("stDelta", "ST+/-", "blau2", "Rangveränderung im Kicker-Gesamtranking zum Vor-Spieltag (+ = Plätze gewonnen)") : ""}
     ${rr.map(n => th("r" + n, `RAQ${n}`, "", `RAQ nach Spieltag ${n} = Startrang ÷ Gesamtrang nach Spieltag ${n}`)).join("")}</tr>`;
   const STUFEN_MEDAILLE = [
     { min: 10, kl: "gold", text: "★ Ruhmeshalle · RAQ 10+" },
@@ -212,8 +212,8 @@ function renderRaq(el, d, rr) {
       <td class="fix1">${rr.length && z.pos && z.pos <= 3 ? `<span class="podest p${z.pos}">${z.pos}</span>` : z.pos ?? "–"}</td>
       <td class="fix2 ${klasse(z.posDelta)}">${z.posDelta == null ? "" : signed(z.posDelta)}</td>
       <td class="name fix3" title="${esc(z.p.kicker_name)}"><a href="#/${state.saison}/spieler/${z.p.id}">${AUTO.mini(z.p.id, autoVariante(z.p.id))}${esc(anzeigeName(z.p))}</a>${z.p.liga ? "" : '<span class="badge">Extra</span>'}${sterne(z.p.id)}</td>
-      <td class="blau">${zahl(z.start)}</td>
-      ${rr.length ? `<td class="blau">${zahl(z.rang)}</td>` : ""}
+      <td class="blau fix4">${zahl(z.start)}</td>
+      ${rr.length ? `<td class="blau fix5">${zahl(z.rang)}</td>` : ""}
       ${laufend ? `<td class="blau2 ${klasse(z.stDelta)}">${z.stDelta == null ? "" : signed(z.stDelta)}</td>` : ""}
       ${rr.map(n => { const v = z.p.raq[String(n)]; return `<td class="raq ${v == null ? "leer" : ""}" style="${raqStil(v)}">${raqText(v)}</td>`; }).join("")}
     </tr>${trennen && m && m !== mNext ? `<tr class="ruhm-trenner ${m.kl}"><td colspan="3" class="fix1 ruhm-label"><span>${m.text}</span></td><td colspan="${spalten - 3}"></td></tr>` : ""}`; }).join("");
@@ -226,6 +226,12 @@ function renderRaq(el, d, rr) {
   </section>`;
   bindeWerkzeuge(el, () => renderRaq(el, d, rr));
   const rahmen = $(".tabelle-rahmen", el);
+  // Start und aktueller Rang bleiben beim seitlichen Scrollen stehen: Versatz aus den echten Spaltenbreiten
+  const tabelle = $("table", rahmen), kopfZeile = $("thead tr", rahmen);
+  const fixBreite = k => { const c = kopfZeile.querySelector("." + k); return c ? c.getBoundingClientRect().width : 0; };
+  const l4 = fixBreite("fix1") + fixBreite("fix2") + fixBreite("fix3");
+  tabelle.style.setProperty("--l4", l4 + "px");
+  tabelle.style.setProperty("--l5", (l4 + fixBreite("fix4")) + "px");
   requestAnimationFrame(() => { rahmen.scrollLeft = rahmen.scrollWidth; }); // neuester Spieltag sichtbar
   el.querySelectorAll("th[data-tip]").forEach(h => {
     h.addEventListener("mousemove", ev => { if (h.dataset.tip) zeigeTip(esc(h.dataset.tip), ev); });

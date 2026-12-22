@@ -311,3 +311,12 @@ tr.ruhm-trenner td.ruhm-label { background: #111 !important; }
 .allzeit tr.top td { background: #fff9db; }
 .zelle-raq { padding: 0 5px; border-radius: 3px; }
 @media (prefers-color-scheme: dark) { .allzeit tr.top td { background: #3a3000; } }
+/* Start und aktueller Rang fixiert (nur auf breiten Bildschirmen) */
+@media (min-width: 800px) {
+  .fix4, .fix5 { position: sticky; z-index: 1; }
+  th.fix4, th.fix5 { z-index: 3; }
+  .fix4 { left: var(--l4, 280px); }
+  .fix5 { left: var(--l5, 344px); }
+  table:has(.fix5) .fix5, table:not(:has(.fix5)) .fix4 { box-shadow: inset -1px 0 0 var(--line-2); }
+  .fix3 { border-right: 0; }
+}
