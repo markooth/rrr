@@ -272,6 +272,25 @@ def main():
             "fussballer": fussballer,
         })
 
+    # Namen in bereits berechneten Saisons auf den aktuellen Stand der Namensliste bringen
+    for sz in cfg["saisons"]:
+        path = datei(sz["id"])
+        if not path.exists():
+            continue
+        dd = json.loads(path.read_text(encoding="utf-8"))
+        geaendert = False
+        for p in dd["spieler"]:
+            s = by_id.get(p["id"])
+            if not s:
+                continue
+            kn, fn = s["kicker_name"] or p["kicker_name"], s["forum_name"] or None
+            if p["kicker_name"] != kn or p.get("forum_name") != fn:
+                p["kicker_name"], p["forum_name"] = kn, fn
+                geaendert = True
+        if geaendert:
+            path.write_text(json.dumps(dd, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            print(f"Namen aktualisiert: {path.name}")
+
     # Bilanz aller abgeschlossenen Saisons (für Ruhmeshalle und All-Time-Ranking)
     bilanz, namen = [], {}
     for sz in cfg["saisons"]:
