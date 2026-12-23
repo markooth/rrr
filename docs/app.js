@@ -660,7 +660,7 @@ function wechselHtml(d, p) {
   }
   if (d.aktueller_spieltag > ref) {
     html += winter.length
-      ? block(`Winterwechsel nach ${nach(winter)}${zurueck ? " · Herbstwechsel rückgängig gemacht" : ""}`, winter, id => hWeg.has(id), id => hZu.has(id))
+      ? block(`Winterwechsel nach ${nach(winter)}${zurueck ? " · Herbstwechsel rückgängig gemacht" : ""}`, winter, id => zurueck && hWeg.has(id), id => zurueck && hZu.has(id))
       : `<div class="wechsel-block"><h3>Winterwechsel nach ST${ref}</h3><p class="hinweis">Keine Wechsel.</p></div>`;
   }
   return html ? `<div style="margin-top:14px">${html}</div>` : "";
