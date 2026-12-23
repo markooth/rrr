@@ -426,7 +426,7 @@ function renderSpieler(el, d, rr, id) {
       <div class="spieler-garage" id="garage">${garageBild(p, akt)}</div>
     </div>
     <div class="spieler-kopf">
-      <h2>${esc(anzeigeName(p))}${sterne(p.id)}${p.liga ? "" : '<span class="badge">Extra</span>'}</h2>
+      <h2>${esc(anzeigeName(p))}${sterne(p.id)}${p.liga ? "" : '<span class="badge">Extra</span>'} <span class="saison-marke">Saison ${esc(d.saison)}</span></h2>
       <a href="${esc(kickerLink(d, p))}" target="_blank" rel="noopener">Kicker-Profil öffnen ↗</a>
     </div>
     <div class="hinweis" style="font-size:13px">Kicker-Name: ${esc(p.kicker_name)}${p.forum_name ? "" : " · Forum-Name noch nicht eingetragen"}</div>
@@ -440,12 +440,12 @@ function renderSpieler(el, d, rr, id) {
     </div>
   </section>
   <div class="raster">
-    <section class="karte"><h3>Gesamtrang je Spieltag</h3><div class="diagramm" id="d-rang"></div></section>
-    <section class="karte"><h3>Punkte je Spieltag</h3><div class="diagramm" id="d-punkte"></div></section>
+    <section class="karte"><h3>Gesamtrang je Spieltag · ${esc(d.saison)}</h3><div class="diagramm" id="d-rang"></div></section>
+    <section class="karte"><h3>Punkte je Spieltag · ${esc(d.saison)}</h3><div class="diagramm" id="d-punkte"></div></section>
   </div>
   <section class="karte" id="historie"><h3>RAQ-Bilanz aller Jahre</h3><p class="hinweis">Lade …</p></section>
   ${teamHtml(d, p)}
-  <section class="karte"><h3>Alle Spieltage</h3><div class="tabelle-rahmen"><table>
+  <section class="karte"><h3>Alle Spieltage · ${esc(d.saison)}</h3><div class="tabelle-rahmen"><table>
     <thead><tr><th>Spieltag</th><th>Punkte</th><th>Gesamtpunkte</th><th>Gesamtrang</th><th>RAQ</th><th>RAQ-Platz</th></tr></thead>
     <tbody>${alleRunden.slice().reverse().map(n => { const k = String(n); const v = p.raq[k]; return `<tr${n === ref ? ' class="blau"' : ""}>
       <td>ST${n}${n === ref ? " (Start)" : ""}</td><td>${zahl(p.st_punkte[k])}</td><td>${zahl(p.punkte[k])}</td><td>${zahl(p.rang[k])}</td>
@@ -612,7 +612,7 @@ function teamHtml(d, p) {
   if (!k[akt] && !k[ref]) return "";
   const rundeWahl = k[akt] && k[ref] && akt !== ref
     ? `<div class="segment" role="group" aria-label="Spieltag"><button data-runde="${akt}" class="an">ST${akt}</button><button data-runde="${ref}">Start ST${ref}</button></div>` : "";
-  return `<section class="karte team-karte" id="team"><div class="spieler-kopf"><h3>Team</h3>${rundeWahl}</div>
+  return `<section class="karte team-karte" id="team"><div class="spieler-kopf"><h3>Team · ${esc(d.saison)}</h3>${rundeWahl}</div>
     <div id="team-inhalt">${teamRunde(d, p, k[akt] ? akt : ref)}</div>${wechselHtml(d, p)}</section>`;
 }
 function teamRunde(d, p, runde) {
