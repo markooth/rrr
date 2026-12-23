@@ -51,7 +51,8 @@ function route() {
   const teile = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   let [jahr, ansicht, id] = teile;
   if (jahr && !/^\d{4}$/.test(jahr)) { id = ansicht; ansicht = jahr; jahr = null; }
-  return { jahr, ansicht: ansicht || "raq", id };
+  // Die frühere Namens-Seite ist jetzt die Spieler-Übersicht
+  return { jahr, ansicht: ansicht === "namen" ? "spieler" : ansicht || "raq", id };
 }
 function gehe(ansicht, id) {
   location.hash = `#/${state.saison}/${ansicht}${id ? "/" + id : ""}`;
@@ -93,7 +94,6 @@ async function render() {
   const el = $("#inhalt");
   if (ansicht === "verlauf") renderVerlauf(el, d, rr);
   else if (ansicht === "spieler") renderSpieler(el, d, rr, id);
-  else if (ansicht === "namen") renderNamen(el, d);
   else if (ansicht === "ruhm") renderRuhm(el);
   else if (ansicht === "allzeit") renderAllzeit(el);
   else if (ansicht === "kicker") renderKickerAllzeit(el);
@@ -410,11 +410,8 @@ function kickerLink(d, p) {
 function renderSpieler(el, d, rr, id) {
   const p = id && d.spieler.find(s => s.id === id);
   if (!p) {
-    const liste = gefiltert(d).sort((a, b) => anzeigeName(a).localeCompare(anzeigeName(b), "de"));
     const fehlt = id ? (state.index.namen || {})[id] || "Dieser Spieler" : null;
-    el.innerHTML = `${fehlt ? `<section class="karte"><p class="hinweis" style="margin:0">${esc(fehlt)} war in der Saison ${esc(d.saison)} nicht dabei. Wähle oben eine andere Saison oder hier einen anderen Spieler.</p></section>` : ""}
-      <section class="karte">${werkzeuge()}<h3>Spieler wählen</h3><div class="chips">${liste.map(s =>
-      `<a class="chip" href="#/${state.saison}/spieler/${s.id}" style="text-decoration:none">${AUTO.mini(s.id, autoVariante(s.id))}${esc(anzeigeName(s))}</a>`).join("") || '<p class="hinweis">Kein Spieler gefunden.</p>'}</div></section>`;
+    el.innerHTML = `${fehlt ? `<section class="karte"><p class="hinweis" style="margin:0">${esc(fehlt)} war in der Saison ${esc(d.saison)} nicht dabei. Wähle oben eine andere Saison oder hier einen anderen Spieler.</p></section>` : ""}${spielerListeHtml(d)}`;
     bindeWerkzeuge(el, () => renderSpieler(el, d, rr, id));
     return;
   }
@@ -676,20 +673,20 @@ function bindeTeam(el, d, p) {
 }
 
 /* ---------- Namen ---------- */
-function renderNamen(el, d) {
+function spielerListeHtml(d) {
   const liste = gefiltert(d).sort((a, b) => anzeigeName(a).localeCompare(anzeigeName(b), "de"));
   const fehlend = d.spieler.filter(p => !p.forum_name).length;
-  el.innerHTML = `<section class="karte">${werkzeuge()}
+  return `<section class="karte">${werkzeuge()}
+    <h3>Spieler ${esc(d.saison)} <span class="hinweis" style="font-size:13px;font-weight:400">· Name anklicken für die Spielerseite</span></h3>
     ${fehlend ? `<p class="hinweis" style="font-size:13px">${fehlend} Spieler haben noch keinen Forum-Namen. Nachtragen in der <a href="https://github.com/markooth/rrr/edit/main/data/spieler.csv" target="_blank" rel="noopener">Spielerliste auf GitHub</a>.</p>` : ""}
     <div class="tabelle-rahmen"><table>
       <thead><tr><th class="name">Forum-Name</th><th class="name">Kicker-Name</th><th class="name">Gruppe</th><th class="name">Profil</th></tr></thead>
       <tbody>${liste.map(p => `<tr>
-        <td class="name"><a href="#/${state.saison}/spieler/${p.id}">${p.forum_name ? esc(p.forum_name) : '<span class="fehlt">fehlt</span>'}</a>${sterne(p.id)}</td>
-        <td class="name">${esc(p.kicker_name)}</td>
+        <td class="name"><a href="#/${state.saison}/spieler/${p.id}">${AUTO.mini(p.id, autoVariante(p.id))}${p.forum_name ? esc(p.forum_name) : '<span class="fehlt">fehlt</span>'}</a>${sterne(p.id)}</td>
+        <td class="name"><a href="#/${state.saison}/spieler/${p.id}" style="color:inherit">${esc(p.kicker_name)}</a></td>
         <td class="name">${p.liga ? "RRR-Liga" : "Extra"}</td>
-        <td class="name"><a href="${esc(kickerLink(d, p))}" target="_blank" rel="noopener">Kicker ↗</a></td></tr>`).join("")}</tbody>
+        <td class="name"><a href="${esc(kickerLink(d, p))}" target="_blank" rel="noopener">Kicker ↗</a></td></tr>`).join("") || '<tr><td colspan="4" class="hinweis">Kein Spieler gefunden.</td></tr>'}</tbody>
     </table></div></section>`;
-  bindeWerkzeuge(el, () => renderNamen(el, d));
 }
 
 /* ---------- Ruhmeshalle ---------- */
