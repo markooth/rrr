@@ -126,7 +126,7 @@ def kader(saison, uid, runden):
     dazu alle Kaderwechsel der Saison (Herbst- und Winterwechsel)."""
     data = get_json(f"{API.replace('/ranking/v1', '/gameloop/v1')}/results/{saison}/{uid}/other.json") or {}
     out = {}
-    folge = sorted(((round_nr(r["roundId"]), [pl["id"] for pl in r.get("players", [])]) for r in data.get("roundResults", [])))
+    folge = sorted(((round_nr(r["roundId"]), [pl.get("id") for pl in r.get("players", []) if pl.get("id")]) for r in data.get("roundResults", [])))
     wechsel = []
     for (_, vorher), (nr, nachher) in zip(folge, folge[1:]):
         if not vorher or not nachher:
@@ -294,7 +294,7 @@ def main():
         players = baue_saison(saison, ref, akt, teilnehmer)
         print(f"{name}: {len(players)} Spieler mit Daten")
         stamm = spieler_stammdaten(saison)
-        genutzt = {sp[0] for p in players for k in p["kader"].values() for sp in k["spieler"]}
+        genutzt = {sp[0] for p in players for k in p["kader"].values() for sp in k["spieler"] if sp[0]}
         genutzt |= {pid for p in players for w in p.get("wechsel", []) for pid in w["zu"] + w["weg"]}
         fussballer = {pid: stamm[pid] for pid in sorted(genutzt) if pid in stamm}
         schreibe(path, {
