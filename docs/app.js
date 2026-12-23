@@ -781,7 +781,10 @@ function renderAllzeit(el) {
 }
 
 /* ---------- Kicker-All-Time (echte Endplatzierungen) ---------- */
-state.kickerSort = "typisch";
+state.kickerSort = "stufen";
+// Stufenpunkte je Saison nach Endrang: Spitze und Ausrutscher werden beide gedämpft
+const STUFEN_RANG = [[250, 12], [500, 11], [1000, 10], [2500, 8], [5000, 6], [10000, 4], [25000, 2], [50000, 1]];
+const stufenPunkte = rang => (STUFEN_RANG.find(x => rang <= x[0]) || [0, 0])[1];
 function rangStil(r) {
   if (r == null) return "";
   const st = [[1000, "#2b8a3e", "#fff"], [5000, "#40c057", "#fff"], [10000, "#8ce99a", "#111"], [25000, "#d3f9d8", "#111"], [50000, "#f1f3f5", "#111"]];
@@ -806,24 +809,25 @@ function renderKickerAllzeit(el) {
     const best = g.e.reduce((m, r) => !m || r.ende < m.ende ? r : m, null);
     const punkte = g.e.reduce((a, r) => a + bereinigt(r), 0);
     return { ...g, name: namen[g.id] || g.id, n, typisch, best, punkte, schnittPunkte: punkte / n,
-      top1k: g.e.filter(r => r.ende <= 1000).length, top5k: g.e.filter(r => r.ende <= 5000).length, top10k: g.e.filter(r => r.ende <= 10000).length };
+      stufen: g.e.reduce((a, r) => a + stufenPunkte(r.ende), 0) / n, top1k: g.e.filter(r => r.ende <= 1000).length, top5k: g.e.filter(r => r.ende <= 5000).length, top10k: g.e.filter(r => r.ende <= 10000).length };
   });
   const ohne = liste.filter(g => g.n < MIN_SAISONS).length;
   liste = liste.filter(g => g.n >= MIN_SAISONS);
-  const sorts = { typisch: (a, b) => a.typisch - b.typisch, best: (a, b) => a.best.ende - b.best.ende, punkte: (a, b) => b.schnittPunkte - a.schnittPunkte };
+  const sorts = { stufen: (a, b) => b.stufen - a.stufen || a.typisch - b.typisch, typisch: (a, b) => a.typisch - b.typisch, best: (a, b) => a.best.ende - b.best.ende, punkte: (a, b) => b.schnittPunkte - a.schnittPunkte };
   liste.sort(sorts[state.kickerSort]);
   const seg = (w, t) => `<button data-ks="${w}" class="${state.kickerSort === w ? "an" : ""}">${t}</button>`;
   el.innerHTML = `<section class="karte">${allzeitUmschalter("kicker")}
     <div class="spieler-kopf"><h2>Kicker-All-Time-Ranking</h2>
-      <div class="segment" role="group" aria-label="Sortierung">${seg("typisch", "Typischer Endrang")}${seg("best", "Bester Endrang")}${seg("punkte", "Ø Punkte")}</div></div>
-    <p class="hinweis" style="font-size:13px;margin:4px 0 12px">Die echten Ergebnisse im Kicker-Managerspiel, ganz ohne RAQ. <b>Ø Punkte</b> ist der Schnitt je gespielter Saison. Der <b>typische Endrang</b> ist der Mittelwert auf logarithmischer Skala: Ein Ausrutscher auf Rang 80.000 zieht ihn weniger stark nach unten als beim normalen Durchschnitt. Gewertet sind die Saisons ${esc(jahre[0] || "")} bis ${esc(jahre[jahre.length - 1] || "")}, eingeordnet wird ab ${MIN_SAISONS} Saisons${ohne ? ` (${ohne} Spieler noch nicht)` : ""}. <a href="#/${state.saison}/allzeit">← zurück zum RRR-All-Time-Ranking</a></p>
+      <div class="segment" role="group" aria-label="Sortierung">${seg("stufen", "Stufenwertung")}${seg("typisch", "Typischer Endrang")}${seg("best", "Bester Endrang")}${seg("punkte", "Ø Punkte")}</div></div>
+    <p class="hinweis" style="font-size:13px;margin:4px 0 12px">Die echten Ergebnisse im Kicker-Managerspiel, ganz ohne RAQ. Die <b>Stufenwertung</b> gibt je Saison Punkte nach dem Endrang: bis 250 = 12, bis 500 = 11, bis 1.000 = 10, bis 2.500 = 8, bis 5.000 = 6, bis 10.000 = 4, bis 25.000 = 2, bis 50.000 = 1, dahinter 0. Gewertet wird der Schnitt je gespielter Saison, bei Gleichstand entscheidet der typische Endrang. <b>Ø Punkte</b> ist der Schnitt je gespielter Saison. Der <b>typische Endrang</b> ist der Mittelwert auf logarithmischer Skala: Ein Ausrutscher auf Rang 80.000 zieht ihn weniger stark nach unten als beim normalen Durchschnitt. Gewertet sind die Saisons ${esc(jahre[0] || "")} bis ${esc(jahre[jahre.length - 1] || "")}, eingeordnet wird ab ${MIN_SAISONS} Saisons${ohne ? ` (${ohne} Spieler noch nicht)` : ""}. <a href="#/${state.saison}/allzeit">← zurück zum RRR-All-Time-Ranking</a></p>
     <div class="tabelle-rahmen"><table class="allzeit">
-      <thead><tr><th>#</th><th class="name">Name</th><th>Saisons</th><th>Typischer Endrang</th><th>Bester Endrang</th><th title="Saisons unter den besten 1.000">Top 1k</th><th title="Saisons unter den besten 5.000">Top 5k</th><th title="Saisons unter den besten 10.000">Top 10k</th><th>Ø Punkte</th>${jahre.map(j => `<th title="Rallye über ${esc(rallyeText(j))}">${esc(j)}<span class="rallye-laenge">${esc(rallyeText(j, true))}</span></th>`).join("")}</tr></thead>
+      <thead><tr><th>#</th><th class="name">Name</th><th>Saisons</th><th title="Ø Stufenpunkte je gespielter Saison">Stufen-Ø</th><th>Typischer Endrang</th><th>Bester Endrang</th><th title="Saisons unter den besten 1.000">Top 1k</th><th title="Saisons unter den besten 5.000">Top 5k</th><th title="Saisons unter den besten 10.000">Top 10k</th><th>Ø Punkte</th>${jahre.map(j => `<th title="Rallye über ${esc(rallyeText(j))}">${esc(j)}<span class="rallye-laenge">${esc(rallyeText(j, true))}</span></th>`).join("")}</tr></thead>
       <tbody>${liste.map((g, i) => `<tr class="${i < 3 ? "top" : ""}">
         <td>${i < 3 ? `<span class="podest p${i + 1}">${i + 1}</span>` : i + 1}</td>
         <td class="name"><a href="#/${state.saison}/spieler/${esc(g.id)}">${AUTO.mini(g.id, autoVariante(g.id))}${esc(g.name)}</a>${sterne(g.id)}</td>
         <td>${g.n}</td>
-        <td><b>${zahl(g.typisch)}</b></td>
+        <td><b>${g.stufen.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b></td>
+        <td>${zahl(g.typisch)}</td>
         <td><span class="zelle-raq" style="${rangStil(g.best.ende)}">${zahl(g.best.ende)}</span> <span class="hinweis" style="font-size:11px">${esc(g.best.saison)}</span></td>
         <td>${g.top1k || ""}</td>
         <td>${g.top5k || ""}</td>
