@@ -83,7 +83,7 @@ async function render() {
   }
   const d = state.data;
   const rr = runden(d);
-  $("#stand").textContent = `Saison ${d.saison} · Stand nach Spieltag ${d.aktueller_spieltag} · Referenz: Spieltag ${d.referenz_spieltag} · Rallye über ${34 - d.referenz_spieltag} Spieltage` +
+  $("#stand").textContent = `Saison ${d.saison} · Stand nach Spieltag ${d.aktueller_spieltag} · Referenz: Spieltag ${d.referenz_spieltag} · Rallye über ${34 - d.referenz_spieltag} Spieltage` + (herbstwechsel(d) ? ` · Herbstwechsel nach ST${herbstwechsel(d) - 1}` : "") +
     (d.aktualisiert ? ` · aktualisiert ${new Date(d.aktualisiert).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" })}` : "");
   document.querySelectorAll("#tabs a").forEach(a => {
     a.href = `#/${ziel}/${a.dataset.tab}`;
@@ -631,15 +631,42 @@ function teamRunde(d, p, runde) {
     <h3 style="margin-top:14px">Bank</h3>
     <div class="bank">${bank.map(x => { const f = fussballer(d, x[0]); return `<div class="bank-sp"><span class="pos">${POS_KURZ[f.pos] || ""}</span>${esc(f.name)} <span class="vn">${esc(f.verein)}</span><b>${zahl(x[1])}</b></div>`; }).join("")}</div>`;
 }
+// Herbstwechsel: Wechselfenster früh in der Saison, das nur einen Teil der Saisons gab.
+// Erkannt, wenn mindestens ein Fünftel der Spieler vor demselben Spieltag gewechselt hat.
+function herbstwechsel(d) {
+  if (d._herbst !== undefined) return d._herbst;
+  const zaehl = {};
+  d.spieler.forEach(p => (p.wechsel || []).forEach(w => { if (w.ab > 1 && w.ab <= d.referenz_spieltag) zaehl[w.ab] = (zaehl[w.ab] || 0) + 1; }));
+  const top = Object.entries(zaehl).sort((a, b) => b[1] - a[1])[0];
+  return d._herbst = top && top[1] >= d.spieler.length / 5 ? Number(top[0]) : null;
+}
 function wechselHtml(d, p) {
-  const k = p.kader || {};
-  const akt = String(d.aktueller_spieltag), ref = String(d.referenz_spieltag);
-  if (!k[akt] || !k[ref] || akt === ref) return "";
-  const a = new Set(k[ref].spieler.map(x => x[0])), b = new Set(k[akt].spieler.map(x => x[0]));
-  const zu = [...b].filter(x => !a.has(x)), ab = [...a].filter(x => !b.has(x));
-  const liste = ids => ids.length ? ids.map(id => { const f = fussballer(d, id); return `<li>${esc(f.name)} <span class="vn">${esc(f.verein)}</span></li>`; }).join("") : "<li class='hinweis'>keine</li>";
-  return `<div class="raster" style="margin-top:14px"><div><h3>Zugänge seit ST${ref} (${zu.length})</h3><ul class="wechsel zu">${liste(zu)}</ul></div>
-    <div><h3>Abgänge seit ST${ref} (${ab.length})</h3><ul class="wechsel ab">${liste(ab)}</ul></div></div>`;
+  if (!p.wechsel) return "";
+  const ref = d.referenz_spieltag, h = herbstwechsel(d);
+  const herbst = p.wechsel.filter(w => w.ab <= ref), winter = p.wechsel.filter(w => w.ab > ref);
+  const hZu = new Set(herbst.flatMap(w => w.zu)), hWeg = new Set(herbst.flatMap(w => w.weg));
+  const zurueck = winter.length && [...hZu].some(x => winter.some(w => w.weg.includes(x))) && [...hWeg].some(x => winter.some(w => w.zu.includes(x)));
+  const name = id => { const f = fussballer(d, id); return `${esc(f.name)} <span class="vn">${esc(f.verein)}</span>`; };
+  const liste = (ids, art, rueck) => ids.length ? ids.map(id => `<li>${name(id)}${rueck(id) ? ' <span class="rueck">Herbstwechsel rückgängig</span>' : ""}</li>`).join("") : "<li class='hinweis'>keine</li>";
+  const block = (titel, ws, rueckZu, rueckWeg) => {
+    const zu = ws.flatMap(w => w.zu), weg = ws.flatMap(w => w.weg);
+    return `<div class="wechsel-block"><h3>${titel}</h3><div class="raster">
+      <div><h4>Zugänge (${zu.length})</h4><ul class="wechsel zu">${liste(zu, "zu", rueckZu)}</ul></div>
+      <div><h4>Abgänge (${weg.length})</h4><ul class="wechsel ab">${liste(weg, "weg", rueckWeg)}</ul></div></div></div>`;
+  };
+  const nach = ws => [...new Set(ws.map(w => w.ab - 1))].map(n => "ST" + n).join(", ");
+  let html = "";
+  if (h || herbst.length) {
+    html += herbst.length
+      ? block(`${h ? "Herbstwechsel" : "Wechsel"} nach ${nach(herbst)}`, herbst, () => false, () => false)
+      : `<div class="wechsel-block"><h3>Herbstwechsel nach ST${h - 1}</h3><p class="hinweis">Nicht genutzt.</p></div>`;
+  }
+  if (d.aktueller_spieltag > ref) {
+    html += winter.length
+      ? block(`Winterwechsel nach ${nach(winter)}${zurueck ? " · Herbstwechsel rückgängig gemacht" : ""}`, winter, id => hWeg.has(id), id => hZu.has(id))
+      : `<div class="wechsel-block"><h3>Winterwechsel nach ST${ref}</h3><p class="hinweis">Keine Wechsel.</p></div>`;
+  }
+  return html ? `<div style="margin-top:14px">${html}</div>` : "";
 }
 function bindeTeam(el, d, p) {
   el.querySelectorAll("[data-runde]").forEach(b => b.addEventListener("click", () => {

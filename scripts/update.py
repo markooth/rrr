@@ -122,9 +122,19 @@ def verlauf(saison, uid, bis):
 
 
 def kader(saison, uid, runden):
-    """Kader (22 Spieler, die ersten 11 = Startelf) für die gewünschten Runden."""
+    """Kader (22 Spieler, die ersten 11 = Startelf) für die gewünschten Runden,
+    dazu alle Kaderwechsel der Saison (Herbst- und Winterwechsel)."""
     data = get_json(f"{API.replace('/ranking/v1', '/gameloop/v1')}/results/{saison}/{uid}/other.json") or {}
     out = {}
+    folge = sorted(((round_nr(r["roundId"]), [pl["id"] for pl in r.get("players", [])]) for r in data.get("roundResults", [])))
+    wechsel = []
+    for (_, vorher), (nr, nachher) in zip(folge, folge[1:]):
+        if not vorher or not nachher:
+            continue
+        a, b = set(vorher), set(nachher)
+        if a != b:
+            # "ab": gilt ab diesem Spieltag, gewechselt wurde also nach Spieltag ab-1
+            wechsel.append({"ab": nr, "zu": sorted(b - a), "weg": sorted(a - b)})
     for r in data.get("roundResults", []):
         nr = round_nr(r["roundId"])
         if nr in runden:
@@ -132,7 +142,7 @@ def kader(saison, uid, runden):
                 "formation": r.get("formationId"),
                 "spieler": [[pl["id"], pl.get("points"), i < 11] for i, pl in enumerate(r.get("players", []))],
             }
-    return out
+    return out, wechsel
 
 
 def spieler_stammdaten(saison):
@@ -161,7 +171,7 @@ def baue_saison(saison, ref, akt, teilnehmer):
         if not rang:
             continue  # in dieser Saison nicht aktiv
         ref_rank = rang.get(ref)
-        kd = kader(saison, t["id"], {ref, akt})
+        kd, wechsel = kader(saison, t["id"], {ref, akt})
         time.sleep(0.3)
         players.append({
             **t,
@@ -170,6 +180,7 @@ def baue_saison(saison, ref, akt, teilnehmer):
             "st_punkte": {str(k): v for k, v in sorted(st_punkte.items())},
             "raq": {str(nr): raq(ref_rank, rang.get(nr)) for nr in range(ref + 1, akt + 1)},
             "kader": kd,
+            "wechsel": wechsel,
         })
     for nr in range(ref + 1, akt + 1):
         key = str(nr)
@@ -284,6 +295,7 @@ def main():
         print(f"{name}: {len(players)} Spieler mit Daten")
         stamm = spieler_stammdaten(saison)
         genutzt = {sp[0] for p in players for k in p["kader"].values() for sp in k["spieler"]}
+        genutzt |= {pid for p in players for w in p.get("wechsel", []) for pid in w["zu"] + w["weg"]}
         fussballer = {pid: stamm[pid] for pid in sorted(genutzt) if pid in stamm}
         schreibe(path, {
             "saison": name,
