@@ -234,7 +234,8 @@ def main():
             # abgeschlossene Saison: nur neu rechnen, wenn seitdem Spieler in die Namensliste dazugekommen sind
             alt = json.loads(path.read_text(encoding="utf-8"))
             bekannt = set(alt.get("geprueft", [])) | {p["id"] for p in alt["spieler"]}
-            if all(s["kicker_id"] in bekannt for s in spieler):
+            # ... oder wenn sich der Referenzspieltag in config.json geändert hat
+            if alt.get("referenz_spieltag") == ref and all(s["kicker_id"] in bekannt for s in spieler):
                 continue
 
         akt, liga_entries = latest_round(saison, liga_id)
