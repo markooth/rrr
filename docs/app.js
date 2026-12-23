@@ -722,6 +722,12 @@ function renderRuhm(el) {
 }
 
 /* ---------- All-Time-Ranking ---------- */
+// Umschalter oben auf beiden All-Time-Seiten
+function allzeitUmschalter(aktiv) {
+  return `<div class="segment allzeit-umschalter" role="group" aria-label="Ranking">
+    <a href="#/${state.saison}/allzeit" class="${aktiv === "rrr" ? "an" : ""}">RRR-All-Time</a>
+    <a href="#/${state.saison}/kicker" class="${aktiv === "kicker" ? "an" : ""}">Kicker-All-Time</a></div>`;
+}
 const F1 = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
 const logPunkte = v => v == null ? 0 : Math.sign(v) * Math.log2(Math.abs(v));
 const punkteText = n => n.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -745,7 +751,7 @@ function renderAllzeit(el) {
   liste.sort((a, b) => b.schnitt - a.schnitt || b.punkte - a.punkte);
   const jahre = [...new Set(bilanz.map(r => r.saison))].sort();
   const seg = (gruppe, wert, text, an) => `<button data-${gruppe}="${wert}" class="${an ? "an" : ""}">${text}</button>`;
-  el.innerHTML = `<section class="karte">
+  el.innerHTML = `<section class="karte">${allzeitUmschalter("rrr")}
     <div class="spieler-kopf"><h2>RRR-All-Time-Ranking</h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <div class="segment" role="group" aria-label="Wertung">${seg("modus", "log", "Rallye-Punkte", modus === "log")}${seg("modus", "f1", "Platzierungspunkte", modus === "f1")}</div>
@@ -807,7 +813,7 @@ function renderKickerAllzeit(el) {
   const sorts = { typisch: (a, b) => a.typisch - b.typisch, best: (a, b) => a.best.ende - b.best.ende, punkte: (a, b) => b.schnittPunkte - a.schnittPunkte };
   liste.sort(sorts[state.kickerSort]);
   const seg = (w, t) => `<button data-ks="${w}" class="${state.kickerSort === w ? "an" : ""}">${t}</button>`;
-  el.innerHTML = `<section class="karte">
+  el.innerHTML = `<section class="karte">${allzeitUmschalter("kicker")}
     <div class="spieler-kopf"><h2>Kicker-All-Time-Ranking</h2>
       <div class="segment" role="group" aria-label="Sortierung">${seg("typisch", "Typischer Endrang")}${seg("best", "Bester Endrang")}${seg("punkte", "Ø Punkte")}</div></div>
     <p class="hinweis" style="font-size:13px;margin:4px 0 12px">Die echten Ergebnisse im Kicker-Managerspiel, ganz ohne RAQ. <b>Ø Punkte</b> ist der Schnitt je gespielter Saison. Weil das Punkteniveau je Saison unterschiedlich hoch ist, wird jede Saison vorher auf das mittlere Niveau umgerechnet, sonst hätte im Vorteil, wer eine schwache Saison wie 2020/21 nicht mitgespielt hat. Der <b>typische Endrang</b> ist der Mittelwert auf logarithmischer Skala: Ein Ausrutscher auf Rang 80.000 zieht ihn weniger stark nach unten als beim normalen Durchschnitt. Gewertet sind die Saisons ${esc(jahre[0] || "")} bis ${esc(jahre[jahre.length - 1] || "")}, eingeordnet wird ab ${MIN_SAISONS} Saisons${ohne ? ` (${ohne} Spieler noch nicht)` : ""}. <a href="#/${state.saison}/allzeit">← zurück zum RRR-All-Time-Ranking</a></p>

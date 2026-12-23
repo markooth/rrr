@@ -351,3 +351,9 @@ main { max-width: 1600px; }
 .rueck { font-size: 11px; background: #fff3bf; color: #5c4400; border-radius: 4px; padding: 0 5px; white-space: nowrap; }
 .fehlt { color: #c92a2a; background: #ffe3e3; border: 1px solid #ffa8a8; border-radius: 4px; padding: 0 6px; font-style: normal; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .3px; }
 .saison-marke { font-size: 13px; font-weight: 700; background: var(--accent, #ffd43b); color: #111; border-radius: 6px; padding: 2px 8px; vertical-align: middle; white-space: nowrap; letter-spacing: 0; text-transform: none; }
+
+/* Umschalter RRR-/Kicker-All-Time */
+.allzeit-umschalter { margin-bottom: 14px; }
+.allzeit-umschalter a { padding: 8px 18px; text-decoration: none; color: var(--text); background: var(--surface); font-family: "Bebas Neue", Impact, sans-serif; font-size: 19px; letter-spacing: 1px; }
+.allzeit-umschalter a + a { border-left: 1px solid var(--line-2); }
+.allzeit-umschalter a.an { background: #ffd43b; color: #111; }
