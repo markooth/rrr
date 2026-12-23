@@ -83,12 +83,13 @@ def load_spieler():
     for r in rows:
         r.setdefault("auto", "")
         r["auto"] = r.get("auto") or ""
+        r["im_forum"] = r.get("im_forum") or ""
     return rows
 
 
 def save_spieler(rows):
     with SPIELER.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["kicker_id", "kicker_name", "forum_name", "extra", "auto"], restval="", lineterminator="\n")
+        w = csv.DictWriter(f, fieldnames=["kicker_id", "kicker_name", "forum_name", "extra", "auto", "im_forum"], restval="", lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
 
@@ -230,6 +231,8 @@ def main():
             "id": uid,
             "kicker_name": (s["kicker_name"] if s else name) or name,
             "forum_name": (s["forum_name"] if s else "") or None,
+            # Spieler, die nicht im Forum sind: Kicker-Name wird überall verwendet
+            "nicht_im_forum": bool(s) and s.get("im_forum", "").strip().lower() == "nein",
             "liga": in_liga,
             # Wer in der Liga ist, zählt immer als Liga-Spieler, auch wenn er zusätzlich auf der Extra-Liste steht
             "extra": (not in_liga) and bool(s) and s["extra"].strip().lower() == "ja",
@@ -320,8 +323,9 @@ def main():
             if not s:
                 continue
             kn, fn = s["kicker_name"] or p["kicker_name"], s["forum_name"] or None
-            if p["kicker_name"] != kn or p.get("forum_name") != fn:
-                p["kicker_name"], p["forum_name"] = kn, fn
+            nf = s.get("im_forum", "").strip().lower() == "nein"
+            if p["kicker_name"] != kn or p.get("forum_name") != fn or p.get("nicht_im_forum", False) != nf:
+                p["kicker_name"], p["forum_name"], p["nicht_im_forum"] = kn, fn, nf
                 geaendert = True
         if geaendert:
             path.write_text(json.dumps(dd, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

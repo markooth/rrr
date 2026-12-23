@@ -426,7 +426,7 @@ function renderSpieler(el, d, rr, id) {
       <h2>${esc(anzeigeName(p))}${sterne(p.id)}${p.liga ? "" : '<span class="badge">Extra</span>'} <span class="saison-marke">Saison ${esc(d.saison)}</span></h2>
       <a href="${esc(kickerLink(d, p))}" target="_blank" rel="noopener">Kicker-Profil öffnen ↗</a>
     </div>
-    <div class="hinweis" style="font-size:13px">Kicker-Name: ${esc(p.kicker_name)}${p.forum_name ? "" : " · Forum-Name noch nicht eingetragen"}</div>
+    <div class="hinweis" style="font-size:13px">Kicker-Name: ${esc(p.kicker_name)}${p.forum_name ? "" : p.nicht_im_forum ? " · nicht im Forum" : " · Forum-Name noch nicht eingetragen"}</div>
     <div class="kennzahlen">
       <div class="kennzahl"><div class="wert">${p.pos[akt] ?? "–"}</div><div class="titel">RAQ-Platz nach ST${akt}</div></div>
       <div class="kennzahl"><div class="wert">${raqText(p.raq[akt])}</div><div class="titel">RAQ aktuell</div></div>
@@ -675,14 +675,14 @@ function bindeTeam(el, d, p) {
 /* ---------- Namen ---------- */
 function spielerListeHtml(d) {
   const liste = gefiltert(d).sort((a, b) => anzeigeName(a).localeCompare(anzeigeName(b), "de"));
-  const fehlend = d.spieler.filter(p => !p.forum_name).length;
+  const fehlend = d.spieler.filter(p => !p.forum_name && !p.nicht_im_forum).length;
   return `<section class="karte">${werkzeuge()}
     <h3>Spieler ${esc(d.saison)} <span class="hinweis" style="font-size:13px;font-weight:400">· Name anklicken für die Spielerseite</span></h3>
     ${fehlend ? `<p class="hinweis" style="font-size:13px">${fehlend} Spieler haben noch keinen Forum-Namen. Nachtragen in der <a href="https://github.com/markooth/rrr/edit/main/data/spieler.csv" target="_blank" rel="noopener">Spielerliste auf GitHub</a>.</p>` : ""}
     <div class="tabelle-rahmen"><table>
       <thead><tr><th class="name">Forum-Name</th><th class="name">Kicker-Name</th><th class="name">Gruppe</th><th class="name">Profil</th></tr></thead>
       <tbody>${liste.map(p => `<tr>
-        <td class="name"><a href="#/${state.saison}/spieler/${p.id}">${AUTO.mini(p.id, autoVariante(p.id))}${p.forum_name ? esc(p.forum_name) : '<span class="fehlt">fehlt</span>'}</a>${sterne(p.id)}</td>
+        <td class="name"><a href="#/${state.saison}/spieler/${p.id}">${AUTO.mini(p.id, autoVariante(p.id))}${p.forum_name ? esc(p.forum_name) : p.nicht_im_forum ? `<span class="nicht-forum">nicht im Forum</span>` : '<span class="fehlt">fehlt</span>'}</a>${sterne(p.id)}</td>
         <td class="name"><a href="#/${state.saison}/spieler/${p.id}" style="color:inherit">${esc(p.kicker_name)}</a></td>
         <td class="name">${p.liga ? "RRR-Liga" : "Extra"}</td>
         <td class="name"><a href="${esc(kickerLink(d, p))}" target="_blank" rel="noopener">Kicker ↗</a></td></tr>`).join("") || '<tr><td colspan="4" class="hinweis">Kein Spieler gefunden.</td></tr>'}</tbody>

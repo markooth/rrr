@@ -357,3 +357,4 @@ main { max-width: 1600px; }
 .allzeit-umschalter a { padding: 8px 18px; text-decoration: none; color: var(--text); background: var(--surface); font-family: "Bebas Neue", Impact, sans-serif; font-size: 19px; letter-spacing: 1px; }
 .allzeit-umschalter a + a { border-left: 1px solid var(--line-2); }
 .allzeit-umschalter a.an { background: #ffd43b; color: #111; }
+.nicht-forum { color: var(--text-2); font-style: italic; font-size: 12px; }
