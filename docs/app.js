@@ -744,7 +744,7 @@ function renderKickerAllzeit(el) {
     const best = g.e.reduce((m, r) => !m || r.ende < m.ende ? r : m, null);
     const punkte = g.e.reduce((a, r) => a + bereinigt(r), 0);
     return { ...g, name: namen[g.id] || g.id, n, typisch, best, punkte, schnittPunkte: punkte / n,
-      top1k: g.e.filter(r => r.ende <= 1000).length, top10k: g.e.filter(r => r.ende <= 10000).length };
+      top1k: g.e.filter(r => r.ende <= 1000).length, top5k: g.e.filter(r => r.ende <= 5000).length, top10k: g.e.filter(r => r.ende <= 10000).length };
   });
   const ohne = liste.filter(g => g.n < MIN_SAISONS).length;
   liste = liste.filter(g => g.n >= MIN_SAISONS);
@@ -756,7 +756,7 @@ function renderKickerAllzeit(el) {
       <div class="segment" role="group" aria-label="Sortierung">${seg("punkte", "Ø Punkte")}${seg("typisch", "Typischer Endrang")}${seg("best", "Bester Endrang")}</div></div>
     <p class="hinweis" style="font-size:13px;margin:4px 0 12px">Die echten Ergebnisse im Kicker-Managerspiel, ganz ohne RAQ. <b>Ø Punkte</b> ist der Schnitt je gespielter Saison. Weil das Punkteniveau je Saison unterschiedlich hoch ist, wird jede Saison vorher auf das mittlere Niveau umgerechnet, sonst hätte im Vorteil, wer eine schwache Saison wie 2020/21 nicht mitgespielt hat. Der <b>typische Endrang</b> ist der Mittelwert auf logarithmischer Skala: Ein Ausrutscher auf Rang 80.000 zieht ihn weniger stark nach unten als beim normalen Durchschnitt. Gewertet sind die Saisons ${esc(jahre[0] || "")} bis ${esc(jahre[jahre.length - 1] || "")}, eingeordnet wird ab ${MIN_SAISONS} Saisons${ohne ? ` (${ohne} Spieler noch nicht)` : ""}. <a href="#/${state.saison}/allzeit">← zurück zum RRR-All-Time-Ranking</a></p>
     <div class="tabelle-rahmen"><table class="allzeit">
-      <thead><tr><th>#</th><th class="name">Name</th><th>Saisons</th><th>Ø Punkte</th><th>Typischer Endrang</th><th>Bester Endrang</th><th>Top 1.000</th><th>Top 10.000</th>${jahre.map(j => `<th>${esc(j)}</th>`).join("")}</tr></thead>
+      <thead><tr><th>#</th><th class="name">Name</th><th>Saisons</th><th>Ø Punkte</th><th>Typischer Endrang</th><th>Bester Endrang</th><th>Top 1.000</th><th>Top 5.000</th><th>Top 10.000</th>${jahre.map(j => `<th>${esc(j)}</th>`).join("")}</tr></thead>
       <tbody>${liste.map((g, i) => `<tr class="${i < 3 ? "top" : ""}">
         <td>${i < 3 ? `<span class="podest p${i + 1}">${i + 1}</span>` : i + 1}</td>
         <td class="name"><a href="#/${state.saison}/spieler/${esc(g.id)}">${AUTO.mini(g.id, autoVariante(g.id))}${esc(g.name)}</a>${sterne(g.id)}</td>
@@ -765,6 +765,7 @@ function renderKickerAllzeit(el) {
         <td>${zahl(g.typisch)}</td>
         <td><span class="zelle-raq" style="${rangStil(g.best.ende)}">${zahl(g.best.ende)}</span> <span class="hinweis" style="font-size:11px">${esc(g.best.saison)}</span></td>
         <td>${g.top1k || ""}</td>
+        <td>${g.top5k || ""}</td>
         <td>${g.top10k || ""}</td>
         ${jahre.map(j => { const r = g.e.find(x => x.saison === j); return r ? `<td class="raq" style="${rangStil(r.ende)}" title="${zahl(r.punkte)} Punkte">${zahl(r.ende)}</td>` : '<td class="raq leer"></td>'; }).join("")}
       </tr>`).join("")}</tbody></table></div>
