@@ -234,7 +234,8 @@ h3 { font-size: 22px; margin: 0 0 8px; }
 .forumbild { display: block; max-width: 100%; height: auto; }
 .fb-knopf { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 14px; background: #ffd43b; color: #111; border: 2px solid #111; border-radius: 8px; cursor: pointer; }
 .fb-knopf.zweit { background: var(--surface); color: var(--text); border-color: var(--line-2); }
-#fb-info code { overflow-wrap: anywhere; }
+#fb-info textarea { display: block; width: 100%; margin-top: 6px; font: 13px/1.4 monospace; }
+#fb-info:has(textarea) { flex-basis: 100%; }
 
 /* Prozedurale Autos */
 .auto-name { font-family: "Bebas Neue", Impact, sans-serif; letter-spacing: .6px; }

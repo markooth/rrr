@@ -621,6 +621,21 @@ function bindeTeam(el, d, p) {
 
 /* ---------- Grafik fürs Forum (Bilder erzeugt scripts/bilder.js) ---------- */
 const SEITE = "https://markooth.github.io/rrr/";
+/* Kopieren per Knopf; der zweite Weg greift, wo der Browser die moderne Zwischenablage sperrt (App-Vorschau, lokale Datei) */
+async function inZwischenablage(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* weiter mit dem zweiten Weg */ }
+  const feld = document.createElement("textarea");
+  feld.value = text;
+  feld.readOnly = true;
+  feld.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+  document.body.appendChild(feld);
+  feld.focus({ preventScroll: true });
+  feld.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) { /* gesperrt */ }
+  feld.remove();
+  return ok;
+}
 async function zeigeForumbild(p) {
   const box = $("#forumbild"), jahr = state.saison;
   try {
@@ -649,8 +664,11 @@ async function zeigeForumbild(p) {
   };
   const kopiere = async text => {
     const info = $("#fb-info");
-    try { await navigator.clipboard.writeText(text); info.textContent = "Kopiert!"; }
-    catch (e) { info.innerHTML = `Bitte von Hand kopieren: <code>${esc(text)}</code>`; }
+    if (await inZwischenablage(text)) { info.textContent = "Kopiert!"; return; }
+    info.innerHTML = `Diese Ansicht erlaubt kein Kopieren per Knopf. Text antippen und kopieren: <textarea id="fb-text" readonly rows="3">${esc(text)}</textarea>`;
+    const feld = $("#fb-text");
+    feld.addEventListener("focus", () => feld.select());
+    feld.focus();
   };
   waehle(tage[0]);
   $("#fb-tag")?.addEventListener("change", e => waehle(e.target.value));
