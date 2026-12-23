@@ -719,7 +719,7 @@ function renderAllzeit(el) {
 }
 
 /* ---------- Kicker-All-Time (echte Endplatzierungen) ---------- */
-state.kickerSort = "schnitt";
+state.kickerSort = "punkte";
 function rangStil(r) {
   if (r == null) return "";
   const st = [[1000, "#2b8a3e", "#fff"], [5000, "#40c057", "#fff"], [10000, "#8ce99a", "#111"], [25000, "#d3f9d8", "#111"], [50000, "#f1f3f5", "#111"]];
@@ -731,30 +731,37 @@ function renderKickerAllzeit(el) {
   const pro = {};
   bilanz.forEach(r => (pro[r.id] ||= { id: r.id, e: [] }).e.push(r));
   const jahre = [...new Set(bilanz.map(r => r.saison))].sort();
+  // Das Punkteniveau schwankt je Saison stark (2020/21 Median ~1.300, später ~2.200). Damit fehlende Saisons
+  // den Schnitt nicht verzerren, wird jede Saison auf das mittlere Niveau aller Saisons umgerechnet.
+  const median = v => { const a = v.slice().sort((x, y) => x - y), m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
+  const saisonMedian = {};
+  jahre.forEach(j => saisonMedian[j] = median(bilanz.filter(r => r.saison === j && r.punkte).map(r => r.punkte)));
+  const niveau = jahre.reduce((a, j) => a + saisonMedian[j], 0) / (jahre.length || 1);
+  const bereinigt = r => (r.punkte || 0) * niveau / (saisonMedian[r.saison] || niveau);
   let liste = Object.values(pro).map(g => {
     const n = g.e.length;
     const typisch = Math.round(Math.exp(g.e.reduce((a, r) => a + Math.log(r.ende), 0) / n));
     const best = g.e.reduce((m, r) => !m || r.ende < m.ende ? r : m, null);
-    const schnittRang = g.e.reduce((a, r) => a + r.ende, 0) / n;
-    return { ...g, name: namen[g.id] || g.id, n, typisch, best, schnittRang,
+    const punkte = g.e.reduce((a, r) => a + bereinigt(r), 0);
+    return { ...g, name: namen[g.id] || g.id, n, typisch, best, punkte, schnittPunkte: punkte / n,
       top1k: g.e.filter(r => r.ende <= 1000).length, top5k: g.e.filter(r => r.ende <= 5000).length, top10k: g.e.filter(r => r.ende <= 10000).length };
   });
   const ohne = liste.filter(g => g.n < MIN_SAISONS).length;
   liste = liste.filter(g => g.n >= MIN_SAISONS);
-  const sorts = { typisch: (a, b) => a.typisch - b.typisch, best: (a, b) => a.best.ende - b.best.ende, schnitt: (a, b) => a.schnittRang - b.schnittRang };
+  const sorts = { typisch: (a, b) => a.typisch - b.typisch, best: (a, b) => a.best.ende - b.best.ende, punkte: (a, b) => b.schnittPunkte - a.schnittPunkte };
   liste.sort(sorts[state.kickerSort]);
   const seg = (w, t) => `<button data-ks="${w}" class="${state.kickerSort === w ? "an" : ""}">${t}</button>`;
   el.innerHTML = `<section class="karte">
     <div class="spieler-kopf"><h2>Kicker-All-Time-Ranking</h2>
-      <div class="segment" role="group" aria-label="Sortierung">${seg("schnitt", "Ø Endrang")}${seg("typisch", "Typischer Endrang")}${seg("best", "Bester Endrang")}</div></div>
-    <p class="hinweis" style="font-size:13px;margin:4px 0 12px">Die echten Ergebnisse im Kicker-Managerspiel, ganz ohne RAQ. <b>Ø Endrang</b> ist der einfache Durchschnitt der Endränge je gespielter Saison. Der <b>typische Endrang</b> ist der Mittelwert auf logarithmischer Skala: Ein Ausrutscher auf Rang 80.000 zieht ihn weniger stark nach unten als beim Ø Endrang. Gewertet sind die Saisons ${esc(jahre[0] || "")} bis ${esc(jahre[jahre.length - 1] || "")}, eingeordnet wird ab ${MIN_SAISONS} Saisons${ohne ? ` (${ohne} Spieler noch nicht)` : ""}. <a href="#/${state.saison}/allzeit">← zurück zum RRR-All-Time-Ranking</a></p>
+      <div class="segment" role="group" aria-label="Sortierung">${seg("punkte", "Ø Punkte")}${seg("typisch", "Typischer Endrang")}${seg("best", "Bester Endrang")}</div></div>
+    <p class="hinweis" style="font-size:13px;margin:4px 0 12px">Die echten Ergebnisse im Kicker-Managerspiel, ganz ohne RAQ. <b>Ø Punkte</b> ist der Schnitt je gespielter Saison. Weil das Punkteniveau je Saison unterschiedlich hoch ist, wird jede Saison vorher auf das mittlere Niveau umgerechnet, sonst hätte im Vorteil, wer eine schwache Saison wie 2020/21 nicht mitgespielt hat. Der <b>typische Endrang</b> ist der Mittelwert auf logarithmischer Skala: Ein Ausrutscher auf Rang 80.000 zieht ihn weniger stark nach unten als beim normalen Durchschnitt. Gewertet sind die Saisons ${esc(jahre[0] || "")} bis ${esc(jahre[jahre.length - 1] || "")}, eingeordnet wird ab ${MIN_SAISONS} Saisons${ohne ? ` (${ohne} Spieler noch nicht)` : ""}. <a href="#/${state.saison}/allzeit">← zurück zum RRR-All-Time-Ranking</a></p>
     <div class="tabelle-rahmen"><table class="allzeit">
-      <thead><tr><th>#</th><th class="name">Name</th><th>Saisons</th><th>Ø Endrang</th><th>Typischer Endrang</th><th>Bester Endrang</th><th title="Saisons unter den besten 1.000">Top 1k</th><th title="Saisons unter den besten 5.000">Top 5k</th><th title="Saisons unter den besten 10.000">Top 10k</th>${jahre.map(j => `<th>${esc(j)}</th>`).join("")}</tr></thead>
+      <thead><tr><th>#</th><th class="name">Name</th><th>Saisons</th><th>Ø Punkte</th><th>Typischer Endrang</th><th>Bester Endrang</th><th title="Saisons unter den besten 1.000">Top 1k</th><th title="Saisons unter den besten 5.000">Top 5k</th><th title="Saisons unter den besten 10.000">Top 10k</th>${jahre.map(j => `<th>${esc(j)}</th>`).join("")}</tr></thead>
       <tbody>${liste.map((g, i) => `<tr class="${i < 3 ? "top" : ""}">
         <td>${i < 3 ? `<span class="podest p${i + 1}">${i + 1}</span>` : i + 1}</td>
         <td class="name"><a href="#/${state.saison}/spieler/${esc(g.id)}">${AUTO.mini(g.id, autoVariante(g.id))}${esc(g.name)}</a>${sterne(g.id)}</td>
         <td>${g.n}</td>
-        <td><b>${zahl(Math.round(g.schnittRang))}</b></td>
+        <td><b>${zahl(Math.round(g.schnittPunkte))}</b></td>
         <td>${zahl(g.typisch)}</td>
         <td><span class="zelle-raq" style="${rangStil(g.best.ende)}">${zahl(g.best.ende)}</span> <span class="hinweis" style="font-size:11px">${esc(g.best.saison)}</span></td>
         <td>${g.top1k || ""}</td>
