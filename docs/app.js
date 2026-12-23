@@ -155,13 +155,21 @@ function werkzeuge(mitSuche = true) {
       <button data-f="liga" class="${f === "liga" ? "an" : ""}">RRR-Liga</button>
       <button data-f="extra" class="${f === "extra" ? "an" : ""}">Extra-Spieler</button>
     </div>
-    ${mitSuche ? `<input type="search" id="suche" placeholder="Name suchen" value="${esc(state.suche)}" aria-label="Name suchen">` : ""}
+    ${mitSuche ? `<span class="suchfeld"><input type="text" id="suche" placeholder="Name suchen" value="${esc(state.suche)}" aria-label="Name suchen" autocomplete="off"><button type="button" class="suche-x" id="suche-x" aria-label="Suche löschen" title="Suche löschen" ${state.suche ? "" : "hidden"}>×</button></span>` : ""}
   </div>`;
 }
 function bindeWerkzeuge(el, neu) {
   el.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => { state.filter = b.dataset.f; neu(); }));
   const s = $("#suche", el);
   if (s) s.addEventListener("input", () => { state.suche = s.value; const pos = s.selectionStart; neu(); const s2 = $("#suche"); s2.focus(); s2.setSelectionRange(pos, pos); });
+  const x = $("#suche-x", el);
+  if (x) x.addEventListener("click", () => { state.suche = ""; neu(); const s2 = $("#suche"); if (s2) s2.focus(); });
+}
+// Spieler ohne Startrang am Referenzspieltag, die erst später eingestiegen sind: erster Spieltag mit Daten
+function einstieg(p, ref) {
+  if (p.rang[String(ref)] != null) return null;
+  const runden = Object.keys(p.rang).filter(k => p.rang[k] != null).map(Number).sort((a, b) => a - b);
+  return runden.length && runden[0] > ref ? runden[0] : null;
 }
 
 /* ---------- RAQ-Tabelle ---------- */
@@ -211,7 +219,8 @@ function renderRaq(el, d, rr) {
   const medaille = v => v == null ? null : STUFEN_MEDAILLE.find(m => v >= m.min) || null;
   const spalten = 3 + 1 + (rr.length ? 1 : 0) + (laufend ? 1 : 0) + rr.length;
   const trennen = key === "pos" && auf && rr.length;
-  const rangZellen = z => `<td class="blau${fixK}">${zahl(z.start)}</td>${rr.length ? `<td class="blau${fixK5}">${zahl(z.rang)}</td>` : ""}${laufend ? `<td class="blau2 ${klasse(z.stDelta)}">${z.stDelta == null ? "" : signed(z.stDelta)}</td>` : ""}`;
+  const startZelle = z => { const e = z.start == null ? einstieg(z.p, ref) : null; return e ? `<span class="spaet" title="Erst ab Spieltag ${e} dabei, daher kein Startrang und kein RAQ">ab ST${e}</span>` : zahl(z.start); };
+  const rangZellen = z => `<td class="blau${fixK}">${startZelle(z)}</td>${rr.length ? `<td class="blau${fixK5}">${zahl(z.rang)}</td>` : ""}${laufend ? `<td class="blau2 ${klasse(z.stDelta)}">${z.stDelta == null ? "" : signed(z.stDelta)}</td>` : ""}`;
   const body = zeilen.map((z, i) => { const m = medaille(z.raq), mNext = i + 1 < zeilen.length ? medaille(zeilen[i + 1].raq) : null; return `<tr class="${m ? "medaille " + m.kl : ""}">
       <td class="fix1">${rr.length && z.pos && z.pos <= 3 ? `<span class="podest p${z.pos}">${z.pos}</span>` : z.pos ?? "–"}</td>
       <td class="fix2 ${klasse(z.posDelta)}">${z.posDelta == null ? "" : signed(z.posDelta)}</td>
@@ -401,9 +410,12 @@ function kickerLink(d, p) {
 function renderSpieler(el, d, rr, id) {
   const p = id && d.spieler.find(s => s.id === id);
   if (!p) {
-    const liste = [...d.spieler].sort((a, b) => anzeigeName(a).localeCompare(anzeigeName(b), "de"));
-    el.innerHTML = `<section class="karte"><h3>Spieler wählen</h3><div class="chips">${liste.map(s =>
-      `<a class="chip" href="#/${state.saison}/spieler/${s.id}" style="text-decoration:none">${esc(anzeigeName(s))}</a>`).join("")}</div></section>`;
+    const liste = gefiltert(d).sort((a, b) => anzeigeName(a).localeCompare(anzeigeName(b), "de"));
+    const fehlt = id ? (state.index.namen || {})[id] || "Dieser Spieler" : null;
+    el.innerHTML = `${fehlt ? `<section class="karte"><p class="hinweis" style="margin:0">${esc(fehlt)} war in der Saison ${esc(d.saison)} nicht dabei. Wähle oben eine andere Saison oder hier einen anderen Spieler.</p></section>` : ""}
+      <section class="karte">${werkzeuge()}<h3>Spieler wählen</h3><div class="chips">${liste.map(s =>
+      `<a class="chip" href="#/${state.saison}/spieler/${s.id}" style="text-decoration:none">${AUTO.mini(s.id, autoVariante(s.id))}${esc(anzeigeName(s))}</a>`).join("") || '<p class="hinweis">Kein Spieler gefunden.</p>'}</div></section>`;
+    bindeWerkzeuge(el, () => renderSpieler(el, d, rr, id));
     return;
   }
   const akt = String(d.aktueller_spieltag), ref = d.referenz_spieltag;
@@ -421,7 +433,7 @@ function renderSpieler(el, d, rr, id) {
     <div class="kennzahlen">
       <div class="kennzahl"><div class="wert">${p.pos[akt] ?? "–"}</div><div class="titel">RAQ-Platz nach ST${akt}</div></div>
       <div class="kennzahl"><div class="wert">${raqText(p.raq[akt])}</div><div class="titel">RAQ aktuell</div></div>
-      <div class="kennzahl"><div class="wert">${zahl(p.rang[String(ref)])}</div><div class="titel">Startrang ST${ref}</div></div>
+      <div class="kennzahl"><div class="wert">${einstieg(p, ref) ? `<span style="font-size:.6em">erst ab ST${einstieg(p, ref)} dabei</span>` : zahl(p.rang[String(ref)])}</div><div class="titel">Startrang ST${ref}</div></div>
       <div class="kennzahl"><div class="wert">${zahl(p.rang[akt])}</div><div class="titel">Gesamtrang ST${akt}</div></div>
       <div class="kennzahl"><div class="wert">${zahl(p.punkte[akt])}</div><div class="titel">Punkte gesamt</div></div>
       ${bestRaq ? `<div class="kennzahl"><div class="wert">${raqText(bestRaq.v)}</div><div class="titel">Bester RAQ (ST${bestRaq.n})</div></div>` : ""}
@@ -539,7 +551,17 @@ async function zeigeHistorie(id) {
     const laeuft = d2.aktueller_spieltag > d2.referenz_spieltag;
     const v = laeuft ? p.raq[akt] : null;
     const teilnehmer = d2.spieler.filter(x => x.pos[akt] != null).length;
-    if (p.rang[ref] == null) continue;
+    const spaet = einstieg(p, d2.referenz_spieltag);
+    if (p.rang[ref] == null && !spaet) continue;
+    if (spaet) {
+      karten.push(`<a class="jahr" href="#/${s.id.slice(-4)}/spieler/${esc(id)}">
+        <div class="jahr-name">${esc(s.name)}</div>
+        <div class="jahr-info">Rallye: ${34 - d2.referenz_spieltag} Spieltage (ab ST${d2.referenz_spieltag + 1})</div>
+        <div class="jahr-raq">–</div>
+        <div class="jahr-info">erst ab ST${spaet} dabei, daher kein RAQ</div>
+      </a>`);
+      continue;
+    }
     karten.push(`<a class="jahr ${v != null && v >= 10 ? "ruhm" : ""}" href="#/${s.id.slice(-4)}/spieler/${esc(id)}">
       <div class="jahr-name">${esc(s.name)}${s.aktuell ? ' <span class="badge">läuft</span>' : ""}</div>
       <div class="jahr-info">Rallye: ${34 - d2.referenz_spieltag} Spieltage (ab ST${d2.referenz_spieltag + 1})</div>
@@ -803,7 +825,7 @@ addEventListener("resize", () => {
   }
   const sel = $("#saison");
   sel.innerHTML = state.index.saisons.map(s => `<option value="${s.id.slice(-4)}">${esc(s.name)}${s.referenz_spieltag ? ` · ${34 - s.referenz_spieltag} ST` : ""}${s.aktuell ? " (aktuell)" : ""}</option>`).join("");
-  sel.addEventListener("change", () => { const { ansicht } = route(); location.hash = `#/${sel.value}/${ansicht === "spieler" ? "spieler" : ansicht}`; });
+  sel.addEventListener("change", () => { const { ansicht, id } = route(); location.hash = `#/${sel.value}/${ansicht}${ansicht === "spieler" && id ? "/" + id : ""}`; });
   addEventListener("hashchange", render);
   render();
 })();

@@ -70,7 +70,7 @@ h1 { font-size: 44px; line-height: .95; margin: 0; font-style: normal; text-shad
 .saison-wahl { font-size: 13px; color: #d3f9d8; font-weight: 600; display: flex; gap: 8px; align-items: center; }
 .saison-wahl select { border: 1px solid rgba(255,255,255,.4); background: rgba(0,0,0,.25); color: #fff; font-weight: 600; }
 .saison-wahl option { color: #111; }
-select, input[type=search] {
+select, input[type=search], .suchfeld input {
   font: inherit; font-size: 14px; color: var(--text); background: var(--surface);
   border: 1px solid var(--line-2); border-radius: 8px; padding: 6px 10px;
 }
@@ -335,3 +335,12 @@ main { max-width: 1600px; }
 /* Länge der Rallye (Rückrundenspieltage) */
 .rallye-laenge { display: block; font-size: 10px; font-weight: 400; opacity: .7; letter-spacing: 0; }
 .chronik-jahr .rallye-laenge { font-size: 11px; }
+
+/* Suchfeld mit Löschen-Knopf */
+.suchfeld { position: relative; display: inline-flex; align-items: center; }
+.suchfeld input { padding-right: 28px; }
+.suche-x { position: absolute; right: 4px; width: 22px; height: 22px; border: 0; border-radius: 50%; background: rgba(0,0,0,.12); color: inherit; font-size: 15px; line-height: 22px; padding: 0; cursor: pointer; }
+.suche-x:hover { background: rgba(0,0,0,.25); }
+.suche-x[hidden] { display: none; }
+/* Später Einstieg ohne Startrang */
+.spaet { font-size: 11px; font-style: italic; opacity: .8; white-space: nowrap; }
