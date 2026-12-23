@@ -229,7 +229,7 @@ def main():
         saison, ref, name = sz["id"], int(sz["referenz_spieltag"]), sz["name"]
         ist_aktuell = saison == aktuell
         path = datei(saison)
-        index.append({"id": saison, "name": name, "datei": f"data/{path.name}", "aktuell": ist_aktuell})
+        index.append({"id": saison, "name": name, "datei": f"data/{path.name}", "aktuell": ist_aktuell, "referenz_spieltag": ref})
         if not ist_aktuell and path.exists() and not neu_berechnen:
             # abgeschlossene Saison: nur neu rechnen, wenn seitdem Spieler in die Namensliste dazugekommen sind
             alt = json.loads(path.read_text(encoding="utf-8"))

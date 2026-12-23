@@ -331,3 +331,7 @@ td.raq, th[data-k^="r"]:not([data-k="rang"]) { padding: 0 3px; min-width: 40px; 
 th[data-k^="r"]:not([data-k="rang"]) { font-size: 11px; letter-spacing: -.2px; }
 @media (min-width: 900px) { .fix3 { max-width: 190px; } }
 main { max-width: 1600px; }
+
+/* Länge der Rallye (Rückrundenspieltage) */
+.rallye-laenge { display: block; font-size: 10px; font-weight: 400; opacity: .7; letter-spacing: 0; }
+.chronik-jahr .rallye-laenge { font-size: 11px; }

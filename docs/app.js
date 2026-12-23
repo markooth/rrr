@@ -83,7 +83,7 @@ async function render() {
   }
   const d = state.data;
   const rr = runden(d);
-  $("#stand").textContent = `Saison ${d.saison} · Stand nach Spieltag ${d.aktueller_spieltag} · Referenz: Spieltag ${d.referenz_spieltag}` +
+  $("#stand").textContent = `Saison ${d.saison} · Stand nach Spieltag ${d.aktueller_spieltag} · Referenz: Spieltag ${d.referenz_spieltag} · Rallye über ${34 - d.referenz_spieltag} Spieltage` +
     (d.aktualisiert ? ` · aktualisiert ${new Date(d.aktualisiert).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" })}` : "");
   document.querySelectorAll("#tabs a").forEach(a => {
     a.href = `#/${ziel}/${a.dataset.tab}`;
@@ -517,6 +517,15 @@ function balkenDiagramm(box, punkte, opt) {
 const POS_REIHE = { GOALKEEPER: 0, DEFENDER: 1, MIDFIELDER: 2, FORWARD: 3 };
 const POS_KURZ = { GOALKEEPER: "TW", DEFENDER: "AB", MIDFIELDER: "MF", FORWARD: "ST" };
 /* Endergebnisse aller Saisons nebeneinander */
+// Länge der Rallye = Rückrundenspieltage nach dem Referenzspieltag
+function rallyeLaenge(saisonName) {
+  const s = state.index.saisons.find(x => x.name === saisonName || x.id === saisonName);
+  return s && s.referenz_spieltag ? 34 - s.referenz_spieltag : null;
+}
+function rallyeText(saisonName, kurz) {
+  const n = rallyeLaenge(saisonName);
+  return n == null ? "" : kurz ? `${n} ST` : `${n} Spieltage`;
+}
 async function zeigeHistorie(id) {
   const box = $("#historie");
   const saisons = [...state.index.saisons].sort((a, b) => a.id.localeCompare(b.id));
@@ -533,6 +542,7 @@ async function zeigeHistorie(id) {
     if (p.rang[ref] == null) continue;
     karten.push(`<a class="jahr ${v != null && v >= 10 ? "ruhm" : ""}" href="#/${s.id.slice(-4)}/spieler/${esc(id)}">
       <div class="jahr-name">${esc(s.name)}${s.aktuell ? ' <span class="badge">läuft</span>' : ""}</div>
+      <div class="jahr-info">Rallye: ${34 - d2.referenz_spieltag} Spieltage (ab ST${d2.referenz_spieltag + 1})</div>
       <div class="jahr-raq" style="${raqStil(v)}">${v != null ? raqText(v) : "–"}${v != null && v >= 10 ? ' <span class="ruhm-stern">★</span>' : ""}</div>
       <div class="jahr-info">${laeuft ? `Platz ${p.pos[akt] ?? "–"} von ${teilnehmer}` : "Rückrunde noch nicht gestartet"}</div>
       <div class="jahr-info">Rang ${zahl(p.rang[ref])} → ${laeuft ? zahl(p.rang[akt]) : "?"}${s.aktuell && laeuft ? ` (ST${akt})` : ""}</div>
@@ -660,7 +670,7 @@ function renderRuhm(el) {
       <div class="ehren">${galerie.map(karte).join("") || '<p class="hinweis">Noch niemand. Wer wird der Erste?</p>'}</div>
     </section>
     <section class="karte"><h3>Chronik</h3>
-      ${jahre.map(j => { const e = alle.filter(r => r.jahr === j); return `<div class="chronik"><div class="chronik-jahr">${esc(e[0].saison)}</div><div class="chips">${e.map(r => `<a class="chip" href="#/${j}/spieler/${esc(r.id)}" style="text-decoration:none">${AUTO.mini(r.id, autoVariante(r.id))}${esc(r.name)} <b style="${raqStil(r.raq)};padding:0 4px;border-radius:3px">${raqText(r.raq)}</b></a>`).join("")}</div></div>`; }).join("")}
+      ${jahre.map(j => { const e = alle.filter(r => r.jahr === j); return `<div class="chronik"><div class="chronik-jahr">${esc(e[0].saison)}<span class="rallye-laenge">${esc(rallyeText(e[0].saison))}</span></div><div class="chips">${e.map(r => `<a class="chip" href="#/${j}/spieler/${esc(r.id)}" style="text-decoration:none">${AUTO.mini(r.id, autoVariante(r.id))}${esc(r.name)} <b style="${raqStil(r.raq)};padding:0 4px;border-radius:3px">${raqText(r.raq)}</b></a>`).join("")}</div></div>`; }).join("")}
       <p class="hinweis" style="font-size:12px;margin-top:10px">Ausgewertet ab Saison 2020/21, berücksichtigt sind alle Spieler, deren Daten vorliegen.</p>
     </section>`;
 }
@@ -699,7 +709,7 @@ function renderAllzeit(el) {
       : "Jede Saison zählt die Platzierung in der RAQ-Wertung wie in der Formel 1: Platz 1 = 25, 2 = 18, 3 = 15, 4 = 12, 5 = 10, 6 = 8, 7 = 6, 8 = 4, 9 = 2, 10 = 1. Wie hoch der RAQ war, spielt keine Rolle."}
       Gewertet sind die abgeschlossenen Saisons ${esc(jahre[0] || "")} bis ${esc(jahre[jahre.length - 1] || "")}. Gereiht wird nach dem Schnitt je gespielter Saison. Eingeordnet wird, wer mindestens ${min} Saisons vorzuweisen hat${ohne ? ` (${ohne} Spieler noch nicht)` : ""}.</p>
     <div class="tabelle-rahmen"><table class="allzeit">
-      <thead><tr><th>#</th><th class="name">Name</th><th>Saisons</th><th>Ø je Saison</th><th>Punkte gesamt</th><th>Siege</th><th>Podien</th><th>Ø Platz</th><th>Bester RAQ</th>${jahre.map(j => `<th>${esc(j)}</th>`).join("")}</tr></thead>
+      <thead><tr><th>#</th><th class="name">Name</th><th>Saisons</th><th>Ø je Saison</th><th>Punkte gesamt</th><th>Siege</th><th>Podien</th><th>Ø Platz</th><th>Bester RAQ</th>${jahre.map(j => `<th title="Rallye über ${esc(rallyeText(j))}">${esc(j)}<span class="rallye-laenge">${esc(rallyeText(j, true))}</span></th>`).join("")}</tr></thead>
       <tbody>${liste.map((g, i) => `<tr class="${i < 3 ? "top" : ""}">
         <td>${i < 3 ? `<span class="podest p${i + 1}">${i + 1}</span>` : i + 1}</td>
         <td class="name"><a href="#/${state.saison}/spieler/${esc(g.id)}">${AUTO.mini(g.id, autoVariante(g.id))}${esc(g.name)}</a>${sterne(g.id)}</td>
@@ -756,7 +766,7 @@ function renderKickerAllzeit(el) {
       <div class="segment" role="group" aria-label="Sortierung">${seg("typisch", "Typischer Endrang")}${seg("best", "Bester Endrang")}${seg("punkte", "Ø Punkte")}</div></div>
     <p class="hinweis" style="font-size:13px;margin:4px 0 12px">Die echten Ergebnisse im Kicker-Managerspiel, ganz ohne RAQ. <b>Ø Punkte</b> ist der Schnitt je gespielter Saison. Weil das Punkteniveau je Saison unterschiedlich hoch ist, wird jede Saison vorher auf das mittlere Niveau umgerechnet, sonst hätte im Vorteil, wer eine schwache Saison wie 2020/21 nicht mitgespielt hat. Der <b>typische Endrang</b> ist der Mittelwert auf logarithmischer Skala: Ein Ausrutscher auf Rang 80.000 zieht ihn weniger stark nach unten als beim normalen Durchschnitt. Gewertet sind die Saisons ${esc(jahre[0] || "")} bis ${esc(jahre[jahre.length - 1] || "")}, eingeordnet wird ab ${MIN_SAISONS} Saisons${ohne ? ` (${ohne} Spieler noch nicht)` : ""}. <a href="#/${state.saison}/allzeit">← zurück zum RRR-All-Time-Ranking</a></p>
     <div class="tabelle-rahmen"><table class="allzeit">
-      <thead><tr><th>#</th><th class="name">Name</th><th>Saisons</th><th>Typischer Endrang</th><th>Bester Endrang</th><th title="Saisons unter den besten 1.000">Top 1k</th><th title="Saisons unter den besten 5.000">Top 5k</th><th title="Saisons unter den besten 10.000">Top 10k</th><th>Ø Punkte</th>${jahre.map(j => `<th>${esc(j)}</th>`).join("")}</tr></thead>
+      <thead><tr><th>#</th><th class="name">Name</th><th>Saisons</th><th>Typischer Endrang</th><th>Bester Endrang</th><th title="Saisons unter den besten 1.000">Top 1k</th><th title="Saisons unter den besten 5.000">Top 5k</th><th title="Saisons unter den besten 10.000">Top 10k</th><th>Ø Punkte</th>${jahre.map(j => `<th title="Rallye über ${esc(rallyeText(j))}">${esc(j)}<span class="rallye-laenge">${esc(rallyeText(j, true))}</span></th>`).join("")}</tr></thead>
       <tbody>${liste.map((g, i) => `<tr class="${i < 3 ? "top" : ""}">
         <td>${i < 3 ? `<span class="podest p${i + 1}">${i + 1}</span>` : i + 1}</td>
         <td class="name"><a href="#/${state.saison}/spieler/${esc(g.id)}">${AUTO.mini(g.id, autoVariante(g.id))}${esc(g.name)}</a>${sterne(g.id)}</td>
@@ -792,7 +802,7 @@ addEventListener("resize", () => {
     return;
   }
   const sel = $("#saison");
-  sel.innerHTML = state.index.saisons.map(s => `<option value="${s.id.slice(-4)}">${esc(s.name)}${s.aktuell ? " (aktuell)" : ""}</option>`).join("");
+  sel.innerHTML = state.index.saisons.map(s => `<option value="${s.id.slice(-4)}">${esc(s.name)}${s.referenz_spieltag ? ` · ${34 - s.referenz_spieltag} ST` : ""}${s.aktuell ? " (aktuell)" : ""}</option>`).join("");
   sel.addEventListener("change", () => { const { ansicht } = route(); location.hash = `#/${sel.value}/${ansicht === "spieler" ? "spieler" : ansicht}`; });
   addEventListener("hashchange", render);
   render();
