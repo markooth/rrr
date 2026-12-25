@@ -185,32 +185,49 @@ def tabelle_runde(saison, liga_id, nr):
 
 
 def luecken_fuellen(saison, liga_id, rang, punkte, st_punkte, bis):
-    """Fehlende Spieltage in der Verlaufsabfrage schließen. Zuerst aus der Liga-Tabelle des Spieltags
-    (echte Kicker-Werte), sonst Punkte als Summe der Spieltagspunkte und Rang geometrisch zwischen den
-    Nachbarspieltagen geschätzt. Rückgabe: {Spieltag: "liga" | "geschaetzt"}."""
+    """Fehlende Spieltage in der Verlaufsabfrage: Gesamtpunkte aus der Liga-Tabelle des Spieltags
+    (die zeigt aber nur den Rang innerhalb der Liga) oder als Summe der Spieltagspunkte.
+    Rückgabe: Liste der Spieltage, deren Gesamtrang noch geschätzt werden muss."""
     da = sorted(n for n, v in rang.items() if v is not None)
     if not da:
-        return {}
-    herkunft = {}
+        return []
+    offen = []
     for n in range(da[0] + 1, bis + 1):
         if rang.get(n) is not None:
             continue
-        r_, p_ = tabelle_runde(saison, liga_id, n).get(UID_AKTUELL[0], (None, None))
+        p_ = tabelle_runde(saison, liga_id, n).get(UID_AKTUELL[0], (None, None))[1] if liga_id else None
         if p_ is None and punkte.get(n - 1) is not None and st_punkte.get(n) is not None:
             p_ = punkte[n - 1] + st_punkte[n]
         if p_ is not None:
             punkte[n] = p_
-        if r_ is not None:
-            rang[n] = r_
-            herkunft[n] = "liga"
-            continue
-        vor = max((k for k in da if k < n), default=None)
-        nach = min((k for k in da if k > n), default=None)
-        if vor is not None and nach is not None:
-            t = (n - vor) / (nach - vor)
-            rang[n] = round(math.exp(math.log(rang[vor]) * (1 - t) + math.log(rang[nach]) * t))
-            herkunft[n] = "geschaetzt"
-    return herkunft
+        offen.append(n)
+    return offen
+
+
+def rang_schaetzen(players, p, n):
+    """Gesamtrang aus den Gesamtpunkten schätzen: zwischen den Spielern mit den nächsthöheren und
+    nächstniedrigeren Punkten am selben Spieltag (log. Rang linear in den Punkten). Ohne Punkte:
+    geometrisch zwischen den Nachbarspieltagen."""
+    k = str(n)
+    pkt = p["punkte"].get(k)
+    paare = sorted((q["punkte"][k], q["rang"][k]) for q in players
+                   if q is not p and q["punkte"].get(k) is not None and q["rang"].get(k) and (q.get("luecken") or {}).get(k) is None)
+    if pkt is not None and paare:
+        unten = [x for x in paare if x[0] <= pkt]
+        oben = [x for x in paare if x[0] >= pkt]
+        if unten and oben:
+            (p1, r1), (p2, r2) = unten[-1], oben[0]
+            if p1 == p2:
+                return round(math.sqrt(r1 * r2))
+            t = (pkt - p1) / (p2 - p1)
+            return round(math.exp(math.log(r1) * (1 - t) + math.log(r2) * t))
+    da = sorted(int(x) for x, v in p["rang"].items() if v)
+    vor = max((x for x in da if x < n), default=None)
+    nach = min((x for x in da if x > n), default=None)
+    if vor is not None and nach is not None:
+        t = (n - vor) / (nach - vor)
+        return round(math.exp(math.log(p["rang"][str(vor)]) * (1 - t) + math.log(p["rang"][str(nach)]) * t))
+    return None
 
 
 UID_AKTUELL = [None]
@@ -225,9 +242,7 @@ def baue_saison(saison, ref, akt, teilnehmer, liga_id=None):
         if not rang:
             continue  # in dieser Saison nicht aktiv
         UID_AKTUELL[0] = t["id"]
-        luecken = luecken_fuellen(saison, liga_id, rang, punkte, st_punkte, akt) if liga_id else {}
-        if luecken:
-            print(f"  Lücken bei {t['kicker_name']}: {luecken}")
+        luecken = luecken_fuellen(saison, liga_id, rang, punkte, st_punkte, akt)
         ref_rank = rang.get(ref)
         kd, wechsel = kader(saison, t["id"], {ref, akt})
         time.sleep(0.3)
@@ -239,8 +254,18 @@ def baue_saison(saison, ref, akt, teilnehmer, liga_id=None):
             "raq": {str(nr): raq(ref_rank, rang.get(nr)) for nr in range(ref + 1, akt + 1)},
             "kader": kd,
             "wechsel": wechsel,
-            "luecken": {str(k): v for k, v in luecken.items()},
+            "luecken": {str(k): "geschaetzt" for k in luecken},
         })
+    # Fehlende Gesamtränge schätzen, wenn alle Spieler geladen sind, und RAQ dafür neu rechnen
+    for p in players:
+        if not p["luecken"]:
+            continue
+        for k in p["luecken"]:
+            p["rang"][k] = rang_schaetzen(players, p, int(k))
+        p["rang"] = {k: p["rang"][k] for k in sorted(p["rang"], key=int)}
+        ref_rank = p["rang"].get(str(ref))
+        p["raq"] = {str(nr): raq(ref_rank, p["rang"].get(str(nr))) for nr in range(ref + 1, akt + 1)}
+        print(f"  Lücken bei {p['kicker_name']}: " + ", ".join(f"ST{k} ≈ {p['rang'][k]}" for k in p["luecken"]))
     for nr in range(ref + 1, akt + 1):
         key = str(nr)
         ranked = sorted((p for p in players if p["raq"].get(key) is not None), key=lambda p: -p["raq"][key])
