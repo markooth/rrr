@@ -165,6 +165,9 @@ function bindeWerkzeuge(el, neu) {
   const x = $("#suche-x", el);
   if (x) x.addEventListener("click", () => { state.suche = ""; neu(); const s2 = $("#suche"); if (s2) s2.focus(); });
 }
+// Werte, die bei Kicker fehlten und aus den Nachbarspieltagen geschätzt wurden
+const geschaetzt = (p, n) => (p.luecken || {})[String(n)] === "geschaetzt";
+const GESCHAETZT_TITEL = "Bei Kicker fehlt dieser Spieltag, Rang aus den Nachbarspieltagen geschätzt";
 // Spieler ohne Startrang am Referenzspieltag, die erst später eingestiegen sind: erster Spieltag mit Daten
 function einstieg(p, ref) {
   if (p.rang[String(ref)] != null) return null;
@@ -219,14 +222,14 @@ function renderRaq(el, d, rr) {
   const medaille = v => v == null ? null : STUFEN_MEDAILLE.find(m => v >= m.min) || null;
   const spalten = 3 + 1 + (rr.length ? 1 : 0) + (laufend ? 1 : 0) + rr.length;
   const trennen = key === "pos" && auf && rr.length;
-  const startZelle = z => { const e = z.start == null ? einstieg(z.p, ref) : null; return e ? `<span class="spaet" title="Erst ab Spieltag ${e} dabei, daher kein Startrang und kein RAQ">ab ST${e}</span>` : zahl(z.start); };
+  const startZelle = z => { const e = z.start == null ? einstieg(z.p, ref) : null; return e ? `<span class="spaet" title="Erst ab Spieltag ${e} dabei, daher kein Startrang und kein RAQ">ab ST${e}</span>` : geschaetzt(z.p, ref) && z.start != null ? `<span class="geschaetzt" title="${GESCHAETZT_TITEL}">≈${zahl(z.start)}</span>` : zahl(z.start); };
   const rangZellen = z => `<td class="blau${fixK}">${startZelle(z)}</td>${rr.length ? `<td class="blau${fixK5}">${zahl(z.rang)}</td>` : ""}${laufend ? `<td class="blau2 ${klasse(z.stDelta)}">${z.stDelta == null ? "" : signed(z.stDelta)}</td>` : ""}`;
   const body = zeilen.map((z, i) => { const m = medaille(z.raq), mNext = i + 1 < zeilen.length ? medaille(zeilen[i + 1].raq) : null; return `<tr class="${m ? "medaille " + m.kl : ""}">
       <td class="fix1">${rr.length && z.pos && z.pos <= 3 ? `<span class="podest p${z.pos}">${z.pos}</span>` : z.pos ?? "–"}</td>
       <td class="fix2 ${klasse(z.posDelta)}">${z.posDelta == null ? "" : signed(z.posDelta)}</td>
       <td class="name fix3" title="${esc(z.p.kicker_name)}"><a href="#/${state.saison}/spieler/${z.p.id}">${AUTO.mini(z.p.id, autoVariante(z.p.id))}${esc(anzeigeName(z.p))}</a>${z.p.liga ? "" : '<span class="badge">Extra</span>'}${sterne(z.p.id)}</td>
       ${rangZellen(z)}
-      ${rr.map(n => { const v = z.p.raq[String(n)]; return `<td class="raq ${v == null ? "leer" : ""}" style="${raqStil(v)}">${raqText(v)}</td>`; }).join("")}
+      ${rr.map(n => { const v = z.p.raq[String(n)], g = v != null && (geschaetzt(z.p, n) || geschaetzt(z.p, ref)); return `<td class="raq ${v == null ? "leer" : ""}${g ? " geschaetzt" : ""}" style="${raqStil(v)}"${g ? ` title="${GESCHAETZT_TITEL}"` : ""}>${g ? "≈" : ""}${raqText(v)}</td>`; }).join("")}
     </tr>${trennen && m && m !== mNext ? `<tr class="ruhm-trenner ${m.kl}"><td colspan="3" class="fix1 ruhm-label"><span>${m.text}</span></td><td colspan="${spalten - 3}"></td></tr>` : ""}`; }).join("");
   const vorStart = !rr.length
     ? `<p class="hinweis">Die Rückrunde beginnt nach Spieltag ${ref}. Die ersten RAQ-Werte erscheinen, sobald Spieltag ${ref + 1} ausgewertet ist. Bis dahin siehst du hier die Startränge.</p>` : "";
@@ -445,7 +448,7 @@ function renderSpieler(el, d, rr, id) {
   <section class="karte"><h3>Alle Spieltage · ${esc(d.saison)}</h3><div class="tabelle-rahmen"><table>
     <thead><tr><th>Spieltag</th><th>Punkte</th><th>Gesamtpunkte</th><th>Gesamtrang</th><th>RAQ</th><th>RAQ-Platz</th></tr></thead>
     <tbody>${alleRunden.slice().reverse().map(n => { const k = String(n); const v = p.raq[k]; return `<tr${n === ref ? ' class="blau"' : ""}>
-      <td>ST${n}${n === ref ? " (Start)" : ""}</td><td>${zahl(p.st_punkte[k])}</td><td>${zahl(p.punkte[k])}</td><td>${zahl(p.rang[k])}</td>
+      <td>ST${n}${n === ref ? " (Start)" : ""}</td><td>${zahl(p.st_punkte[k])}</td><td>${zahl(p.punkte[k])}</td><td${geschaetzt(p, n) ? ` class="geschaetzt" title="${GESCHAETZT_TITEL}"` : ""}>${geschaetzt(p, n) ? "≈" : ""}${zahl(p.rang[k])}</td>
       <td style="${raqStil(v)}">${n > ref ? raqText(v) : ""}</td><td>${p.pos[k] ?? ""}</td></tr>`; }).join("")}</tbody></table></div></section>`;
 
   bindeTeam(el, d, p);

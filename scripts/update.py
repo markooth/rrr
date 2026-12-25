@@ -13,6 +13,7 @@ Nur Standardbibliothek, keine Zugangsdaten nötig.
 """
 import csv
 import json
+import math
 import os
 import sys
 import time
@@ -163,7 +164,59 @@ def spieler_stammdaten(saison):
     return out
 
 
-def baue_saison(saison, ref, akt, teilnehmer):
+_TABELLEN = {}
+
+
+def tabelle_runde(saison, liga_id, nr):
+    """Liga-Tabelle eines Spieltags als {userId: (Gesamtrang, Gesamtpunkte)}, zwischengespeichert."""
+    key = (saison, nr)
+    if key not in _TABELLEN:
+        entries = liga_tabelle(saison, liga_id, nr) or []
+        if entries and len(_TABELLEN) == 0:
+            print("Felder der Liga-Tabelle:", sorted(entries[0].keys()))
+        def wert(e, *namen):
+            for n in namen:
+                if e.get(n) is not None:
+                    return e[n]
+            return None
+        _TABELLEN[key] = {e["userId"]: (wert(e, "rank", "overallRank", "totalRank"), wert(e, "score", "points", "totalScore"))
+                          for e in entries if e.get("userId")}
+    return _TABELLEN[key]
+
+
+def luecken_fuellen(saison, liga_id, rang, punkte, st_punkte, bis):
+    """Fehlende Spieltage in der Verlaufsabfrage schließen. Zuerst aus der Liga-Tabelle des Spieltags
+    (echte Kicker-Werte), sonst Punkte als Summe der Spieltagspunkte und Rang geometrisch zwischen den
+    Nachbarspieltagen geschätzt. Rückgabe: {Spieltag: "liga" | "geschaetzt"}."""
+    da = sorted(n for n, v in rang.items() if v is not None)
+    if not da:
+        return {}
+    herkunft = {}
+    for n in range(da[0] + 1, bis + 1):
+        if rang.get(n) is not None:
+            continue
+        r_, p_ = tabelle_runde(saison, liga_id, n).get(UID_AKTUELL[0], (None, None))
+        if p_ is None and punkte.get(n - 1) is not None and st_punkte.get(n) is not None:
+            p_ = punkte[n - 1] + st_punkte[n]
+        if p_ is not None:
+            punkte[n] = p_
+        if r_ is not None:
+            rang[n] = r_
+            herkunft[n] = "liga"
+            continue
+        vor = max((k for k in da if k < n), default=None)
+        nach = min((k for k in da if k > n), default=None)
+        if vor is not None and nach is not None:
+            t = (n - vor) / (nach - vor)
+            rang[n] = round(math.exp(math.log(rang[vor]) * (1 - t) + math.log(rang[nach]) * t))
+            herkunft[n] = "geschaetzt"
+    return herkunft
+
+
+UID_AKTUELL = [None]
+
+
+def baue_saison(saison, ref, akt, teilnehmer, liga_id=None):
     """teilnehmer: Liste von dicts mit id, kicker_name, forum_name, liga, extra."""
     players = []
     for t in teilnehmer:
@@ -171,6 +224,10 @@ def baue_saison(saison, ref, akt, teilnehmer):
         time.sleep(0.3)
         if not rang:
             continue  # in dieser Saison nicht aktiv
+        UID_AKTUELL[0] = t["id"]
+        luecken = luecken_fuellen(saison, liga_id, rang, punkte, st_punkte, akt) if liga_id else {}
+        if luecken:
+            print(f"  Lücken bei {t['kicker_name']}: {luecken}")
         ref_rank = rang.get(ref)
         kd, wechsel = kader(saison, t["id"], {ref, akt})
         time.sleep(0.3)
@@ -182,6 +239,7 @@ def baue_saison(saison, ref, akt, teilnehmer):
             "raq": {str(nr): raq(ref_rank, rang.get(nr)) for nr in range(ref + 1, akt + 1)},
             "kader": kd,
             "wechsel": wechsel,
+            "luecken": {str(k): v for k, v in luecken.items()},
         })
     for nr in range(ref + 1, akt + 1):
         key = str(nr)
@@ -294,7 +352,7 @@ def main():
             ids = list(dict.fromkeys(list(liga_ids) + [s["kicker_id"] for s in spieler]))
             teilnehmer = [eintrag(uid, liga_ids.get(uid, ""), uid in liga_ids) for uid in ids]
 
-        players = baue_saison(saison, ref, akt, teilnehmer)
+        players = baue_saison(saison, ref, akt, teilnehmer, liga_id)
         print(f"{name}: {len(players)} Spieler mit Daten")
         stamm = spieler_stammdaten(saison)
         genutzt = {sp[0] for p in players for k in p["kader"].values() for sp in k["spieler"] if sp[0]}
