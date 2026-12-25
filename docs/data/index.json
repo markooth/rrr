@@ -5007,11 +5007,22 @@
    "punkte": 1976
   },
   {
+   "id": "5f48d32f07fda652fc3fa1e1",
+   "saison": "2025/26",
+   "jahr": "2025",
+   "raq": -2.9411,
+   "platz": 68,
+   "feld": 74,
+   "start": 2190,
+   "ende": 6441,
+   "punkte": 2217
+  },
+  {
    "id": "665ef6e2b2267400dff70444",
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -2.9445,
-   "platz": 68,
+   "platz": 69,
    "feld": 74,
    "start": 2053,
    "ende": 6045,
@@ -5022,7 +5033,7 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -3.0876,
-   "platz": 69,
+   "platz": 70,
    "feld": 74,
    "start": 217,
    "ende": 670,
@@ -5033,7 +5044,7 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -4.5888,
-   "platz": 70,
+   "platz": 71,
    "feld": 74,
    "start": 197,
    "ende": 904,
@@ -5044,7 +5055,7 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -4.6267,
-   "platz": 71,
+   "platz": 72,
    "feld": 74,
    "start": 2336,
    "ende": 10808,
@@ -5055,7 +5066,7 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -10.012,
-   "platz": 72,
+   "platz": 73,
    "feld": 74,
    "start": 167,
    "ende": 1672,
@@ -5066,22 +5077,11 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -102.5,
-   "platz": 73,
+   "platz": 74,
    "feld": 74,
    "start": 4,
    "ende": 410,
    "punkte": 2451
-  },
-  {
-   "id": "5f48d32f07fda652fc3fa1e1",
-   "saison": "2025/26",
-   "jahr": "2025",
-   "raq": -402.5625,
-   "platz": 74,
-   "feld": 74,
-   "start": 16,
-   "ende": 6441,
-   "punkte": 2217
   }
  ],
  "namen": {
@@ -5152,13 +5152,13 @@
   "5f48d9444b9b885cbedc85cc": "Jonas Bethscheider",
   "5f48cf314b9b885cbed94b98": "Tyrion",
   "62da9eb4cba4e61dc3b1b6e6": "Fantinho",
+  "5f48d32f07fda652fc3fa1e1": "Kaot50",
   "665ef6e2b2267400dff70444": "viertelfünf",
   "5f490ed207fda652fc41d62d": "Trüff El",
   "5f48cf954b9b885cbed9748a": "moorhead",
   "5f48cf8f07fda652fc3f6b65": "alemao82",
   "5f48d99c4b9b885cbedcb471": "Relax",
   "5f48d7cf4b9b885cbedbd9ca": "Supergrobi",
-  "5f48d32f07fda652fc3fa1e1": "Kaot50",
   "65db47f2219ff333ea1bf1cb": "Kleeblatt"
  }
 }
