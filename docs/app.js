@@ -427,7 +427,6 @@ function renderSpieler(el, d, rr, id) {
     </div>
     <div class="spieler-kopf">
       <h2>${esc(anzeigeName(p))}${sterne(p.id)}${p.liga ? "" : '<span class="badge">Extra</span>'} <span class="saison-marke">Saison ${esc(d.saison)}</span></h2>
-      <a href="${esc(kickerLink(d, p))}" target="_blank" rel="noopener">Kicker-Profil öffnen ↗</a>
     </div>
     <div class="hinweis" style="font-size:13px">Kicker-Name: ${esc(p.kicker_name)}${p.forum_name ? "" : p.nicht_im_forum ? " · nicht im Forum" : " · Forum-Name noch nicht eingetragen"}</div>
     <div class="kennzahlen">
@@ -438,18 +437,15 @@ function renderSpieler(el, d, rr, id) {
       <div class="kennzahl"><div class="wert">${zahl(p.punkte[akt])}</div><div class="titel">Punkte gesamt</div></div>
       ${bestRaq ? `<div class="kennzahl"><div class="wert">${raqText(bestRaq.v)}</div><div class="titel">Bester RAQ (ST${bestRaq.n})</div></div>` : ""}
     </div>
+    <p style="margin:12px 0 0"><a href="${esc(kickerLink(d, p))}" target="_blank" rel="noopener">Kicker-Profil öffnen ↗</a></p>
   </section>
   <div class="raster">
-    <section class="karte"><h3>Gesamtrang je Spieltag · ${esc(d.saison)}</h3><div class="diagramm" id="d-rang"></div></section>
-    <section class="karte"><h3>Punkte je Spieltag · ${esc(d.saison)}</h3><div class="diagramm" id="d-punkte"></div></section>
+    <section class="karte karte-eng"><h3>Gesamtrang je Spieltag · ${esc(d.saison)}</h3><div class="diagramm" id="d-rang"></div></section>
+    <section class="karte karte-eng"><h3>Punkte je Spieltag · ${esc(d.saison)}</h3><div class="diagramm" id="d-punkte"></div></section>
   </div>
   <section class="karte" id="historie"><h3>RAQ-Bilanz aller Jahre</h3><p class="hinweis">Lade …</p></section>
   ${teamHtml(d, p)}
-  <section class="karte"><h3>Alle Spieltage · ${esc(d.saison)}</h3><div class="tabelle-rahmen"><table>
-    <thead><tr><th>Spieltag</th><th>Punkte</th><th>Gesamtpunkte</th><th>Gesamtrang</th><th>RAQ</th><th>RAQ-Platz</th></tr></thead>
-    <tbody>${alleRunden.slice().reverse().map(n => { const k = String(n); const v = p.raq[k]; return `<tr${n === ref ? ' class="blau"' : ""}>
-      <td>ST${n}${n === ref ? " (Start)" : ""}</td><td>${zahl(p.st_punkte[k])}</td><td>${zahl(p.punkte[k])}</td><td${geschaetzt(p, n) ? ` class="geschaetzt" title="${GESCHAETZT_TITEL}"` : ""}>${geschaetzt(p, n) ? "≈" : ""}${zahl(p.rang[k])}</td>
-      <td style="${raqStil(v)}">${n > ref ? raqText(v) : ""}</td><td>${p.pos[k] ?? ""}</td></tr>`; }).join("")}</tbody></table></div></section>`;
+`;
 
   bindeTeam(el, d, p);
   zeigeHistorie(p.id);
@@ -496,7 +492,7 @@ function linienDiagramm(box, punkte, opt) {
 
 function balkenDiagramm(box, punkte, opt) {
   if (!punkte.length) { box.innerHTML = '<p class="hinweis">Keine Daten.</p>'; return; }
-  const w = 560, h = 240, l = 40, r = 10, o = 14, u = 26;
+  const w = 560, h = 260, l = 26, r = 4, o = 18, u = 22;
   const xs = punkte.map(p => p.x);
   const xmin = Math.min(...xs), xmax = Math.max(...xs);
   const ymax = Math.max(10, ...punkte.map(p => p.y)), ymin = Math.min(0, ...punkte.map(p => p.y));
@@ -516,12 +512,17 @@ function balkenDiagramm(box, punkte, opt) {
     const nach = p.x > opt.ref;
     const rect = svgEl("rect", { x, y: y0, width: Math.max(1, bw - 2), height: Math.max(1, y1 - y0), rx: 2, fill: nach ? "var(--accent)" : "var(--grau-linie)" }, svg);
     rect.addEventListener("mousemove", ev => zeigeTip(`ST${p.x}: ${zahl(p.y)} Punkte`, ev));
+    // Spieltagspunkte senkrecht in den Balken, bei kurzen oder negativen Balken darüber
+    const txt = String(p.y), lang = txt.length * 7.4 + 6, cx = x + Math.max(1, bw - 2) / 2;
+    const innen = p.y > 0 && (y1 - y0) >= lang;
+    const lab = svgEl("text", { class: "balken-wert" + (innen ? "" : " aussen"), "text-anchor": innen ? "end" : "start", transform: `translate(${cx + 4.2},${innen ? y0 + 4 : y0 - 3}) rotate(-90)` }, svg);
+    lab.textContent = txt;
     rect.addEventListener("mouseleave", versteckeTip);
     if ((p.x - xmin) % Math.ceil(n / 12) === 0 || p.x === xmax) {
       const tx = svgEl("text", { x: x + bw / 2 - 1, y: h - 8, "text-anchor": "middle" }, ach); tx.textContent = p.x;
     }
   });
-  const t = svgEl("text", { x: w - r, y: o + 2, "text-anchor": "end", class: "achse-text" }, svg);
+  const t = svgEl("text", { x: w - r, y: 10, "text-anchor": "end", class: "achse-text" }, svg);
   t.textContent = "grau = Hinrunde, blau = Rückrunde";
 }
 
@@ -622,14 +623,16 @@ function teamRunde(d, p, runde) {
   const bank = k.spieler.filter(x => !x[2]).sort((a, b) => (bankOrdnung[fussballer(d, a[0]).pos] ?? 9) - (bankOrdnung[fussballer(d, b[0]).pos] ?? 9));
   const reihen = [[], [], [], []];
   start.forEach(x => { const f = fussballer(d, x[0]); reihen[POS_REIHE[f.pos] ?? 2].push({ ...f, pkt: x[1] }); });
-  const karte = f => `<div class="trikot" title="${esc(f.name)} · ${esc(f.verein)}"><span class="pkt ${f.pkt < 0 ? "neg" : ""}">${zahl(f.pkt)}</span><span class="nm">${esc(f.name)}</span><span class="vn">${esc(f.verein)}</span></div>`;
+  const kit = (f, g) => window.TRIKOT ? TRIKOT.svg(f.verein, f.pos === "GOALKEEPER", g) : "";
+  const kurz = v => window.TRIKOT ? TRIKOT.kurz(v) : v;
+  const karte = f => `<div class="trikot" title="${esc(f.name)} · ${esc(f.verein)}"><span class="pkt ${f.pkt < 0 ? "neg" : ""}">${zahl(f.pkt)}</span>${kit(f, 44)}<span class="nm">${esc(f.name)}</span><span class="vn">${esc(kurz(f.verein))}</span></div>`;
   const formation = k.formation ? k.formation.slice(1).split("").join("-") : "";
   const summe = start.reduce((a, x) => a + (x[1] || 0), 0);
   const bankSumme = bank.reduce((a, x) => a + (x[1] || 0), 0);
   return `<p class="hinweis" style="margin:4px 0 10px;font-size:13px">Spieltag ${runde} · ${formation} · ${zahl(summe)} Punkte aus der Startelf · Bank ${zahl(bankSumme)} Punkte</p>
     <div class="spielfeld">${[3, 2, 1, 0].map(i => `<div class="reihe">${reihen[i].map(karte).join("")}</div>`).join("")}</div>
     <h3 style="margin-top:14px">Bank</h3>
-    <div class="bank">${bank.map(x => { const f = fussballer(d, x[0]); return `<div class="bank-sp"><span class="pos">${POS_KURZ[f.pos] || ""}</span>${esc(f.name)} <span class="vn">${esc(f.verein)}</span><b>${zahl(x[1])}</b></div>`; }).join("")}</div>`;
+    <div class="bank">${bank.map(x => { const f = fussballer(d, x[0]); return `<div class="bank-sp"><span class="pos">${POS_KURZ[f.pos] || ""}</span>${kit(f, 20)}${esc(f.name)} <span class="vn">${esc(f.verein)}</span><b>${zahl(x[1])}</b></div>`; }).join("")}</div>`;
 }
 // Herbstwechsel: Wechselfenster früh in der Saison, das nur einen Teil der Saisons gab.
 // Erkannt, wenn mindestens ein Fünftel der Spieler vor demselben Spieltag gewechselt hat.

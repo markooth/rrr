@@ -360,3 +360,22 @@ main { max-width: 1600px; }
 .nicht-forum { color: var(--text-2); font-style: italic; font-size: 12px; }
 /* aus Nachbarspieltagen geschätzte Werte */
 .geschaetzt { font-style: italic; }
+
+/* Trikots in der Teamansicht */
+.trikot .kit { display: block; margin: 2px auto 4px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
+.trikot { align-items: center; text-align: center; }
+.trikot .nm, .trikot .vn { max-width: 100%; }
+.bank-sp .kit { flex: none; align-self: center; }
+
+/* Punkte je Spieltag: Werte in den Balken */
+.balken-wert { font-size: 11.5px; font-weight: 700; fill: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
+.balken-wert.aussen { fill: var(--text-2); }
+.karte-eng { padding-left: 8px; padding-right: 8px; }
+.karte-eng h3 { padding-left: 8px; }
+
+/* Mobil: Abschnitte ohne Rahmen und Rundung, nur Abstand und Schatten nach unten */
+@media (max-width: 600px) {
+  main { padding-left: 0; padding-right: 0; }
+  .karte { border-radius: 0; border-left: 0; border-right: 0; box-shadow: 0 5px 0 var(--ink); padding-left: 12px; padding-right: 12px; }
+  .karte-eng { padding-left: 4px; padding-right: 4px; }
+}
