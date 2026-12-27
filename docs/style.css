@@ -379,3 +379,7 @@ main { max-width: 1600px; }
   .karte { border-radius: 0; border-left: 0; border-right: 0; box-shadow: 0 5px 0 var(--ink); padding-left: 12px; padding-right: 12px; }
   .karte-eng { padding-left: 4px; padding-right: 4px; }
 }
+
+/* All-Time-Rankings: Namensspalte schmal wie in den anderen Tabellen, lange Namen werden gekürzt */
+table.allzeit td.name { max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 600px) { table.allzeit td.name { max-width: 118px; } }

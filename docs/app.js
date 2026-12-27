@@ -770,7 +770,7 @@ function renderAllzeit(el) {
       <thead><tr><th>#</th><th class="name">Name</th><th>Saisons</th><th>Ø je Saison</th><th>Punkte gesamt</th><th>Siege</th><th>Podien</th><th>Ø Platz</th><th>Bester RAQ</th>${jahre.map(j => `<th title="Rallye über ${esc(rallyeText(j))}">${esc(j)}<span class="rallye-laenge">${esc(rallyeText(j, true))}</span></th>`).join("")}</tr></thead>
       <tbody>${liste.map((g, i) => `<tr class="${i < 3 ? "top" : ""}">
         <td>${i < 3 ? `<span class="podest p${i + 1}">${i + 1}</span>` : i + 1}</td>
-        <td class="name"><a href="#/${state.saison}/spieler/${esc(g.id)}">${AUTO.mini(g.id, autoVariante(g.id))}${esc(g.name)}</a>${sterne(g.id)}</td>
+        <td class="name" title="${esc(g.name)}"><a href="#/${state.saison}/spieler/${esc(g.id)}">${AUTO.mini(g.id, autoVariante(g.id))}${esc(g.name)}</a>${sterne(g.id)}</td>
         <td>${g.n}</td>
         <td><b>${punkteText(g.schnitt)}</b></td>
         <td>${modus === "log" ? punkteText(g.punkte) : zahl(g.punkte)}</td>
@@ -830,7 +830,7 @@ function renderKickerAllzeit(el) {
       <thead><tr><th>#</th><th class="name">Name</th><th>Saisons</th><th title="Ø Stufenpunkte je gespielter Saison">Stufen-Ø</th><th>Typischer Endrang</th><th>Bester Endrang</th><th title="Saisons unter den besten 1.000">Top 1k</th><th title="Saisons unter den besten 5.000">Top 5k</th><th title="Saisons unter den besten 10.000">Top 10k</th><th>Ø Punkte</th>${jahre.map(j => `<th title="Rallye über ${esc(rallyeText(j))}">${esc(j)}<span class="rallye-laenge">${esc(rallyeText(j, true))}</span></th>`).join("")}</tr></thead>
       <tbody>${liste.map((g, i) => `<tr class="${i < 3 ? "top" : ""}">
         <td>${i < 3 ? `<span class="podest p${i + 1}">${i + 1}</span>` : i + 1}</td>
-        <td class="name"><a href="#/${state.saison}/spieler/${esc(g.id)}">${AUTO.mini(g.id, autoVariante(g.id))}${esc(g.name)}</a>${sterne(g.id)}</td>
+        <td class="name" title="${esc(g.name)}"><a href="#/${state.saison}/spieler/${esc(g.id)}">${AUTO.mini(g.id, autoVariante(g.id))}${esc(g.name)}</a>${sterne(g.id)}</td>
         <td>${g.n}</td>
         <td><b>${g.stufen.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b></td>
         <td>${zahl(g.typisch)}</td>
