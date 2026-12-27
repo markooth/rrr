@@ -387,3 +387,15 @@ table.allzeit td.name { max-width: 170px; white-space: nowrap; overflow: hidden;
 .name-zelle { display: flex; align-items: center; min-width: 0; }
 .name-zelle > a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .name-zelle > .ruhm-stern, .name-zelle > .badge { flex: none; }
+/* Teamkarten etwas kompakter */
+.trikot { width: 97px; padding: 4px 6px; }
+.trikot .kit { width: 34px; height: 32px; }
+.trikot .nm { font-size: 16px; }
+@media (max-width: 600px) {
+  .trikot { width: 76px; padding: 3px 4px; }
+  .trikot .kit { width: 28px; height: 26px; margin-bottom: 2px; }
+  .trikot .nm { font-size: 13.5px; }
+  .trikot .vn { font-size: 10px; }
+  .reihe { gap: 6px; }
+  .spielfeld { padding: 14px 4px; }
+}
