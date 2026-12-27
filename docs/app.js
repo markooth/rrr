@@ -605,7 +605,7 @@ function bindeGarage(d, p, akt) {
 
 function fussballer(d, id) {
   const f = (d.fussballer || {})[id];
-  return f ? { name: f[0], verein: f[1], pos: f[2] } : { name: id, verein: "", pos: "" };
+  return f ? { name: f[0], verein: f[1], pos: f[2], gesamt: f[3] ?? null } : { name: id, verein: "", pos: "", gesamt: null };
 }
 function teamHtml(d, p) {
   const k = p.kader || {};
@@ -625,14 +625,17 @@ function teamRunde(d, p, runde) {
   start.forEach(x => { const f = fussballer(d, x[0]); reihen[POS_REIHE[f.pos] ?? 2].push({ ...f, pkt: x[1] }); });
   const kit = (f, g) => window.TRIKOT ? TRIKOT.svg(f.verein, f.pos === "GOALKEEPER", g) : "";
   const kurz = v => window.TRIKOT ? TRIKOT.kurz(v) : v;
-  const karte = f => `<div class="trikot" title="${esc(f.name)} · ${esc(f.verein)}"><span class="pkt ${f.pkt < 0 ? "neg" : ""}">${zahl(f.pkt)}</span>${kit(f, 44)}<span class="nm">${esc(f.name)}</span><span class="vn">${esc(kurz(f.verein))}</span></div>`;
+  // Abgeschlossene Saison: Saison-Gesamtpunkte des Spielers, laufende Saison: Punkte am gewählten Spieltag
+  const gesamt = d.abgeschlossen && Object.values(d.fussballer || {}).some(x => x[3] != null);
+  const wert = (f, st) => gesamt ? f.gesamt : st;
+  const karte = f => `<div class="trikot" title="${esc(f.name)} · ${esc(f.verein)}${gesamt ? ` · ${zahl(f.pkt)} Punkte an ST${runde}` : ""}"><span class="pkt ${wert(f, f.pkt) < 0 ? "neg" : ""}">${zahl(wert(f, f.pkt))}</span>${kit(f, 44)}<span class="nm">${esc(f.name)}</span><span class="vn">${esc(kurz(f.verein))}</span></div>`;
   const formation = k.formation ? k.formation.slice(1).split("").join("-") : "";
   const summe = start.reduce((a, x) => a + (x[1] || 0), 0);
   const bankSumme = bank.reduce((a, x) => a + (x[1] || 0), 0);
-  return `<p class="hinweis" style="margin:4px 0 10px;font-size:13px">Spieltag ${runde} · ${formation} · ${zahl(summe)} Punkte aus der Startelf · Bank ${zahl(bankSumme)} Punkte</p>
+  return `<p class="hinweis" style="margin:4px 0 10px;font-size:13px">Spieltag ${runde} · ${formation} · ${zahl(summe)} Punkte aus der Startelf · Bank ${zahl(bankSumme)} Punkte${gesamt ? " · Zahlen an den Spielern: ihre Saison-Gesamtpunkte" : ""}</p>
     <div class="spielfeld">${[3, 2, 1, 0].map(i => `<div class="reihe">${reihen[i].map(karte).join("")}</div>`).join("")}</div>
     <h3 style="margin-top:14px">Bank</h3>
-    <div class="bank">${bank.map(x => { const f = fussballer(d, x[0]); return `<div class="bank-sp"><span class="pos">${POS_KURZ[f.pos] || ""}</span>${kit(f, 20)}${esc(f.name)} <span class="vn">${esc(f.verein)}</span><b>${zahl(x[1])}</b></div>`; }).join("")}</div>`;
+    <div class="bank">${bank.map(x => { const f = fussballer(d, x[0]); return `<div class="bank-sp"><span class="pos">${POS_KURZ[f.pos] || ""}</span>${kit(f, 20)}${esc(f.name)} <span class="vn">${esc(f.verein)}</span><b>${zahl(wert(f, x[1]))}</b></div>`; }).join("")}</div>`;
 }
 // Herbstwechsel: Wechselfenster früh in der Saison, das nur einen Teil der Saisons gab.
 // Erkannt, wenn mindestens ein Fünftel der Spieler vor demselben Spieltag gewechselt hat.
