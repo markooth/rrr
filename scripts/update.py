@@ -157,10 +157,21 @@ def spieler_stammdaten(saison):
     except urllib.error.URLError:
         return {}
     out = {}
-    for row in csv.DictReader(text.splitlines(), delimiter=";"):
+    leser = csv.DictReader(text.splitlines(), delimiter=";")
+    spalten = leser.fieldnames or []
+    print(f"Spalten der Spielerliste {saison}: {spalten}")
+    # Saison-Gesamtpunkte des Fußballers, falls die Liste sie enthält
+    pkt_spalte = next((c for c in spalten if c and c.strip().lower() in ("punkte", "gesamtpunkte", "punkte gesamt", "saisonpunkte", "points", "total points")), None)
+    for row in leser:
         pid = row.get("ID")
         if pid:
-            out[pid] = [row.get("Angezeigter Name (kurz)") or row.get("Nachname") or row.get("Angezeigter Name"), row.get("Verein"), row.get("Position")]
+            pkt = None
+            if pkt_spalte:
+                try:
+                    pkt = int(float((row.get(pkt_spalte) or "").replace(",", ".")))
+                except ValueError:
+                    pkt = None
+            out[pid] = [row.get("Angezeigter Name (kurz)") or row.get("Nachname") or row.get("Angezeigter Name"), row.get("Verein"), row.get("Position"), pkt]
     return out
 
 
