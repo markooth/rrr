@@ -541,7 +541,7 @@ function rallyeText(saisonName, kurz) {
 }
 async function zeigeHistorie(id) {
   const box = $("#historie");
-  const saisons = [...state.index.saisons].sort((a, b) => a.id.localeCompare(b.id));
+  const saisons = [...state.index.saisons].sort((a, b) => b.id.localeCompare(a.id)); // neueste Saison zuerst
   const karten = [];
   for (const s of saisons) {
     let d2;
