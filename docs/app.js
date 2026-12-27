@@ -557,7 +557,7 @@ async function zeigeHistorie(id) {
     if (spaet) {
       karten.push(`<a class="jahr" href="#/${s.id.slice(-4)}/spieler/${esc(id)}">
         <div class="jahr-name">${esc(s.name)}</div>
-        <div class="jahr-info">Rallye: ${34 - d2.referenz_spieltag} Spieltage (ab ST${d2.referenz_spieltag + 1})</div>
+        <div class="jahr-info">Rallye: ${34 - d2.referenz_spieltag} ST (ab ST${d2.referenz_spieltag + 1})</div>
         <div class="jahr-raq">–</div>
         <div class="jahr-info">erst ab ST${spaet} dabei, daher kein RAQ</div>
       </a>`);
@@ -565,7 +565,7 @@ async function zeigeHistorie(id) {
     }
     karten.push(`<a class="jahr ${v != null && v >= 10 ? "ruhm" : ""}" href="#/${s.id.slice(-4)}/spieler/${esc(id)}">
       <div class="jahr-name">${esc(s.name)}${s.aktuell ? ' <span class="badge">läuft</span>' : ""}</div>
-      <div class="jahr-info">Rallye: ${34 - d2.referenz_spieltag} Spieltage (ab ST${d2.referenz_spieltag + 1})</div>
+      <div class="jahr-info">Rallye: ${34 - d2.referenz_spieltag} ST (ab ST${d2.referenz_spieltag + 1})</div>
       <div class="jahr-raq" style="${raqStil(v)}">${v != null ? raqText(v) : "–"}${v != null && v >= 10 ? ' <span class="ruhm-stern">★</span>' : ""}</div>
       <div class="jahr-info">${laeuft ? `Platz ${p.pos[akt] ?? "–"} von ${teilnehmer}` : "Rückrunde noch nicht gestartet"}</div>
       <div class="jahr-info">Rang ${zahl(p.rang[ref])} → ${laeuft ? zahl(p.rang[akt]) : "?"}${s.aktuell && laeuft ? ` (ST${akt})` : ""}</div>

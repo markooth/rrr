@@ -399,3 +399,20 @@ table.allzeit td.name { max-width: 170px; white-space: nowrap; overflow: hidden;
   .reihe { gap: 6px; }
   .spielfeld { padding: 14px 4px; }
 }
+/* Ruhmeshallen-Karte im dunklen Modus lesbar */
+@media (prefers-color-scheme: dark) { .jahr.ruhm { background: linear-gradient(160deg, #4a3c00, var(--surface) 65%); } }
+/* Handy: vier Spieler je Reihe, Breite passt sich dem Bildschirm an */
+@media (max-width: 600px) {
+  .reihe { gap: 4px; flex-wrap: nowrap; }
+  .trikot { width: calc((100% - 12px) / 4); max-width: 76px; min-width: 0; padding: 3px 3px; }
+  .trikot .kit { width: 24px; height: 23px; }
+  .trikot .nm { font-size: 12.5px; letter-spacing: 0; }
+  .trikot .vn { font-size: 9.5px; }
+  .trikot .pkt { font-size: 14px; min-width: 22px; right: -4px; top: -8px; }
+  .spielfeld { padding: 14px 3px; }
+  /* RAQ-Bilanz: zwei Karten nebeneinander */
+  .jahre { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .jahr { padding: 6px 8px; }
+  .jahr-raq { font-size: 24px; min-width: 0; }
+  .jahr-info { font-size: 11px; }
+}
