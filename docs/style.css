@@ -383,3 +383,7 @@ main { max-width: 1600px; }
 /* All-Time-Rankings: Namensspalte schmal wie in den anderen Tabellen, lange Namen werden gekürzt */
 table.allzeit td.name { max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 600px) { table.allzeit td.name { max-width: 118px; } }
+/* Name gekürzt, Sterne und Extra-Marke bleiben sichtbar */
+.name-zelle { display: flex; align-items: center; min-width: 0; }
+.name-zelle > a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.name-zelle > .ruhm-stern, .name-zelle > .badge { flex: none; }
