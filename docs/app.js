@@ -418,6 +418,11 @@ function renderSpieler(el, d, rr, id) {
     const fehlt = id ? (state.index.namen || {})[id] || "Dieser Spieler" : null;
     el.innerHTML = `${fehlt ? `<section class="karte"><p class="hinweis" style="margin:0">${esc(fehlt)} war in der Saison ${esc(d.saison)} nicht dabei. Wähle oben eine andere Saison oder hier einen anderen Spieler.</p></section>` : ""}${spielerListeHtml(d)}`;
     bindeWerkzeuge(el, () => renderSpieler(el, d, rr, id));
+    el.querySelectorAll("[data-ls]").forEach(th => th.addEventListener("click", () => {
+      const k = th.dataset.ls;
+      state.listeSort = { k, auf: state.listeSort.k === k ? !state.listeSort.auf : true };
+      renderSpieler(el, d, rr, id);
+    }));
     return;
   }
   const akt = String(d.aktueller_spieltag), ref = d.referenz_spieltag;
@@ -684,14 +689,18 @@ function bindeTeam(el, d, p) {
 }
 
 /* ---------- Namen ---------- */
+state.listeSort = { k: "forum", auf: true };
 function spielerListeHtml(d) {
-  const liste = gefiltert(d).sort((a, b) => anzeigeName(a).localeCompare(anzeigeName(b), "de"));
+  const { k, auf } = state.listeSort;
+  const schluessel = { forum: p => p.forum_name || "\uffff" + anzeigeName(p), kicker: p => p.kicker_name, gruppe: p => (p.liga ? "0" : "1") + anzeigeName(p) }[k];
+  const liste = gefiltert(d).sort((a, b) => (auf ? 1 : -1) * schluessel(a).localeCompare(schluessel(b), "de", { sensitivity: "base" }));
+  const kopf = (key, text) => `<th class="name sortierbar" data-ls="${key}" aria-sort="${k === key ? (auf ? "ascending" : "descending") : "none"}">${text}${k === key ? (auf ? " ▲" : " ▼") : ""}</th>`;
   const fehlend = d.spieler.filter(p => !p.forum_name && !p.nicht_im_forum).length;
   return `<section class="karte">${werkzeuge()}
     <h3>Spieler ${esc(d.saison)} <span class="hinweis" style="font-size:13px;font-weight:400">· Name anklicken für die Spielerseite</span></h3>
     ${fehlend ? `<p class="hinweis" style="font-size:13px">${fehlend} Spieler haben noch keinen Forum-Namen. Nachtragen in der <a href="https://github.com/markooth/rrr/edit/main/data/spieler.csv" target="_blank" rel="noopener">Spielerliste auf GitHub</a>.</p>` : ""}
     <div class="tabelle-rahmen"><table>
-      <thead><tr><th class="name">Forum-Name</th><th class="name">Kicker-Name</th><th class="name">Gruppe</th><th class="name">Profil</th></tr></thead>
+      <thead><tr>${kopf("forum", "Forum-Name")}${kopf("kicker", "Kicker-Name")}${kopf("gruppe", "Gruppe")}<th class="name">Profil</th></tr></thead>
       <tbody>${liste.map(p => `<tr>
         <td class="name"><a href="#/${state.saison}/spieler/${p.id}">${AUTO.mini(p.id, autoVariante(p.id))}${p.forum_name ? esc(p.forum_name) : p.nicht_im_forum ? `<span class="nicht-forum">nicht im Forum</span>` : '<span class="fehlt">fehlt</span>'}</a>${sterne(p.id)}</td>
         <td class="name"><a href="#/${state.saison}/spieler/${p.id}" style="color:inherit">${esc(p.kicker_name)}</a></td>
