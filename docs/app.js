@@ -7,7 +7,9 @@ const zahl = n => n == null ? "–" : Number(n).toLocaleString("de-DE");
 const raqText = v => v == null ? "–" : v.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const signed = n => n == null ? "" : n > 0 ? `+${zahl(n)}` : n < 0 ? `−${zahl(Math.abs(n))}` : "0";
 const klasse = n => n > 0 ? "plus" : n < 0 ? "minus" : "";
-const anzeigeName = p => p.forum_name || p.kicker_name;
+// Lange Kicker-Namen kürzen: einen Zusatz in Klammern am Ende weglassen, z. B. "Mr. Bundesliga (manager united)"
+const kuerze = n => (n || "").replace(/\s*\([^)]*\)\s*$/, "") || n;
+const anzeigeName = p => p.forum_name || kuerze(p.kicker_name);
 const SLOTS = ["--s1", "--s2", "--s3", "--s4", "--s5", "--s6", "--s7", "--s8"];
 const SVG = "http://www.w3.org/2000/svg";
 
@@ -860,6 +862,8 @@ addEventListener("resize", () => {
   try {
     const r = await fetch("data/index.json?v=" + Date.now().toString().slice(0, -5));
     state.index = await r.json();
+    for (const k in state.index.namen || {}) state.index.namen[k] = kuerze(state.index.namen[k]);
+    (state.index.ruhm || []).forEach(x => { x.name = kuerze(x.name); });
     const wunsch = state.index.autos || {};
     state.autos = AUTO.verteile(Object.keys(wunsch), wunsch);
   } catch (e) {
