@@ -237,7 +237,7 @@ function renderRaq(el, d, rr) {
     ? `<p class="hinweis">Die Rückrunde beginnt nach Spieltag ${ref}. Die ersten RAQ-Werte erscheinen, sobald Spieltag ${ref + 1} ausgewertet ist. Bis dahin siehst du hier die Startränge.</p>` : "";
   el.innerHTML = `<section class="karte">${werkzeuge()}${vorStart}
     <div class="tabelle-rahmen"><table><thead>${kopf}</thead><tbody>${body}</tbody></table></div>
-    <p class="erklaerung"><b>+/-</b> Plätze in der RAQ-Wertung zum Vor-Spieltag · <b>Start</b> Kicker-Gesamtrang am Referenzspieltag ST${ref}${laufend ? " · <b>ST+/-</b> Rangveränderung im Kicker-Gesamtranking zum Vor-Spieltag" : ""} · <span class="ruhm-stern">★</span> je ein Stern pro Saison in der <a href="#/${state.saison}/ruhm">Ruhmeshalle</a> (RAQ 10+ am Saisonende) · Gold/Silber/Bronze: aktuell RAQ 10+ / 5+ / 2+</p>
+    <p class="erklaerung"><b>+/-</b> Plätze in der RAQ-Wertung zum Vor-Spieltag · <b>Start</b> Kicker-Gesamtrang am Referenzspieltag ST${ref}${laufend ? " · <b>ST+/-</b> Rangveränderung im Kicker-Gesamtranking zum Vor-Spieltag" : ""} · <span class="ruhm-stern">★</span> je ein Stern pro Saison in der <a href="#/${state.saison}/ruhm">Ruhmeshalle</a> (RAQ 10+ am Saisonende) · Gold/Silber/Bronze: aktuell RAQ 10+ / 5+ / 2+ · <b>Sortieren:</b> Spaltenkopf antippen, nochmal antippen dreht die Reihenfolge</p>
     ${legende()}
   </section>`;
   bindeWerkzeuge(el, () => renderRaq(el, d, rr));

@@ -424,3 +424,5 @@ td.raq.geschaetzt { text-decoration: underline dotted; text-underline-offset: 2p
 @media (min-width: 900px) { td.raq, th[data-k^="r"]:not([data-k="rang"]) { padding: 0 2px; font-size: 12px; min-width: 38px; } }
 th.sortierbar { cursor: pointer; user-select: none; }
 th.sortierbar:hover { text-decoration: underline; }
+th[data-k] { user-select: none; }
+th[data-k]:hover { text-decoration: underline; }
