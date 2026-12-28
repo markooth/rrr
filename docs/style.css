@@ -329,7 +329,7 @@ tr.ruhm-trenner td.ruhm-label { background: #111 !important; }
 /* Kompakte RAQ-Spalten: am PC passt die ganze Rückrunde ohne Scrollen */
 td.raq, th[data-k^="r"]:not([data-k="rang"]) { padding: 0 3px; min-width: 40px; font-size: 12.5px; }
 th[data-k^="r"]:not([data-k="rang"]) { font-size: 11px; letter-spacing: -.2px; }
-@media (min-width: 900px) { .fix3 { max-width: 190px; } }
+@media (min-width: 900px) { .fix3 { max-width: 210px; } }
 main { max-width: 1600px; }
 
 /* Länge der Rallye (Rückrundenspieltage) */
@@ -416,3 +416,9 @@ table.allzeit td.name { max-width: 170px; white-space: nowrap; overflow: hidden;
   .jahr-raq { font-size: 24px; min-width: 0; }
   .jahr-info { font-size: 11px; }
 }
+/* RAQ-Tabelle: Namensspalte etwas breiter */
+.fix3 { max-width: 230px; }
+@media (min-width: 900px) { .fix3 { max-width: 210px; } }
+@media (max-width: 600px) { .fix3 { max-width: 140px; width: 140px; } }
+td.raq.geschaetzt { text-decoration: underline dotted; text-underline-offset: 2px; }
+@media (min-width: 900px) { td.raq, th[data-k^="r"]:not([data-k="rang"]) { padding: 0 2px; font-size: 12px; min-width: 38px; } }

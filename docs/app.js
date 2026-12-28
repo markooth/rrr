@@ -231,7 +231,7 @@ function renderRaq(el, d, rr) {
       <td class="fix2 ${klasse(z.posDelta)}">${z.posDelta == null ? "" : signed(z.posDelta)}</td>
       <td class="name fix3" title="${esc(z.p.kicker_name)}"><div class="name-zelle"><a href="#/${state.saison}/spieler/${z.p.id}">${AUTO.mini(z.p.id, autoVariante(z.p.id))}${esc(anzeigeName(z.p))}</a>${z.p.liga ? "" : '<span class="badge">Extra</span>'}${sterne(z.p.id)}</div></td>
       ${rangZellen(z)}
-      ${rr.map(n => { const v = z.p.raq[String(n)], g = v != null && (geschaetzt(z.p, n) || geschaetzt(z.p, ref)); return `<td class="raq ${v == null ? "leer" : ""}${g ? " geschaetzt" : ""}" style="${raqStil(v)}"${g ? ` title="${GESCHAETZT_TITEL}"` : ""}>${g ? "≈" : ""}${raqText(v)}</td>`; }).join("")}
+      ${rr.map(n => { const v = z.p.raq[String(n)], g = v != null && (geschaetzt(z.p, n) || geschaetzt(z.p, ref)); return `<td class="raq ${v == null ? "leer" : ""}${g ? " geschaetzt" : ""}" style="${raqStil(v)}"${g ? ` title="${GESCHAETZT_TITEL}"` : ""}>${raqText(v)}</td>`; }).join("")}
     </tr>${trennen && m && m !== mNext ? `<tr class="ruhm-trenner ${m.kl}"><td colspan="3" class="fix1 ruhm-label"><span>${m.text}</span></td><td colspan="${spalten - 3}"></td></tr>` : ""}`; }).join("");
   const vorStart = !rr.length
     ? `<p class="hinweis">Die Rückrunde beginnt nach Spieltag ${ref}. Die ersten RAQ-Werte erscheinen, sobald Spieltag ${ref + 1} ausgewertet ist. Bis dahin siehst du hier die Startränge.</p>` : "";
