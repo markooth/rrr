@@ -229,7 +229,7 @@ function renderRaq(el, d, rr) {
   const body = zeilen.map((z, i) => { const m = medaille(z.raq), mNext = i + 1 < zeilen.length ? medaille(zeilen[i + 1].raq) : null; return `<tr class="${m ? "medaille " + m.kl : ""}">
       <td class="fix1">${rr.length && z.pos && z.pos <= 3 ? `<span class="podest p${z.pos}">${z.pos}</span>` : z.pos ?? "–"}</td>
       <td class="fix2 ${klasse(z.posDelta)}">${z.posDelta == null ? "" : signed(z.posDelta)}</td>
-      <td class="name fix3" title="${esc(z.p.kicker_name)}"><div class="name-zelle"><a href="#/${state.saison}/spieler/${z.p.id}">${AUTO.mini(z.p.id, autoVariante(z.p.id))}${esc(anzeigeName(z.p))}</a>${z.p.liga ? "" : '<span class="badge">Extra</span>'}${sterne(z.p.id)}</div></td>
+      <td class="name fix3" title="${esc(z.p.kicker_name)}"><div class="name-zelle"><a href="#/${state.saison}/spieler/${z.p.id}">${AUTO.mini(z.p.id, autoVariante(z.p.id))}${esc(anzeigeName(z.p))}</a>${sterne(z.p.id)}</div></td>
       ${rangZellen(z)}
       ${rr.map(n => { const v = z.p.raq[String(n)], g = v != null && (geschaetzt(z.p, n) || geschaetzt(z.p, ref)); return `<td class="raq ${v == null ? "leer" : ""}${g ? " geschaetzt" : ""}" style="${raqStil(v)}"${g ? ` title="${GESCHAETZT_TITEL}"` : ""}>${raqText(v)}</td>`; }).join("")}
     </tr>${trennen && m && m !== mNext ? `<tr class="ruhm-trenner ${m.kl}"><td colspan="3" class="fix1 ruhm-label"><span>${m.text}</span></td><td colspan="${spalten - 3}"></td></tr>` : ""}`; }).join("");
@@ -428,7 +428,7 @@ function renderSpieler(el, d, rr, id) {
       <div class="spieler-garage" id="garage">${garageBild(p, akt)}</div>
     </div>
     <div class="spieler-kopf">
-      <h2>${esc(anzeigeName(p))}${sterne(p.id)}${p.liga ? "" : '<span class="badge">Extra</span>'} <span class="saison-marke">Saison ${esc(d.saison)}</span></h2>
+      <h2>${esc(anzeigeName(p))}${sterne(p.id)} <span class="saison-marke">Saison ${esc(d.saison)}</span></h2>
     </div>
     <div class="hinweis" style="font-size:13px">Kicker-Name: ${esc(p.kicker_name)}${p.forum_name ? "" : p.nicht_im_forum ? " · nicht im Forum" : " · Forum-Name noch nicht eingetragen"}</div>
     <div class="kennzahlen">
