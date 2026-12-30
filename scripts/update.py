@@ -124,6 +124,7 @@ def verlauf(saison, uid, bis):
 
 
 RUNDENPUNKTE = {}
+STAMM_CACHE = {}
 
 
 def kader(saison, uid, runden):
@@ -432,6 +433,23 @@ def main():
         genutzt |= {pid for p in players for w in p.get("wechsel", []) for pid in w["zu"] + w["weg"]}
         fussballer = {pid: stamm[pid] + list(hin_rueck(RUNDENPUNKTE.get(pid, {}), stamm[pid][3], ref, akt))
                       for pid in sorted(genutzt) if pid in stamm}
+        # Spieler, die in der Liste dieser Saison fehlen (z. B. im Winter ins Ausland gewechselt):
+        # Name, Verein und Position aus den Listen anderer Saisons, Punkte aus den beobachteten Spieltagen
+        fehlend = [pid for pid in sorted(genutzt) if pid not in stamm]
+        if fehlend:
+            for anders in sorted((x["id"] for x in cfg["saisons"] if x["id"] != saison), key=lambda x: abs(int(x[-4:]) - int(saison[-4:]))):
+                if not fehlend:
+                    break
+                if anders not in STAMM_CACHE:
+                    STAMM_CACHE[anders] = spieler_stammdaten(anders)
+                for pid in list(fehlend):
+                    if pid in STAMM_CACHE[anders]:
+                        name_, verein_, pos_ = STAMM_CACHE[anders][pid][:3]
+                        rp = RUNDENPUNKTE.get(pid, {})
+                        hin, rueck, _ = hin_rueck(rp, None, ref, akt)
+                        fussballer[pid] = [name_, verein_, pos_, sum(rp.values()) if rp else None, None, hin, rueck, False]
+                        fehlend.remove(pid)
+            print(f"{name}: Fußballer aus anderen Saisons ergänzt, noch ohne Namen: {fehlend}")
         schreibe(path, {
             "saison": name,
             "saison_id": saison,
