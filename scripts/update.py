@@ -123,6 +123,9 @@ def verlauf(saison, uid, bis):
     return rang, punkte, st_punkte
 
 
+RUNDENPUNKTE = {}
+
+
 def kader(saison, uid, runden):
     """Kader (22 Spieler, die ersten 11 = Startelf) für die gewünschten Runden,
     dazu alle Kaderwechsel der Saison (Herbst- und Winterwechsel)."""
@@ -139,6 +142,10 @@ def kader(saison, uid, runden):
             wechsel.append({"ab": nr, "zu": sorted(b - a), "weg": sorted(a - b)})
     for r in data.get("roundResults", []):
         nr = round_nr(r["roundId"])
+        # Punkte je Fußballer und Spieltag: über alle Teams gesammelt, für die Hin-/Rückrunden-Bilanz
+        for pl in r.get("players", []):
+            if pl.get("id") and pl.get("points") is not None:
+                RUNDENPUNKTE.setdefault(pl["id"], {})[nr] = pl["points"]
         if nr in runden:
             out[str(nr)] = {
                 "formation": r.get("formationId"),
@@ -161,6 +168,7 @@ def spieler_stammdaten(saison):
     spalten = leser.fieldnames or []
     print(f"Spalten der Spielerliste {saison}: {spalten}")
     # Saison-Gesamtpunkte des Fußballers, falls die Liste sie enthält
+    mw_spalte = next((c for c in spalten if c and c.strip().lower() in ("marktwert", "preis", "price", "market value")), None)
     pkt_spalte = next((c for c in spalten if c and c.strip().lower() in ("punkte", "gesamtpunkte", "punkte gesamt", "saisonpunkte", "points", "total points")), None)
     for row in leser:
         pid = row.get("ID")
@@ -171,7 +179,15 @@ def spieler_stammdaten(saison):
                     pkt = int(float((row.get(pkt_spalte) or "").replace(",", ".")))
                 except ValueError:
                     pkt = None
-            out[pid] = [row.get("Angezeigter Name (kurz)") or row.get("Nachname") or row.get("Angezeigter Name"), row.get("Verein"), row.get("Position"), pkt]
+            mw = None
+            if mw_spalte:
+                try:
+                    mw = float((row.get(mw_spalte) or "").replace(",", "."))
+                except ValueError:
+                    mw = None
+            out[pid] = [row.get("Angezeigter Name (kurz)") or row.get("Nachname") or row.get("Angezeigter Name"), row.get("Verein"), row.get("Position"), pkt, mw]
+    if out:
+        print("Beispiel Spielerliste:", next(iter(out.items())))
     return out
 
 
@@ -242,6 +258,26 @@ def rang_schaetzen(players, p, n):
 
 
 UID_AKTUELL = [None]
+
+
+def hin_rueck(runden, gesamt, ref, akt):
+    """Punkte eines Fußballers in Hin- (bis Referenzspieltag) und Rückrunde.
+    Spieltage, an denen ihn kein beobachtetes Team hatte, werden über die Saison-Gesamtpunkte ergänzt,
+    wenn sie alle in derselben Hälfte liegen. Sonst ist die Aufteilung ungenau (genau = False)."""
+    hin = sum(v for n, v in runden.items() if n <= ref)
+    rueck = sum(v for n, v in runden.items() if ref < n <= akt) if akt > ref else None
+    fehlt = [n for n in range(1, akt + 1) if n not in runden]
+    genau = True
+    if fehlt and gesamt is not None:
+        rest = gesamt - hin - (rueck or 0)
+        if rest:
+            if all(n <= ref for n in fehlt):
+                hin += rest
+            elif all(n > ref for n in fehlt):
+                rueck = (rueck or 0) + rest
+            else:
+                genau = False
+    return hin, rueck, genau
 
 
 def baue_saison(saison, ref, akt, teilnehmer, liga_id=None):
@@ -388,12 +424,14 @@ def main():
             ids = list(dict.fromkeys(list(liga_ids) + [s["kicker_id"] for s in spieler]))
             teilnehmer = [eintrag(uid, liga_ids.get(uid, ""), uid in liga_ids) for uid in ids]
 
+        RUNDENPUNKTE.clear()
         players = baue_saison(saison, ref, akt, teilnehmer, liga_id)
         print(f"{name}: {len(players)} Spieler mit Daten")
         stamm = spieler_stammdaten(saison)
         genutzt = {sp[0] for p in players for k in p["kader"].values() for sp in k["spieler"] if sp[0]}
         genutzt |= {pid for p in players for w in p.get("wechsel", []) for pid in w["zu"] + w["weg"]}
-        fussballer = {pid: stamm[pid] for pid in sorted(genutzt) if pid in stamm}
+        fussballer = {pid: stamm[pid] + list(hin_rueck(RUNDENPUNKTE.get(pid, {}), stamm[pid][3], ref, akt))
+                      for pid in sorted(genutzt) if pid in stamm}
         schreibe(path, {
             "saison": name,
             "saison_id": saison,

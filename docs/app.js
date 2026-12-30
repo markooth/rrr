@@ -636,7 +636,8 @@ function bindeGarage(d, p, akt) {
 
 function fussballer(d, id) {
   const f = (d.fussballer || {})[id];
-  return f ? { name: f[0], verein: f[1], pos: f[2], gesamt: f[3] ?? null } : { name: id, verein: "", pos: "", gesamt: null };
+  return f ? { id, name: f[0], verein: f[1], pos: f[2], gesamt: f[3] ?? null, mw: f[4] ?? null, hin: f[5] ?? null, rueck: f[6] ?? null, genau: f[7] !== false }
+    : { id, name: id, verein: "", pos: "", gesamt: null, mw: null, hin: null, rueck: null, genau: true };
 }
 function teamHtml(d, p) {
   const k = p.kader || {};
@@ -659,14 +660,14 @@ function teamRunde(d, p, runde) {
   // Abgeschlossene Saison: Saison-Gesamtpunkte des Spielers, laufende Saison: Punkte am gewählten Spieltag
   const gesamt = d.abgeschlossen && Object.values(d.fussballer || {}).some(x => x[3] != null);
   const wert = (f, st) => gesamt ? f.gesamt : st;
-  const karte = f => `<div class="trikot" title="${esc(f.name)} · ${esc(f.verein)}${gesamt ? ` · ${zahl(f.pkt)} Punkte an ST${runde}` : ""}"><span class="pkt ${wert(f, f.pkt) < 0 ? "neg" : ""}">${zahl(wert(f, f.pkt))}</span>${kit(f, 44)}<span class="nm">${esc(f.name)}</span><span class="vn">${esc(kurz(f.verein))}</span></div>`;
+  const karte = f => `<div class="trikot" tabindex="0" role="button" data-fb="${esc(f.id)}" data-st="${f.pkt ?? ""}"><span class="pkt ${wert(f, f.pkt) < 0 ? "neg" : ""}">${zahl(wert(f, f.pkt))}</span>${kit(f, 44)}<span class="nm">${esc(f.name)}</span><span class="vn">${esc(kurz(f.verein))}</span></div>`;
   const formation = k.formation ? k.formation.slice(1).split("").join("-") : "";
   const summe = start.reduce((a, x) => a + (x[1] || 0), 0);
   const bankSumme = bank.reduce((a, x) => a + (x[1] || 0), 0);
   return `<p class="hinweis" style="margin:4px 0 10px;font-size:13px">Spieltag ${runde} · ${formation} · ${zahl(summe)} Punkte aus der Startelf · Bank ${zahl(bankSumme)} Punkte${gesamt ? " · Zahlen an den Spielern: ihre Saison-Gesamtpunkte" : ""}</p>
     <div class="spielfeld">${[3, 2, 1, 0].map(i => `<div class="reihe">${reihen[i].map(karte).join("")}</div>`).join("")}</div>
     <h3 style="margin-top:14px">Bank</h3>
-    <div class="bank">${bank.map(x => { const f = fussballer(d, x[0]); return `<div class="bank-sp"><span class="pos">${POS_KURZ[f.pos] || ""}</span>${kit(f, 20)}${esc(f.name)} <span class="vn">${esc(f.verein)}</span><b>${zahl(wert(f, x[1]))}</b></div>`; }).join("")}</div>`;
+    <div class="bank">${bank.map(x => { const f = fussballer(d, x[0]); return `<div class="bank-sp" tabindex="0" role="button" data-fb="${esc(f.id)}" data-st="${x[1] ?? ""}"><span class="pos">${POS_KURZ[f.pos] || ""}</span>${kit(f, 20)}${esc(f.name)} <span class="vn">${esc(f.verein)}</span><b>${zahl(wert(f, x[1]))}</b></div>`; }).join("")}</div>`;
 }
 // Herbstwechsel: Wechselfenster früh in der Saison, das nur einen Teil der Saisons gab.
 // Erkannt, wenn mindestens ein Fünftel der Spieler vor demselben Spieltag gewechselt hat.
@@ -705,10 +706,57 @@ function wechselHtml(d, p) {
   }
   return html ? `<div style="margin-top:14px">${html}</div>` : "";
 }
+// Marktwert in Mio. €: die Spielerliste liefert ihn je nach Saison in Euro oder schon in Mio.
+const mio = mw => mw == null ? null : mw >= 1000 ? mw / 1e6 : mw;
+const mioText = m => m == null ? "–" : m.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + " Mio.";
+const proMio = (pkt, m) => pkt == null || !m ? "–" : (pkt / m).toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const POS_LANG = { GOALKEEPER: "Torwart", DEFENDER: "Abwehr", MIDFIELDER: "Mittelfeld", FORWARD: "Sturm" };
+function fussballerKarte(d, id, runde, stPunkte) {
+  const f = fussballer(d, id), m = mio(f.mw);
+  const ref = d.referenz_spieltag, akt = d.aktueller_spieltag;
+  const kit = window.TRIKOT ? TRIKOT.svg(f.verein, f.pos === "GOALKEEPER", 54) : "";
+  const zeile = (titel, pkt, leer) => `<tr><td>${titel}</td><td class="zahl"><b>${leer ? "–" : zahl(pkt)}</b></td><td class="zahl">${leer ? "–" : proMio(pkt, m)}</td></tr>`;
+  return `<div class="fb-kopf">${kit}<div><div class="fb-name">${esc(f.name)}</div><div class="hinweis">${esc(f.verein)}${f.pos ? " · " + (POS_LANG[f.pos] || f.pos) : ""}</div></div></div>
+    <div class="fb-preis">Preis <b>${mioText(m)}</b>${stPunkte !== "" && stPunkte != null ? ` · ST${runde}: <b>${zahl(stPunkte)}</b> Punkte` : ""}</div>
+    <table class="fb-tab"><thead><tr><th></th><th>Punkte</th><th>Pkt/Mio</th></tr></thead><tbody>
+      ${zeile(`Hinrunde <span class="klein">ST1–${ref}</span>`, f.hin, f.hin == null)}
+      ${zeile(`Rückrunde <span class="klein">ab ST${ref + 1}</span>`, f.rueck, akt <= ref || f.rueck == null)}
+    </tbody></table>
+    ${f.genau ? "" : '<div class="klein hinweis">Aufteilung auf Hin- und Rückrunde nicht ganz sicher, weil an einzelnen Spieltagen Daten fehlen.</div>'}
+    ${f.hin == null && f.rueck == null ? '<div class="klein hinweis">Für diesen Spieler liegen noch keine Detailpunkte vor.</div>' : ""}`;
+}
+function zeigeFussballer(html) {
+  let o = $("#fb-overlay");
+  if (!o) {
+    o = document.createElement("div");
+    o.id = "fb-overlay";
+    o.addEventListener("click", ev => { if (ev.target === o || ev.target.closest(".fb-zu")) o.hidden = true; });
+    addEventListener("keydown", ev => { if (ev.key === "Escape") o.hidden = true; });
+    document.body.appendChild(o);
+  }
+  o.innerHTML = `<div class="fb-karte" role="dialog" aria-modal="true"><button class="fb-zu" aria-label="Schließen">×</button>${html}</div>`;
+  o.hidden = false;
+}
 function bindeTeam(el, d, p) {
+  let runde = el.querySelector("[data-runde].an")?.dataset.runde || String(p.kader[String(d.aktueller_spieltag)] ? d.aktueller_spieltag : d.referenz_spieltag);
+  const hover = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const binde = () => {
+    el.querySelectorAll("#team-inhalt [data-fb]").forEach(t => {
+      const html = () => fussballerKarte(d, t.dataset.fb, runde, t.dataset.st);
+      t.addEventListener("click", () => { versteckeTip(); zeigeFussballer(html()); });
+      t.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); zeigeFussballer(html()); } });
+      if (hover) {
+        t.addEventListener("mousemove", ev => { zeigeTip(`<div class="fb-tip">${html()}</div>`, ev); });
+        t.addEventListener("mouseleave", versteckeTip);
+      }
+    });
+  };
+  binde();
   el.querySelectorAll("[data-runde]").forEach(b => b.addEventListener("click", () => {
     el.querySelectorAll("[data-runde]").forEach(x => x.classList.toggle("an", x === b));
-    $("#team-inhalt").innerHTML = teamRunde(d, p, b.dataset.runde);
+    runde = b.dataset.runde;
+    $("#team-inhalt").innerHTML = teamRunde(d, p, runde);
+    binde();
   }));
 }
 
