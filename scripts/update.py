@@ -123,6 +123,19 @@ def verlauf(saison, uid, bis):
     return rang, punkte, st_punkte
 
 
+SPORTS = API.replace("/ranking/v1", "/sportsdata/v1")
+_VEREINE = {}
+
+
+def vereine():
+    """teamId -> Vereinsname aus den Spieldatenbanken aller Saisons."""
+    if not _VEREINE:
+        for sz in json.loads((ROOT / "data" / "config.json").read_text(encoding="utf-8"))["saisons"]:
+            for t in (get_json(f"{SPORTS}/client_database/{sz['id']}.json") or {}).get("teams", []):
+                _VEREINE.setdefault(t["id"], t["name"])
+    return _VEREINE
+
+
 RUNDENPUNKTE = {}
 STAMM_CACHE = {}
 
@@ -449,7 +462,18 @@ def main():
                         hin, rueck, _ = hin_rueck(rp, None, ref, akt)
                         fussballer[pid] = [name_, verein_, pos_, sum(rp.values()) if rp else None, None, hin, rueck, False]
                         fehlend.remove(pid)
-            print(f"{name}: Fußballer aus anderen Saisons ergänzt, noch ohne Namen: {fehlend}")
+            # Rest: Einzelabfrage beim Kicker (player-detail kennt auch Spieler, die die Liga verlassen haben)
+            for pid in list(fehlend):
+                pd = get_json(f"{SPORTS}/player-detail/{saison}/{pid}.json") or {}
+                time.sleep(0.2)
+                if pd.get("id") != pid or not (pd.get("displayName") or pd.get("lastName")):
+                    continue
+                rp = RUNDENPUNKTE.get(pid, {})
+                hin, rueck, _ = hin_rueck(rp, None, ref, akt)
+                fussballer[pid] = [pd.get("displayName") or pd.get("lastName"), vereine().get(pd.get("teamId"), ""), pd.get("position"),
+                                   sum(rp.values()) if rp else None, pd.get("marketValue"), hin, rueck, False]
+                fehlend.remove(pid)
+            print(f"{name}: fehlende Fußballer ergänzt, noch ohne Namen: {fehlend}")
         schreibe(path, {
             "saison": name,
             "saison_id": saison,
