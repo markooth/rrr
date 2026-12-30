@@ -716,12 +716,13 @@ function fussballerKarte(d, id, runde, stPunkte) {
   const f = fussballer(d, id), m = mio(f.mw);
   const ref = d.referenz_spieltag, akt = d.aktueller_spieltag;
   const kit = window.TRIKOT ? TRIKOT.svg(f.verein, f.pos === "GOALKEEPER", 54) : "";
-  const zeile = (titel, pkt, leer) => `<tr><td>${titel}</td><td class="zahl"><b>${leer ? "–" : zahl(pkt)}</b></td><td class="zahl">${leer ? "–" : proMio(pkt, m)}</td></tr>`;
+  const proST = (pkt, n) => pkt == null || !n ? "–" : (pkt / n).toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const zeile = (titel, pkt, leer, n) => `<tr><td>${titel}</td><td class="zahl"><b>${leer ? "–" : zahl(pkt)}</b></td><td class="zahl">${leer ? "–" : proST(pkt, n)}</td><td class="zahl">${leer ? "–" : proMio(pkt, m)}</td></tr>`;
   return `<div class="fb-kopf">${kit}<div><div class="fb-name">${esc(f.name)}</div><div class="hinweis">${esc(f.verein && f.verein !== "null" ? f.verein : "nicht mehr in der Bundesliga")}${f.pos && f.pos !== "UNKNOWN" ? " · " + (POS_LANG[f.pos] || f.pos) : ""}</div></div></div>
     <div class="fb-preis">Preis <b>${mioText(m)}</b>${stPunkte !== "" && stPunkte != null ? ` · ST${runde}: <b>${zahl(stPunkte)}</b> Punkte` : ""}</div>
-    <table class="fb-tab"><thead><tr><th></th><th>Punkte</th><th>Pkt/Mio</th></tr></thead><tbody>
-      ${zeile(`Hinrunde <span class="klein">ST1–${ref}</span>`, f.hin, f.hin == null)}
-      ${zeile(`Rückrunde <span class="klein">ab ST${ref + 1}</span>`, f.rueck, akt <= ref || f.rueck == null)}
+    <table class="fb-tab"><thead><tr><th></th><th>Punkte</th><th title="Punkte je Spieltag">Pkt/ST</th><th>Pkt/Mio</th></tr></thead><tbody>
+      ${zeile(`Hinrunde <span class="klein">ST1–${ref}</span>`, f.hin, f.hin == null, ref)}
+      ${zeile(`Rückrunde <span class="klein">ab ST${ref + 1}</span>`, f.rueck, akt <= ref || f.rueck == null, akt - ref)}
     </tbody></table>
     ${f.genau ? "" : '<div class="klein hinweis">Aufteilung auf Hin- und Rückrunde nicht ganz sicher, weil an einzelnen Spieltagen Daten fehlen.</div>'}
     ${f.hin == null && f.rueck == null ? '<div class="klein hinweis">Für diesen Spieler liegen noch keine Detailpunkte vor.</div>' : ""}`;
