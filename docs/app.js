@@ -595,15 +595,12 @@ async function zeigeHistorie(id) {
     const zeilen = ergebnisse.map(e => `<tr>
       <td class="name"><a href="#/${e.s.id.slice(-4)}/spieler/${esc(id)}">${esc(e.s.name)}</a>${e.fertig ? "" : ` <span class="badge">${e.s.aktuell ? "läuft, ST" + e.last : "bis ST" + e.last}</span>`}</td>
       <td class="zahl${e.geschaetzt ? " geschaetzt" : ""}"${e.geschaetzt ? ` title="${esc(GESCHAETZT_TITEL)}"` : ""}><b>${zahl(e.rang)}</b></td>
-      <td class="zahl">${zahl(e.punkte)}</td>
-      <td class="zahl">${zahl(e.halb)}</td>
-      <td class="zahl">${zahl(e.besterRang)} <span class="klein">(ST${e.bester})</span></td>
-      <td class="zahl">${e.fertig ? stufenPunkte(e.rang) : "–"}</td></tr>`).join("");
+      <td class="zahl">${zahl(e.punkte)}</td></tr>`).join("");
     const best = fertig.reduce((m, e) => !m || e.rang < m.rang ? e : m, null);
     const typ = fertig.length ? Math.round(Math.exp(fertig.reduce((a, e) => a + Math.log(e.rang), 0) / fertig.length)) : null;
     kbox.innerHTML = `<h3>Kicker-Ergebnisse aller Jahre</h3>
       ${fertig.length ? `<p class="hinweis" style="font-size:13px;margin:2px 0 10px">Bester Endrang: <b>${zahl(best.rang)}</b> (${esc(best.s.name)}) · typischer Endrang: <b>${zahl(typ)}</b> · ${fertig.length} abgeschlossene Saison${fertig.length === 1 ? "" : "s"}</p>` : ""}
-      ${ergebnisse.length ? `<div class="tabelle-rahmen"><table class="kicker-erg"><thead><tr><th class="name">Saison</th><th title="Kicker-Gesamtrang am Saisonende (laufende Saison: aktueller Stand)">Endrang</th><th>Punkte</th><th title="Gesamtrang am Referenzspieltag, also zum Start der Rallye">Start</th><th title="Bester Gesamtrang im Saisonverlauf">Bester</th><th title="Stufenpunkte wie im Kicker-All-Time-Ranking">Stufe</th></tr></thead><tbody>${zeilen}</tbody></table></div>` : '<p class="hinweis">Keine Daten.</p>'}`;
+      ${ergebnisse.length ? `<div class="tabelle-rahmen"><table class="kicker-erg"><thead><tr><th class="name">Saison</th><th title="Kicker-Gesamtrang am Saisonende (laufende Saison: aktueller Stand)">Endrang</th><th>Punkte</th></tr></thead><tbody>${zeilen}</tbody></table></div>` : '<p class="hinweis">Keine Daten.</p>'}`;
   }
   if (!box || !box.isConnected) return;
   box.innerHTML = `<h3>RAQ-Bilanz aller Jahre</h3><p class="hinweis" style="font-size:13px;margin:2px 0 10px">RAQ am Saisonende (laufende Saison: aktueller Stand). Klick öffnet die jeweilige Saison.</p>
