@@ -451,6 +451,7 @@ function renderSpieler(el, d, rr, id) {
     <section class="karte karte-eng"><h3>Punkte je Spieltag · ${esc(d.saison)}</h3><div class="diagramm" id="d-punkte"></div></section>
   </div>
   <section class="karte" id="historie"><h3>RAQ-Bilanz aller Jahre</h3><p class="hinweis">Lade …</p></section>
+  <section class="karte" id="kicker-ergebnisse"><h3>Kicker-Ergebnisse aller Jahre</h3><p class="hinweis">Lade …</p></section>
   ${teamHtml(d, p)}
 `;
 
@@ -549,13 +550,23 @@ function rallyeText(saisonName, kurz) {
 async function zeigeHistorie(id) {
   const box = $("#historie");
   const saisons = [...state.index.saisons].sort((a, b) => b.id.localeCompare(a.id)); // neueste Saison zuerst
-  const karten = [];
+  const karten = [], ergebnisse = [];
   for (const s of saisons) {
     let d2;
     try { d2 = await ladeSaison(s.id.slice(-4)); } catch (e) { continue; }
     const p = d2 && d2.spieler.find(x => x.id === id);
     if (!p) continue;
     const akt = String(d2.aktueller_spieltag), ref = String(d2.referenz_spieltag);
+    {
+      // Kicker-Ergebnis der Saison: letzter bekannter Gesamtrang und Punktestand
+      const nrn = Object.keys(p.rang).map(Number).filter(n => p.rang[n] != null).sort((a, b) => a - b);
+      if (nrn.length) {
+        const last = nrn[nrn.length - 1];
+        const bester = nrn.reduce((m, n) => p.rang[n] < p.rang[m] ? n : m, nrn[0]);
+        ergebnisse.push({ s, last, rang: p.rang[last], punkte: p.punkte[last], halb: p.rang[ref], bester, besterRang: p.rang[bester],
+          fertig: !s.aktuell && last === 34, geschaetzt: geschaetzt(p, last) });
+      }
+    }
     const laeuft = d2.aktueller_spieltag > d2.referenz_spieltag;
     const v = laeuft ? p.raq[akt] : null;
     const teilnehmer = d2.spieler.filter(x => x.pos[akt] != null).length;
@@ -564,7 +575,7 @@ async function zeigeHistorie(id) {
     if (spaet) {
       karten.push(`<a class="jahr" href="#/${s.id.slice(-4)}/spieler/${esc(id)}">
         <div class="jahr-name">${esc(s.name)}</div>
-        <div class="jahr-info">Rallye: ${34 - d2.referenz_spieltag} ST (ab ST${d2.referenz_spieltag + 1})</div>
+        <div class="jahr-info" title="Rallye über ${34 - d2.referenz_spieltag} Spieltage, ab ST${d2.referenz_spieltag + 1}">Rallye ${34 - d2.referenz_spieltag} ST</div>
         <div class="jahr-raq">–</div>
         <div class="jahr-info">erst ab ST${spaet} dabei, daher kein RAQ</div>
       </a>`);
@@ -572,11 +583,27 @@ async function zeigeHistorie(id) {
     }
     karten.push(`<a class="jahr ${v != null && v >= 10 ? "ruhm" : ""}" href="#/${s.id.slice(-4)}/spieler/${esc(id)}">
       <div class="jahr-name">${esc(s.name)}${s.aktuell ? ' <span class="badge">läuft</span>' : ""}</div>
-      <div class="jahr-info">Rallye: ${34 - d2.referenz_spieltag} ST (ab ST${d2.referenz_spieltag + 1})</div>
+      <div class="jahr-info" title="Rallye über ${34 - d2.referenz_spieltag} Spieltage, ab ST${d2.referenz_spieltag + 1}">Rallye ${34 - d2.referenz_spieltag} ST</div>
       <div class="jahr-raq" style="${raqStil(v)}">${v != null ? raqText(v) : "–"}${v != null && v >= 10 ? ' <span class="ruhm-stern">★</span>' : ""}</div>
-      <div class="jahr-info">${laeuft ? `Platz ${p.pos[akt] ?? "–"} von ${teilnehmer}` : "Rückrunde noch nicht gestartet"}</div>
+      <div class="jahr-info">${laeuft ? `Platz ${p.pos[akt] ?? "–"} von ${teilnehmer}` : "noch nicht gestartet"}</div>
       <div class="jahr-info">Rang ${zahl(p.rang[ref])} → ${laeuft ? zahl(p.rang[akt]) : "?"}${s.aktuell && laeuft ? ` (ST${akt})` : ""}</div>
     </a>`);
+  }
+  const kbox = $("#kicker-ergebnisse");
+  if (kbox && kbox.isConnected) {
+    const fertig = ergebnisse.filter(e => e.fertig);
+    const zeilen = ergebnisse.map(e => `<tr>
+      <td class="name"><a href="#/${e.s.id.slice(-4)}/spieler/${esc(id)}">${esc(e.s.name)}</a>${e.fertig ? "" : ` <span class="badge">${e.s.aktuell ? "läuft, ST" + e.last : "bis ST" + e.last}</span>`}</td>
+      <td class="zahl${e.geschaetzt ? " geschaetzt" : ""}"${e.geschaetzt ? ` title="${esc(GESCHAETZT_TITEL)}"` : ""}><b>${zahl(e.rang)}</b></td>
+      <td class="zahl">${zahl(e.punkte)}</td>
+      <td class="zahl">${zahl(e.halb)}</td>
+      <td class="zahl">${zahl(e.besterRang)} <span class="klein">(ST${e.bester})</span></td>
+      <td class="zahl">${e.fertig ? stufenPunkte(e.rang) : "–"}</td></tr>`).join("");
+    const best = fertig.reduce((m, e) => !m || e.rang < m.rang ? e : m, null);
+    const typ = fertig.length ? Math.round(Math.exp(fertig.reduce((a, e) => a + Math.log(e.rang), 0) / fertig.length)) : null;
+    kbox.innerHTML = `<h3>Kicker-Ergebnisse aller Jahre</h3>
+      ${fertig.length ? `<p class="hinweis" style="font-size:13px;margin:2px 0 10px">Bester Endrang: <b>${zahl(best.rang)}</b> (${esc(best.s.name)}) · typischer Endrang: <b>${zahl(typ)}</b> · ${fertig.length} abgeschlossene Saison${fertig.length === 1 ? "" : "s"}</p>` : ""}
+      ${ergebnisse.length ? `<div class="tabelle-rahmen"><table class="kicker-erg"><thead><tr><th class="name">Saison</th><th title="Kicker-Gesamtrang am Saisonende (laufende Saison: aktueller Stand)">Endrang</th><th>Punkte</th><th title="Gesamtrang am Referenzspieltag, also zum Start der Rallye">Start</th><th title="Bester Gesamtrang im Saisonverlauf">Bester</th><th title="Stufenpunkte wie im Kicker-All-Time-Ranking">Stufe</th></tr></thead><tbody>${zeilen}</tbody></table></div>` : '<p class="hinweis">Keine Daten.</p>'}`;
   }
   if (!box || !box.isConnected) return;
   box.innerHTML = `<h3>RAQ-Bilanz aller Jahre</h3><p class="hinweis" style="font-size:13px;margin:2px 0 10px">RAQ am Saisonende (laufende Saison: aktueller Stand). Klick öffnet die jeweilige Saison.</p>

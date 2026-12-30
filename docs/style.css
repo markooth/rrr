@@ -426,3 +426,27 @@ th.sortierbar { cursor: pointer; user-select: none; }
 th.sortierbar:hover { text-decoration: underline; }
 th[data-k] { user-select: none; }
 th[data-k]:hover { text-decoration: underline; }
+/* RAQ-Bilanz: kleinere Kacheln */
+.jahre { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.jahr { padding: 6px 8px; border-radius: 7px; }
+.jahr-name { font-size: 16px; }
+.jahr-raq { font-size: 23px; margin: 2px 0; min-width: 0; }
+.jahr-info { font-size: 11px; line-height: 1.3; }
+/* Kicker-Ergebnisse */
+table.kicker-erg { width: auto; }
+table.kicker-erg td.zahl, table.kicker-erg th { text-align: right; padding: 4px 8px; white-space: nowrap; }
+table.kicker-erg th.name, table.kicker-erg td.name { text-align: left; white-space: nowrap; }
+table.kicker-erg .klein { font-size: 11px; color: var(--text-2); }
+@media (max-width: 600px) {
+  .jahre { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .jahr { padding: 5px 6px; }
+  .jahr-name { font-size: 14px; letter-spacing: .5px; }
+  .jahr-raq { font-size: 20px; padding: 0 4px; }
+  .jahr-info { font-size: 10px; }
+  table.kicker-erg td.zahl, table.kicker-erg th { padding: 4px 5px; font-size: 13px; }
+  table.kicker-erg .klein { display: none; }
+}
+@media (max-width: 600px) {
+  table.kicker-erg td.name .badge { display: block; width: max-content; margin-top: 2px; font-size: 10px; }
+  table.kicker-erg td.zahl, table.kicker-erg th { padding: 4px 4px; font-size: 12.5px; }
+}
