@@ -719,7 +719,7 @@ function fussballerKarte(d, id, runde, stPunkte) {
   const proST = (pkt, n) => pkt == null || !n ? "–" : (pkt / n).toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const zeile = (titel, pkt, leer, n) => `<tr><td>${titel}</td><td class="zahl"><b>${leer ? "–" : zahl(pkt)}</b></td><td class="zahl">${leer ? "–" : proST(pkt, n)}</td><td class="zahl">${leer ? "–" : proMio(pkt, m)}</td></tr>`;
   return `<div class="fb-kopf">${kit}<div><div class="fb-name">${esc(f.name)}</div><div class="hinweis">${esc(f.verein && f.verein !== "null" ? f.verein : "nicht mehr in der Bundesliga")}${f.pos && f.pos !== "UNKNOWN" ? " · " + (POS_LANG[f.pos] || f.pos) : ""}</div></div></div>
-    <div class="fb-preis">Preis <b>${mioText(m)}</b>${stPunkte !== "" && stPunkte != null ? ` · ST${runde}: <b>${zahl(stPunkte)}</b> Punkte` : ""}</div>
+    <div class="fb-preis">Preis <b>${mioText(m)}</b>${!d.abgeschlossen && stPunkte !== "" && stPunkte != null ? ` · ST${runde}: <b>${zahl(stPunkte)}</b> Punkte` : ""}</div>
     <table class="fb-tab"><thead><tr><th></th><th>Punkte</th><th title="Punkte je Spieltag">Pkt/ST</th><th>Pkt/Mio</th></tr></thead><tbody>
       ${zeile(`Hinrunde <span class="klein">ST1–${ref}</span>`, f.hin, f.hin == null, ref)}
       ${zeile(`Rückrunde <span class="klein">ab ST${ref + 1}</span>`, f.rueck, akt <= ref || f.rueck == null, akt - ref)}
