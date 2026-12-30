@@ -707,7 +707,8 @@ function wechselHtml(d, p) {
   return html ? `<div style="margin-top:14px">${html}</div>` : "";
 }
 // Marktwert in Mio. €: die Spielerliste liefert ihn je nach Saison in Euro oder schon in Mio.
-const mio = mw => mw == null ? null : mw >= 1000 ? mw / 1e6 : mw;
+// 999 Mio. steht bei Spielern, die die Bundesliga verlassen haben: kein echter Preis
+const mio = mw => mw == null || mw >= 9e8 ? null : mw >= 1000 ? mw / 1e6 : mw;
 const mioText = m => m == null ? "–" : m.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + " Mio.";
 const proMio = (pkt, m) => pkt == null || !m ? "–" : (pkt / m).toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const POS_LANG = { GOALKEEPER: "Torwart", DEFENDER: "Abwehr", MIDFIELDER: "Mittelfeld", FORWARD: "Sturm" };
@@ -716,7 +717,7 @@ function fussballerKarte(d, id, runde, stPunkte) {
   const ref = d.referenz_spieltag, akt = d.aktueller_spieltag;
   const kit = window.TRIKOT ? TRIKOT.svg(f.verein, f.pos === "GOALKEEPER", 54) : "";
   const zeile = (titel, pkt, leer) => `<tr><td>${titel}</td><td class="zahl"><b>${leer ? "–" : zahl(pkt)}</b></td><td class="zahl">${leer ? "–" : proMio(pkt, m)}</td></tr>`;
-  return `<div class="fb-kopf">${kit}<div><div class="fb-name">${esc(f.name)}</div><div class="hinweis">${esc(f.verein)}${f.pos ? " · " + (POS_LANG[f.pos] || f.pos) : ""}</div></div></div>
+  return `<div class="fb-kopf">${kit}<div><div class="fb-name">${esc(f.name)}</div><div class="hinweis">${esc(f.verein && f.verein !== "null" ? f.verein : "nicht mehr in der Bundesliga")}${f.pos && f.pos !== "UNKNOWN" ? " · " + (POS_LANG[f.pos] || f.pos) : ""}</div></div></div>
     <div class="fb-preis">Preis <b>${mioText(m)}</b>${stPunkte !== "" && stPunkte != null ? ` · ST${runde}: <b>${zahl(stPunkte)}</b> Punkte` : ""}</div>
     <table class="fb-tab"><thead><tr><th></th><th>Punkte</th><th>Pkt/Mio</th></tr></thead><tbody>
       ${zeile(`Hinrunde <span class="klein">ST1–${ref}</span>`, f.hin, f.hin == null)}
