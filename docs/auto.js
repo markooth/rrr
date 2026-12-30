@@ -87,8 +87,13 @@ const AUTO = (() => {
     davor: (lack, ink) => `<rect x="32" y="-13.5" width="54" height="6" rx="2.5" fill="${lack}" stroke="${ink}" stroke-width="1.5"/>`,
     kotfluegel: (lack, ink) => `<path d="M14 25 A29 29 0 0 1 67 27" fill="none" stroke="${ink}" stroke-width="7"/><path d="M14.5 24.5 A29 29 0 0 1 66.5 26.5" fill="none" stroke="${lack}" stroke-width="4"/>`,
   };
+  // Bulli mit großem Dachflügel über dem Heck (moorhead)
+  const BULLI_FLUEGEL = { ...BULLI, fluegel: "M-18 -24 L34 -23 L33 -17 L-15 -18 Z M-18 -26 L-16 -15 M34 -25 L33 -15", pfosten: "M5 -9 L3 -18 M24 -9 L23 -17", oben: -28 };
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
+    // moorhead: VW Bulli T1 hellblau/weiß mit Dachflügel. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
+    // Variante 0 = "klassik", Lack #212529, Akzente #74c0fc/#1c7ed6, Muster "schraeg", Flügel #74c0fc
+    "5f48cf954b9b885cbed9748a": { formName: "bulli", f: BULLI_FLUEGEL, lack: "#ffffff", a1: "#74c0fc", a2: "#ffffff", felge: "#f1f3f5", mitFluegel: true, fluegelFarbe: "#74c0fc", mitLicht: true },
     "65db47f2219ff333ea1bf1cb": { formName: "bulli", f: BULLI, lack: "#fffdf7", a1: "#8a1220", a2: "#e9ecef", felge: "#f1f3f5" }, // Frau J
   };
 
@@ -200,11 +205,13 @@ const AUTO = (() => {
 
   /* Eigenständiges SVG, z. B. für die Spielerseite */
   function bild(id, opt = {}) {
-    return `<svg class="auto-bild" viewBox="-30 -16 200 84" role="img" aria-label="Rallyeauto von ${esc(opt.name)}"><defs>${DEFS}</defs>${svg(id, opt)}</svg>`;
+    const oben = merkmale(id, opt.variante || 0).f.oben ?? -16;
+    return `<svg class="auto-bild" viewBox="-30 ${oben} 200 ${84 - 16 - oben}" role="img" aria-label="Rallyeauto von ${esc(opt.name)}"><defs>${DEFS}</defs>${svg(id, opt)}</svg>`;
   }
   /* Winzige Version ohne Namen, z. B. für Tabellen */
   function mini(id, variante = 0) {
-    return `<svg class="auto-mini" viewBox="-8 -14 174 82" aria-hidden="true">${svg(id, { variante })}</svg>`;
+    const oben = merkmale(id, variante || 0).f.oben ?? -14;
+    return `<svg class="auto-mini" viewBox="-8 ${Math.min(oben, -14)} 174 ${82 - 14 - Math.min(oben, -14)}" aria-hidden="true">${svg(id, { variante })}</svg>`;
   }
   return { svg, bild, mini, DEFS, merkmale, verteile, naechste };
 })();
