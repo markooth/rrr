@@ -104,6 +104,7 @@
   "5f48dcdc4b9b885cbede0daf": 0,
   "5f56944053d14e2f2914300d": 0,
   "5f49024e4b9b885cbedf5c1e": 0,
+  "5f4c128670b6525d01a2f0be": 0,
   "5f48dbe34b9b885cbedd88a7": 0,
   "5f48d34d4b9b885cbed9dd9a": 0,
   "5f48cf6907fda652fc3f58d2": 0,
@@ -139,7 +140,7 @@
    "jahr": "2021",
    "raq": 17.5699,
    "platz": 1,
-   "feld": 71,
+   "feld": 72,
    "start": 1634,
    "ende": 93,
    "punkte": 2363,
@@ -151,7 +152,7 @@
    "jahr": "2021",
    "raq": 14.7542,
    "platz": 2,
-   "feld": 71,
+   "feld": 72,
    "start": 12305,
    "ende": 834,
    "punkte": 2234,
@@ -163,7 +164,7 @@
    "jahr": "2021",
    "raq": 12.4405,
    "platz": 3,
-   "feld": 71,
+   "feld": 72,
    "start": 16210,
    "ende": 1303,
    "punkte": 2204,
@@ -379,7 +380,7 @@
    "jahr": "2025",
    "raq": 14.027,
    "platz": 1,
-   "feld": 78,
+   "feld": 79,
    "start": 5190,
    "ende": 370,
    "punkte": 2458,
@@ -391,7 +392,7 @@
    "jahr": "2025",
    "raq": 11.3519,
    "platz": 2,
-   "feld": 78,
+   "feld": 79,
    "start": 42967,
    "ende": 3785,
    "punkte": 2272,
@@ -403,7 +404,7 @@
    "jahr": "2025",
    "raq": 11.1349,
    "platz": 3,
-   "feld": 78,
+   "feld": 79,
    "start": 2394,
    "ende": 215,
    "punkte": 2487,
@@ -415,7 +416,7 @@
    "jahr": "2025",
    "raq": 10.8385,
    "platz": 4,
-   "feld": 78,
+   "feld": 79,
    "start": 5571,
    "ende": 514,
    "punkte": 2435,
@@ -429,7 +430,7 @@
    "jahr": "2020",
    "raq": 4.4912,
    "platz": 1,
-   "feld": 71,
+   "feld": 72,
    "start": 42608,
    "ende": 9487,
    "punkte": 1348
@@ -440,7 +441,7 @@
    "jahr": "2020",
    "raq": 3.6139,
    "platz": 2,
-   "feld": 71,
+   "feld": 72,
    "start": 18196,
    "ende": 5035,
    "punkte": 1400
@@ -451,7 +452,7 @@
    "jahr": "2020",
    "raq": 3.3806,
    "platz": 3,
-   "feld": 71,
+   "feld": 72,
    "start": 4050,
    "ende": 1198,
    "punkte": 1492
@@ -462,7 +463,7 @@
    "jahr": "2020",
    "raq": 2.4452,
    "platz": 4,
-   "feld": 71,
+   "feld": 72,
    "start": 18933,
    "ende": 7743,
    "punkte": 1366
@@ -473,7 +474,7 @@
    "jahr": "2020",
    "raq": 2.4246,
    "platz": 5,
-   "feld": 71,
+   "feld": 72,
    "start": 2604,
    "ende": 1074,
    "punkte": 1497
@@ -484,7 +485,7 @@
    "jahr": "2020",
    "raq": 2.205,
    "platz": 6,
-   "feld": 71,
+   "feld": 72,
    "start": 32912,
    "ende": 14926,
    "punkte": 1305
@@ -495,7 +496,7 @@
    "jahr": "2020",
    "raq": 2.1599,
    "platz": 7,
-   "feld": 71,
+   "feld": 72,
    "start": 88875,
    "ende": 41147,
    "punkte": 1167
@@ -506,7 +507,7 @@
    "jahr": "2020",
    "raq": 2.1316,
    "platz": 8,
-   "feld": 71,
+   "feld": 72,
    "start": 1377,
    "ende": 646,
    "punkte": 1523
@@ -517,7 +518,7 @@
    "jahr": "2020",
    "raq": 2.0601,
    "platz": 9,
-   "feld": 71,
+   "feld": 72,
    "start": 4487,
    "ende": 2178,
    "punkte": 1457
@@ -528,7 +529,7 @@
    "jahr": "2020",
    "raq": 1.9886,
    "platz": 10,
-   "feld": 71,
+   "feld": 72,
    "start": 81323,
    "ende": 40894,
    "punkte": 1168
@@ -539,7 +540,7 @@
    "jahr": "2020",
    "raq": 1.9772,
    "platz": 11,
-   "feld": 71,
+   "feld": 72,
    "start": 103622,
    "ende": 52409,
    "punkte": 1118
@@ -550,7 +551,7 @@
    "jahr": "2020",
    "raq": 1.9766,
    "platz": 12,
-   "feld": 71,
+   "feld": 72,
    "start": 45686,
    "ende": 23113,
    "punkte": 1254
@@ -561,7 +562,7 @@
    "jahr": "2020",
    "raq": 1.8326,
    "platz": 13,
-   "feld": 71,
+   "feld": 72,
    "start": 26285,
    "ende": 14343,
    "punkte": 1309
@@ -572,7 +573,7 @@
    "jahr": "2020",
    "raq": 1.7889,
    "platz": 14,
-   "feld": 71,
+   "feld": 72,
    "start": 46067,
    "ende": 25751,
    "punkte": 1240
@@ -583,7 +584,7 @@
    "jahr": "2020",
    "raq": 1.783,
    "platz": 15,
-   "feld": 71,
+   "feld": 72,
    "start": 7059,
    "ende": 3959,
    "punkte": 1418
@@ -594,7 +595,7 @@
    "jahr": "2020",
    "raq": 1.7631,
    "platz": 16,
-   "feld": 71,
+   "feld": 72,
    "start": 46067,
    "ende": 26129,
    "punkte": 1238
@@ -605,7 +606,7 @@
    "jahr": "2020",
    "raq": 1.6267,
    "platz": 17,
-   "feld": 71,
+   "feld": 72,
    "start": 37599,
    "ende": 23113,
    "punkte": 1254
@@ -616,7 +617,7 @@
    "jahr": "2020",
    "raq": 1.58,
    "platz": 18,
-   "feld": 71,
+   "feld": 72,
    "start": 64242,
    "ende": 40659,
    "punkte": 1169
@@ -627,7 +628,7 @@
    "jahr": "2020",
    "raq": 1.5052,
    "platz": 19,
-   "feld": 71,
+   "feld": 72,
    "start": 80917,
    "ende": 53760,
    "punkte": 1112
@@ -638,7 +639,7 @@
    "jahr": "2020",
    "raq": 1.5004,
    "platz": 20,
-   "feld": 71,
+   "feld": 72,
    "start": 96037,
    "ende": 64006,
    "punkte": 1069
@@ -649,7 +650,7 @@
    "jahr": "2020",
    "raq": 1.4274,
    "platz": 21,
-   "feld": 71,
+   "feld": 72,
    "start": 14725,
    "ende": 10316,
    "punkte": 1340
@@ -660,7 +661,7 @@
    "jahr": "2020",
    "raq": 1.3903,
    "platz": 22,
-   "feld": 71,
+   "feld": 72,
    "start": 4773,
    "ende": 3433,
    "punkte": 1428
@@ -671,7 +672,7 @@
    "jahr": "2020",
    "raq": 1.3525,
    "platz": 23,
-   "feld": 71,
+   "feld": 72,
    "start": 25657,
    "ende": 18970,
    "punkte": 1278
@@ -682,7 +683,7 @@
    "jahr": "2020",
    "raq": 1.3521,
    "platz": 24,
-   "feld": 71,
+   "feld": 72,
    "start": 93031,
    "ende": 68806,
    "punkte": 1048
@@ -693,7 +694,7 @@
    "jahr": "2020",
    "raq": 1.2959,
    "platz": 25,
-   "feld": 71,
+   "feld": 72,
    "start": 50100,
    "ende": 38659,
    "punkte": 1178
@@ -704,7 +705,7 @@
    "jahr": "2020",
    "raq": 1.2933,
    "platz": 26,
-   "feld": 71,
+   "feld": 72,
    "start": 19698,
    "ende": 15231,
    "punkte": 1303
@@ -715,18 +716,29 @@
    "jahr": "2020",
    "raq": 1.2778,
    "platz": 27,
-   "feld": 71,
+   "feld": 72,
    "start": 94687,
    "ende": 74099,
    "punkte": 1024
+  },
+  {
+   "id": "5f4c128670b6525d01a2f0be",
+   "saison": "2020/21",
+   "jahr": "2020",
+   "raq": 1.2376,
+   "platz": 28,
+   "feld": 72,
+   "start": 22693,
+   "ende": 18337,
+   "punkte": 1282
   },
   {
    "id": "5f48dbdc4b9b885cbedd84ea",
    "saison": "2020/21",
    "jahr": "2020",
    "raq": 1.2197,
-   "platz": 28,
-   "feld": 71,
+   "platz": 29,
+   "feld": 72,
    "start": 12896,
    "ende": 10573,
    "punkte": 1338
@@ -736,8 +748,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": 1.21,
-   "platz": 29,
-   "feld": 71,
+   "platz": 30,
+   "feld": 72,
    "start": 13465,
    "ende": 11128,
    "punkte": 1333
@@ -747,8 +759,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": 1.1677,
-   "platz": 30,
-   "feld": 71,
+   "platz": 31,
+   "feld": 72,
    "start": 46448,
    "ende": 39777,
    "punkte": 1173
@@ -758,8 +770,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": 1.1588,
-   "platz": 31,
-   "feld": 71,
+   "platz": 32,
+   "feld": 72,
    "start": 788,
    "ende": 680,
    "punkte": 1520
@@ -769,8 +781,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": 1.1572,
-   "platz": 32,
-   "feld": 71,
+   "platz": 33,
+   "feld": 72,
    "start": 122351,
    "ende": 105730,
    "punkte": 846
@@ -780,8 +792,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": 1.1554,
-   "platz": 33,
-   "feld": 71,
+   "platz": 34,
+   "feld": 72,
    "start": 10833,
    "ende": 9376,
    "punkte": 1349
@@ -791,8 +803,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": 1.1414,
-   "platz": 34,
-   "feld": 71,
+   "platz": 35,
+   "feld": 72,
    "start": 25965,
    "ende": 22749,
    "punkte": 1256
@@ -802,8 +814,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": 1.1304,
-   "platz": 35,
-   "feld": 71,
+   "platz": 36,
+   "feld": 72,
    "start": 114322,
    "ende": 101131,
    "punkte": 879
@@ -813,8 +825,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": 1.11,
-   "platz": 36,
-   "feld": 71,
+   "platz": 37,
+   "feld": 72,
    "start": 50891,
    "ende": 45848,
    "punkte": 1146
@@ -824,8 +836,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": 1.0551,
-   "platz": 37,
-   "feld": 71,
+   "platz": 38,
+   "feld": 72,
    "start": 21547,
    "ende": 20422,
    "punkte": 1269
@@ -835,8 +847,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": 1.0119,
-   "platz": 38,
-   "feld": 71,
+   "platz": 39,
+   "feld": 72,
    "start": 103364,
    "ende": 102153,
    "punkte": 872
@@ -846,8 +858,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -1.0461,
-   "platz": 39,
-   "feld": 71,
+   "platz": 40,
+   "feld": 72,
    "start": 81693,
    "ende": 85455,
    "punkte": 970
@@ -857,8 +869,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -1.0663,
-   "platz": 40,
-   "feld": 71,
+   "platz": 41,
+   "feld": 72,
    "start": 10017,
    "ende": 10681,
    "punkte": 1337
@@ -868,8 +880,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -1.0734,
-   "platz": 41,
-   "feld": 71,
+   "platz": 42,
+   "feld": 72,
    "start": 84761,
    "ende": 90982,
    "punkte": 941
@@ -879,8 +891,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -1.0798,
-   "platz": 42,
-   "feld": 71,
+   "platz": 43,
+   "feld": 72,
    "start": 96350,
    "ende": 104036,
    "punkte": 859
@@ -890,8 +902,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -1.0858,
-   "platz": 43,
-   "feld": 71,
+   "platz": 44,
+   "feld": 72,
    "start": 15170,
    "ende": 16472,
    "punkte": 1294
@@ -901,8 +913,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -1.1163,
-   "platz": 44,
-   "feld": 71,
+   "platz": 45,
+   "feld": 72,
    "start": 33270,
    "ende": 37138,
    "punkte": 1185
@@ -912,8 +924,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -1.236,
-   "platz": 45,
-   "feld": 71,
+   "platz": 46,
+   "feld": 72,
    "start": 92001,
    "ende": 113713,
    "punkte": 774
@@ -923,8 +935,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -1.2722,
-   "platz": 46,
-   "feld": 71,
+   "platz": 47,
+   "feld": 72,
    "start": 55485,
    "ende": 70586,
    "punkte": 1040
@@ -934,8 +946,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -1.3286,
-   "platz": 47,
-   "feld": 71,
+   "platz": 48,
+   "feld": 72,
    "start": 39446,
    "ende": 52409,
    "punkte": 1118
@@ -945,8 +957,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -1.3337,
-   "platz": 48,
-   "feld": 71,
+   "platz": 49,
+   "feld": 72,
    "start": 28182,
    "ende": 37585,
    "punkte": 1183
@@ -956,8 +968,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -1.3802,
-   "platz": 49,
-   "feld": 71,
+   "platz": 50,
+   "feld": 72,
    "start": 22978,
    "ende": 31714,
    "punkte": 1210
@@ -967,8 +979,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -1.4066,
-   "platz": 50,
-   "feld": 71,
+   "platz": 51,
+   "feld": 72,
    "start": 7831,
    "ende": 11015,
    "punkte": 1334
@@ -978,8 +990,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -1.4397,
-   "platz": 51,
-   "feld": 71,
+   "platz": 52,
+   "feld": 72,
    "start": 31846,
    "ende": 45848,
    "punkte": 1146
@@ -989,8 +1001,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -1.5131,
-   "platz": 52,
-   "feld": 71,
+   "platz": 53,
+   "feld": 72,
    "start": 1105,
    "ende": 1672,
    "punkte": 1473
@@ -1000,8 +1012,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -1.514,
-   "platz": 53,
-   "feld": 71,
+   "platz": 54,
+   "feld": 72,
    "start": 7195,
    "ende": 10893,
    "punkte": 1335
@@ -1011,8 +1023,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -1.6173,
-   "platz": 54,
-   "feld": 71,
+   "platz": 55,
+   "feld": 72,
    "start": 4050,
    "ende": 6550,
    "punkte": 1380
@@ -1022,8 +1034,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -1.6612,
-   "platz": 55,
-   "feld": 71,
+   "platz": 56,
+   "feld": 72,
    "start": 2311,
    "ende": 3839,
    "punkte": 1420
@@ -1033,8 +1045,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -1.6683,
-   "platz": 56,
-   "feld": 71,
+   "platz": 57,
+   "feld": 72,
    "start": 5991,
    "ende": 9995,
    "punkte": 1343
@@ -1044,8 +1056,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -1.7605,
-   "platz": 57,
-   "feld": 71,
+   "platz": 58,
+   "feld": 72,
    "start": 15815,
    "ende": 27842,
    "punkte": 1229
@@ -1055,8 +1067,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -1.8704,
-   "platz": 58,
-   "feld": 71,
+   "platz": 59,
+   "feld": 72,
    "start": 872,
    "ende": 1631,
    "punkte": 1474
@@ -1066,8 +1078,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -1.9119,
-   "platz": 59,
-   "feld": 71,
+   "platz": 60,
+   "feld": 72,
    "start": 4050,
    "ende": 7743,
    "punkte": 1366
@@ -1077,8 +1089,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -1.9381,
-   "platz": 60,
-   "feld": 71,
+   "platz": 61,
+   "feld": 72,
    "start": 9127,
    "ende": 17689,
    "punkte": 1286
@@ -1088,8 +1100,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -2.1754,
-   "platz": 61,
-   "feld": 71,
+   "platz": 62,
+   "feld": 72,
    "start": 7059,
    "ende": 15356,
    "punkte": 1302
@@ -1099,8 +1111,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -2.1929,
-   "platz": 62,
-   "feld": 71,
+   "platz": 63,
+   "feld": 72,
    "start": 7059,
    "ende": 15480,
    "punkte": 1301
@@ -1110,8 +1122,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -2.2012,
-   "platz": 63,
-   "feld": 71,
+   "platz": 64,
+   "feld": 72,
    "start": 1670,
    "ende": 3676,
    "punkte": 1423
@@ -1121,8 +1133,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -2.2604,
-   "platz": 64,
-   "feld": 71,
+   "platz": 65,
+   "feld": 72,
    "start": 530,
    "ende": 1198,
    "punkte": 1492
@@ -1132,8 +1144,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -2.2728,
-   "platz": 65,
-   "feld": 71,
+   "platz": 66,
+   "feld": 72,
    "start": 9694,
    "ende": 22033,
    "punkte": 1260
@@ -1143,8 +1155,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -2.3852,
-   "platz": 66,
-   "feld": 71,
+   "platz": 67,
+   "feld": 72,
    "start": 2370,
    "ende": 5653,
    "punkte": 1391
@@ -1154,8 +1166,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -2.4042,
-   "platz": 67,
-   "feld": 71,
+   "platz": 68,
+   "feld": 72,
    "start": 3978,
    "ende": 9564,
    "punkte": 1347
@@ -1165,8 +1177,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -2.4583,
-   "platz": 68,
-   "feld": 71,
+   "platz": 69,
+   "feld": 72,
    "start": 3814,
    "ende": 9376,
    "punkte": 1349
@@ -1176,8 +1188,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -2.5693,
-   "platz": 69,
-   "feld": 71,
+   "platz": 70,
+   "feld": 72,
    "start": 21285,
    "ende": 54688,
    "punkte": 1108
@@ -1187,8 +1199,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -2.9025,
-   "platz": 70,
-   "feld": 71,
+   "platz": 71,
+   "feld": 72,
    "start": 2604,
    "ende": 7558,
    "punkte": 1368
@@ -1198,8 +1210,8 @@
    "saison": "2020/21",
    "jahr": "2020",
    "raq": -6.1379,
-   "platz": 71,
-   "feld": 71,
+   "platz": 72,
+   "feld": 72,
    "start": 921,
    "ende": 5653,
    "punkte": 1391
@@ -1210,7 +1222,7 @@
    "jahr": "2021",
    "raq": 17.5699,
    "platz": 1,
-   "feld": 71,
+   "feld": 72,
    "start": 1634,
    "ende": 93,
    "punkte": 2363
@@ -1221,7 +1233,7 @@
    "jahr": "2021",
    "raq": 14.7542,
    "platz": 2,
-   "feld": 71,
+   "feld": 72,
    "start": 12305,
    "ende": 834,
    "punkte": 2234
@@ -1232,7 +1244,7 @@
    "jahr": "2021",
    "raq": 12.4405,
    "platz": 3,
-   "feld": 71,
+   "feld": 72,
    "start": 16210,
    "ende": 1303,
    "punkte": 2204
@@ -1243,7 +1255,7 @@
    "jahr": "2021",
    "raq": 8.057,
    "platz": 4,
-   "feld": 71,
+   "feld": 72,
    "start": 1555,
    "ende": 193,
    "punkte": 2324
@@ -1254,7 +1266,7 @@
    "jahr": "2021",
    "raq": 4.0693,
    "platz": 5,
-   "feld": 71,
+   "feld": 72,
    "start": 10100,
    "ende": 2482,
    "punkte": 2153
@@ -1265,7 +1277,7 @@
    "jahr": "2021",
    "raq": 3.971,
    "platz": 6,
-   "feld": 71,
+   "feld": 72,
    "start": 548,
    "ende": 138,
    "punkte": 2341
@@ -1276,7 +1288,7 @@
    "jahr": "2021",
    "raq": 3.4678,
    "platz": 7,
-   "feld": 71,
+   "feld": 72,
    "start": 2639,
    "ende": 761,
    "punkte": 2240
@@ -1287,7 +1299,7 @@
    "jahr": "2021",
    "raq": 3.2598,
    "platz": 8,
-   "feld": 71,
+   "feld": 72,
    "start": 1493,
    "ende": 458,
    "punkte": 2272
@@ -1298,7 +1310,7 @@
    "jahr": "2021",
    "raq": 3.0052,
    "platz": 9,
-   "feld": 71,
+   "feld": 72,
    "start": 36108,
    "ende": 12015,
    "punkte": 1988
@@ -1309,7 +1321,7 @@
    "jahr": "2021",
    "raq": 2.9555,
    "platz": 10,
-   "feld": 71,
+   "feld": 72,
    "start": 8908,
    "ende": 3014,
    "punkte": 2137
@@ -1320,7 +1332,7 @@
    "jahr": "2021",
    "raq": 2.663,
    "platz": 11,
-   "feld": 71,
+   "feld": 72,
    "start": 16428,
    "ende": 6169,
    "punkte": 2066
@@ -1331,7 +1343,7 @@
    "jahr": "2021",
    "raq": 2.6013,
    "platz": 12,
-   "feld": 71,
+   "feld": 72,
    "start": 43813,
    "ende": 16843,
    "punkte": 1941
@@ -1342,7 +1354,7 @@
    "jahr": "2021",
    "raq": 2.5718,
    "platz": 13,
-   "feld": 71,
+   "feld": 72,
    "start": 32147,
    "ende": 12500,
    "punkte": 1983
@@ -1353,7 +1365,7 @@
    "jahr": "2021",
    "raq": 2.5162,
    "platz": 14,
-   "feld": 71,
+   "feld": 72,
    "start": 1555,
    "ende": 618,
    "punkte": 2253
@@ -1364,7 +1376,7 @@
    "jahr": "2021",
    "raq": 2.5082,
    "platz": 15,
-   "feld": 71,
+   "feld": 72,
    "start": 73916,
    "ende": 29470,
    "punkte": 1845
@@ -1375,7 +1387,7 @@
    "jahr": "2021",
    "raq": 2.4992,
    "platz": 16,
-   "feld": 71,
+   "feld": 72,
    "start": 10714,
    "ende": 4287,
    "punkte": 2103
@@ -1386,7 +1398,7 @@
    "jahr": "2021",
    "raq": 2.3691,
    "platz": 17,
-   "feld": 71,
+   "feld": 72,
    "start": 28041,
    "ende": 11836,
    "punkte": 1990
@@ -1397,7 +1409,7 @@
    "jahr": "2021",
    "raq": 2.3077,
    "platz": 18,
-   "feld": 71,
+   "feld": 72,
    "start": 300,
    "ende": 130,
    "punkte": 2343
@@ -1408,7 +1420,7 @@
    "jahr": "2021",
    "raq": 2.2408,
    "platz": 19,
-   "feld": 71,
+   "feld": 72,
    "start": 22941,
    "ende": 10238,
    "punkte": 2008
@@ -1419,7 +1431,7 @@
    "jahr": "2021",
    "raq": 2.1725,
    "platz": 20,
-   "feld": 71,
+   "feld": 72,
    "start": 85094,
    "ende": 39169,
    "punkte": 1782
@@ -1430,7 +1442,7 @@
    "jahr": "2021",
    "raq": 2.1158,
    "platz": 21,
-   "feld": 71,
+   "feld": 72,
    "start": 60185,
    "ende": 28446,
    "punkte": 1852
@@ -1441,7 +1453,7 @@
    "jahr": "2021",
    "raq": 1.9866,
    "platz": 22,
-   "feld": 71,
+   "feld": 72,
    "start": 12138,
    "ende": 6110,
    "punkte": 2067
@@ -1452,7 +1464,7 @@
    "jahr": "2021",
    "raq": 1.9684,
    "platz": 23,
-   "feld": 71,
+   "feld": 72,
    "start": 15007,
    "ende": 7624,
    "punkte": 2043
@@ -1463,7 +1475,7 @@
    "jahr": "2021",
    "raq": 1.8561,
    "platz": 24,
-   "feld": 71,
+   "feld": 72,
    "start": 39436,
    "ende": 21247,
    "punkte": 1904
@@ -1474,7 +1486,7 @@
    "jahr": "2021",
    "raq": 1.7538,
    "platz": 25,
-   "feld": 71,
+   "feld": 72,
    "start": 51423,
    "ende": 29321,
    "punkte": 1846
@@ -1485,7 +1497,7 @@
    "jahr": "2021",
    "raq": 1.734,
    "platz": 26,
-   "feld": 71,
+   "feld": 72,
    "start": 67919,
    "ende": 39169,
    "punkte": 1782
@@ -1496,7 +1508,7 @@
    "jahr": "2021",
    "raq": 1.7089,
    "platz": 27,
-   "feld": 71,
+   "feld": 72,
    "start": 135,
    "ende": 79,
    "punkte": 2373
@@ -1507,7 +1519,7 @@
    "jahr": "2021",
    "raq": 1.4802,
    "platz": 28,
-   "feld": 71,
+   "feld": 72,
    "start": 6658,
    "ende": 4498,
    "punkte": 2098
@@ -1518,7 +1530,7 @@
    "jahr": "2021",
    "raq": 1.4665,
    "platz": 29,
-   "feld": 71,
+   "feld": 72,
    "start": 66569,
    "ende": 45392,
    "punkte": 1744
@@ -1529,7 +1541,7 @@
    "jahr": "2021",
    "raq": 1.4539,
    "platz": 30,
-   "feld": 71,
+   "feld": 72,
    "start": 55985,
    "ende": 38508,
    "punkte": 1786
@@ -1540,7 +1552,7 @@
    "jahr": "2021",
    "raq": 1.4456,
    "platz": 31,
-   "feld": 71,
+   "feld": 72,
    "start": 3744,
    "ende": 2590,
    "punkte": 2150
@@ -1551,7 +1563,7 @@
    "jahr": "2021",
    "raq": 1.373,
    "platz": 32,
-   "feld": 71,
+   "feld": 72,
    "start": 25882,
    "ende": 18851,
    "punkte": 1924
@@ -1562,7 +1574,7 @@
    "jahr": "2021",
    "raq": 1.3493,
    "platz": 33,
-   "feld": 71,
+   "feld": 72,
    "start": 42807,
    "ende": 31726,
    "punkte": 1830
@@ -1573,7 +1585,7 @@
    "jahr": "2021",
    "raq": 1.3371,
    "platz": 34,
-   "feld": 71,
+   "feld": 72,
    "start": 92526,
    "ende": 69201,
    "punkte": 1599
@@ -1584,7 +1596,7 @@
    "jahr": "2021",
    "raq": 1.3215,
    "platz": 35,
-   "feld": 71,
+   "feld": 72,
    "start": 100658,
    "ende": 76168,
    "punkte": 1552
@@ -1595,7 +1607,7 @@
    "jahr": "2021",
    "raq": 1.2937,
    "platz": 36,
-   "feld": 71,
+   "feld": 72,
    "start": 52120,
    "ende": 40288,
    "punkte": 1775
@@ -1606,7 +1618,7 @@
    "jahr": "2021",
    "raq": 1.2881,
    "platz": 37,
-   "feld": 71,
+   "feld": 72,
    "start": 108399,
    "ende": 84157,
    "punkte": 1495
@@ -1617,7 +1629,7 @@
    "jahr": "2021",
    "raq": 1.288,
    "platz": 38,
-   "feld": 71,
+   "feld": 72,
    "start": 77247,
    "ende": 59973,
    "punkte": 1656
@@ -1628,7 +1640,7 @@
    "jahr": "2021",
    "raq": 1.2252,
    "platz": 39,
-   "feld": 71,
+   "feld": 72,
    "start": 37708,
    "ende": 30776,
    "punkte": 1836
@@ -1639,7 +1651,7 @@
    "jahr": "2021",
    "raq": 1.1775,
    "platz": 40,
-   "feld": 71,
+   "feld": 72,
    "start": 63812,
    "ende": 54195,
    "punkte": 1691
@@ -1650,7 +1662,7 @@
    "jahr": "2021",
    "raq": 1.1613,
    "platz": 41,
-   "feld": 71,
+   "feld": 72,
    "start": 5478,
    "ende": 4717,
    "punkte": 2093
@@ -1661,7 +1673,7 @@
    "jahr": "2021",
    "raq": 1.1503,
    "platz": 42,
-   "feld": 71,
+   "feld": 72,
    "start": 31860,
    "ende": 27698,
    "punkte": 1857
@@ -1672,7 +1684,7 @@
    "jahr": "2021",
    "raq": 1.1482,
    "platz": 43,
-   "feld": 71,
+   "feld": 72,
    "start": 6336,
    "ende": 5518,
    "punkte": 2078
@@ -1683,7 +1695,7 @@
    "jahr": "2021",
    "raq": 1.1126,
    "platz": 44,
-   "feld": 71,
+   "feld": 72,
    "start": 56345,
    "ende": 50643,
    "punkte": 1712
@@ -1694,7 +1706,7 @@
    "jahr": "2021",
    "raq": 1.0946,
    "platz": 45,
-   "feld": 71,
+   "feld": 72,
    "start": 36431,
    "ende": 33282,
    "punkte": 1820
@@ -1705,7 +1717,7 @@
    "jahr": "2021",
    "raq": 1.065,
    "platz": 46,
-   "feld": 71,
+   "feld": 72,
    "start": 12796,
    "ende": 12015,
    "punkte": 1988
@@ -1716,7 +1728,7 @@
    "jahr": "2021",
    "raq": 1.0619,
    "platz": 47,
-   "feld": 71,
+   "feld": 72,
    "start": 1167,
    "ende": 1099,
    "punkte": 2215
@@ -1727,7 +1739,7 @@
    "jahr": "2021",
    "raq": 1.026,
    "platz": 48,
-   "feld": 71,
+   "feld": 72,
    "start": 105836,
    "ende": 103154,
    "punkte": 1325
@@ -1738,7 +1750,7 @@
    "jahr": "2021",
    "raq": -1.0176,
    "platz": 49,
-   "feld": 71,
+   "feld": 72,
    "start": 65181,
    "ende": 66331,
    "punkte": 1617
@@ -1749,7 +1761,7 @@
    "jahr": "2021",
    "raq": -1.0533,
    "platz": 50,
-   "feld": 71,
+   "feld": 72,
    "start": 525,
    "ende": 553,
    "punkte": 2260
@@ -1760,7 +1772,7 @@
    "jahr": "2021",
    "raq": -1.0536,
    "platz": 51,
-   "feld": 71,
+   "feld": 72,
    "start": 35790,
    "ende": 37707,
    "punkte": 1791
@@ -1771,7 +1783,7 @@
    "jahr": "2021",
    "raq": -1.1252,
    "platz": 52,
-   "feld": 71,
+   "feld": 72,
    "start": 32147,
    "ende": 36173,
    "punkte": 1801
@@ -1782,7 +1794,7 @@
    "jahr": "2021",
    "raq": -1.1308,
    "platz": 53,
-   "feld": 71,
+   "feld": 72,
    "start": 18789,
    "ende": 21247,
    "punkte": 1904
@@ -1793,7 +1805,7 @@
    "jahr": "2021",
    "raq": -1.1439,
    "platz": 54,
-   "feld": 71,
+   "feld": 72,
    "start": 4956,
    "ende": 5669,
    "punkte": 2075
@@ -1804,7 +1816,7 @@
    "jahr": "2021",
    "raq": -1.2128,
    "platz": 55,
-   "feld": 71,
+   "feld": 72,
    "start": 17519,
    "ende": 21247,
    "punkte": 1904
@@ -1815,7 +1827,7 @@
    "jahr": "2021",
    "raq": -1.2152,
    "platz": 56,
-   "feld": 71,
+   "feld": 72,
    "start": 3666,
    "ende": 4455,
    "punkte": 2099
@@ -1826,7 +1838,7 @@
    "jahr": "2021",
    "raq": -1.2168,
    "platz": 57,
-   "feld": 71,
+   "feld": 72,
    "start": 2445,
    "ende": 2975,
    "punkte": 2138
@@ -1837,7 +1849,7 @@
    "jahr": "2021",
    "raq": -1.4304,
    "platz": 58,
-   "feld": 71,
+   "feld": 72,
    "start": 7937,
    "ende": 11353,
    "punkte": 1995
@@ -1848,18 +1860,29 @@
    "jahr": "2021",
    "raq": -1.5174,
    "platz": 59,
-   "feld": 71,
+   "feld": 72,
    "start": 24541,
    "ende": 37239,
    "punkte": 1794
+  },
+  {
+   "id": "5f4c128670b6525d01a2f0be",
+   "saison": "2021/22",
+   "jahr": "2021",
+   "raq": -1.5412,
+   "platz": 60,
+   "feld": 72,
+   "start": 12305,
+   "ende": 18964,
+   "punkte": 1923
   },
   {
    "id": "5f48d7cf4b9b885cbedbd9ca",
    "saison": "2021/22",
    "jahr": "2021",
    "raq": -1.5594,
-   "platz": 60,
-   "feld": 71,
+   "platz": 61,
+   "feld": 72,
    "start": 31571,
    "ende": 49232,
    "punkte": 1721
@@ -1869,8 +1892,8 @@
    "saison": "2021/22",
    "jahr": "2021",
    "raq": -1.5716,
-   "platz": 61,
-   "feld": 71,
+   "platz": 62,
+   "feld": 72,
    "start": 11330,
    "ende": 17806,
    "punkte": 1933
@@ -1880,8 +1903,8 @@
    "saison": "2021/22",
    "jahr": "2021",
    "raq": -1.7063,
-   "platz": 62,
-   "feld": 71,
+   "platz": 63,
+   "feld": 72,
    "start": 9046,
    "ende": 15435,
    "punkte": 1954
@@ -1891,8 +1914,8 @@
    "saison": "2021/22",
    "jahr": "2021",
    "raq": -1.7232,
-   "platz": 63,
-   "feld": 71,
+   "platz": 64,
+   "feld": 72,
    "start": 4956,
    "ende": 8540,
    "punkte": 2030
@@ -1902,8 +1925,8 @@
    "saison": "2021/22",
    "jahr": "2021",
    "raq": -1.7805,
-   "platz": 64,
-   "feld": 71,
+   "platz": 65,
+   "feld": 72,
    "start": 9339,
    "ende": 16628,
    "punkte": 1943
@@ -1913,8 +1936,8 @@
    "saison": "2021/22",
    "jahr": "2021",
    "raq": -1.9129,
-   "platz": 65,
-   "feld": 71,
+   "platz": 66,
+   "feld": 72,
    "start": 20476,
    "ende": 39169,
    "punkte": 1782
@@ -1924,8 +1947,8 @@
    "saison": "2021/22",
    "jahr": "2021",
    "raq": -1.9859,
-   "platz": 66,
-   "feld": 71,
+   "platz": 67,
+   "feld": 72,
    "start": 5960,
    "ende": 11836,
    "punkte": 1990
@@ -1935,8 +1958,8 @@
    "saison": "2021/22",
    "jahr": "2021",
    "raq": -2.6217,
-   "platz": 67,
-   "feld": 71,
+   "platz": 68,
+   "feld": 72,
    "start": 1290,
    "ende": 3382,
    "punkte": 2126
@@ -1946,8 +1969,8 @@
    "saison": "2021/22",
    "jahr": "2021",
    "raq": -3.8905,
-   "platz": 68,
-   "feld": 71,
+   "platz": 69,
+   "feld": 72,
    "start": 2119,
    "ende": 8244,
    "punkte": 2034
@@ -1957,8 +1980,8 @@
    "saison": "2021/22",
    "jahr": "2021",
    "raq": -4.5537,
-   "platz": 69,
-   "feld": 71,
+   "platz": 70,
+   "feld": 72,
    "start": 9785,
    "ende": 44558,
    "punkte": 1749
@@ -1968,8 +1991,8 @@
    "saison": "2021/22",
    "jahr": "2021",
    "raq": -4.6682,
-   "platz": 70,
-   "feld": 71,
+   "platz": 71,
+   "feld": 72,
    "start": 874,
    "ende": 4080,
    "punkte": 2108
@@ -1979,8 +2002,8 @@
    "saison": "2021/22",
    "jahr": "2021",
    "raq": -5.198,
-   "platz": 71,
-   "feld": 71,
+   "platz": 72,
+   "feld": 72,
    "start": 101,
    "ende": 525,
    "punkte": 2263
@@ -4499,7 +4522,7 @@
    "jahr": "2025",
    "raq": 14.027,
    "platz": 1,
-   "feld": 78,
+   "feld": 79,
    "start": 5190,
    "ende": 370,
    "punkte": 2458
@@ -4510,7 +4533,7 @@
    "jahr": "2025",
    "raq": 11.3519,
    "platz": 2,
-   "feld": 78,
+   "feld": 79,
    "start": 42967,
    "ende": 3785,
    "punkte": 2272
@@ -4521,7 +4544,7 @@
    "jahr": "2025",
    "raq": 11.1349,
    "platz": 3,
-   "feld": 78,
+   "feld": 79,
    "start": 2394,
    "ende": 215,
    "punkte": 2487
@@ -4532,7 +4555,7 @@
    "jahr": "2025",
    "raq": 10.8385,
    "platz": 4,
-   "feld": 78,
+   "feld": 79,
    "start": 5571,
    "ende": 514,
    "punkte": 2435
@@ -4543,7 +4566,7 @@
    "jahr": "2025",
    "raq": 9.0656,
    "platz": 5,
-   "feld": 78,
+   "feld": 79,
    "start": 5802,
    "ende": 640,
    "punkte": 2418
@@ -4554,7 +4577,7 @@
    "jahr": "2025",
    "raq": 8.5196,
    "platz": 6,
-   "feld": 78,
+   "feld": 79,
    "start": 2394,
    "ende": 281,
    "punkte": 2473
@@ -4565,7 +4588,7 @@
    "jahr": "2025",
    "raq": 7.7236,
    "platz": 7,
-   "feld": 78,
+   "feld": 79,
    "start": 48435,
    "ende": 6271,
    "punkte": 2220
@@ -4576,7 +4599,7 @@
    "jahr": "2025",
    "raq": 5.65,
    "platz": 8,
-   "feld": 78,
+   "feld": 79,
    "start": 226,
    "ende": 40,
    "punkte": 2566
@@ -4587,7 +4610,7 @@
    "jahr": "2025",
    "raq": 5.1159,
    "platz": 9,
-   "feld": 78,
+   "feld": 79,
    "start": 8784,
    "ende": 1717,
    "punkte": 2344
@@ -4598,7 +4621,7 @@
    "jahr": "2025",
    "raq": 4.692,
    "platz": 10,
-   "feld": 78,
+   "feld": 79,
    "start": 1112,
    "ende": 237,
    "punkte": 2483
@@ -4609,7 +4632,7 @@
    "jahr": "2025",
    "raq": 4.1884,
    "platz": 11,
-   "feld": 78,
+   "feld": 79,
    "start": 73473,
    "ende": 17542,
    "punkte": 2079
@@ -4620,7 +4643,7 @@
    "jahr": "2025",
    "raq": 3.8542,
    "platz": 12,
-   "feld": 78,
+   "feld": 79,
    "start": 13929,
    "ende": 3614,
    "punkte": 2276
@@ -4631,7 +4654,7 @@
    "jahr": "2025",
    "raq": 3.6752,
    "platz": 13,
-   "feld": 78,
+   "feld": 79,
    "start": 2003,
    "ende": 545,
    "punkte": 2431
@@ -4642,7 +4665,7 @@
    "jahr": "2025",
    "raq": 3.6382,
    "platz": 14,
-   "feld": 78,
+   "feld": 79,
    "start": 4555,
    "ende": 1252,
    "punkte": 2370
@@ -4653,7 +4676,7 @@
    "jahr": "2025",
    "raq": 3.4062,
    "platz": 15,
-   "feld": 78,
+   "feld": 79,
    "start": 7739,
    "ende": 2272,
    "punkte": 2320
@@ -4664,7 +4687,7 @@
    "jahr": "2025",
    "raq": 3.2483,
    "platz": 16,
-   "feld": 78,
+   "feld": 79,
    "start": 25405,
    "ende": 7821,
    "punkte": 2193
@@ -4675,7 +4698,7 @@
    "jahr": "2025",
    "raq": 3.0706,
    "platz": 17,
-   "feld": 78,
+   "feld": 79,
    "start": 1001,
    "ende": 326,
    "punkte": 2465
@@ -4686,7 +4709,7 @@
    "jahr": "2025",
    "raq": 3.0559,
    "platz": 18,
-   "feld": 78,
+   "feld": 79,
    "start": 547,
    "ende": 179,
    "punkte": 2494
@@ -4697,7 +4720,7 @@
    "jahr": "2025",
    "raq": 2.8326,
    "platz": 19,
-   "feld": 78,
+   "feld": 79,
    "start": 5382,
    "ende": 1900,
    "punkte": 2336
@@ -4708,7 +4731,7 @@
    "jahr": "2025",
    "raq": 2.7837,
    "platz": 20,
-   "feld": 78,
+   "feld": 79,
    "start": 682,
    "ende": 245,
    "punkte": 2481
@@ -4719,7 +4742,7 @@
    "jahr": "2025",
    "raq": 2.7388,
    "platz": 21,
-   "feld": 78,
+   "feld": 79,
    "start": 19473,
    "ende": 7110,
    "punkte": 2205
@@ -4730,7 +4753,7 @@
    "jahr": "2025",
    "raq": 2.662,
    "platz": 22,
-   "feld": 78,
+   "feld": 79,
    "start": 27392,
    "ende": 10290,
    "punkte": 2157
@@ -4741,7 +4764,7 @@
    "jahr": "2025",
    "raq": 2.5614,
    "platz": 23,
-   "feld": 78,
+   "feld": 79,
    "start": 11137,
    "ende": 4348,
    "punkte": 2259
@@ -4752,7 +4775,7 @@
    "jahr": "2025",
    "raq": 2.5522,
    "platz": 24,
-   "feld": 78,
+   "feld": 79,
    "start": 24516,
    "ende": 9606,
    "punkte": 2166
@@ -4763,7 +4786,7 @@
    "jahr": "2025",
    "raq": 2.5034,
    "platz": 25,
-   "feld": 78,
+   "feld": 79,
    "start": 8121,
    "ende": 3244,
    "punkte": 2286
@@ -4774,7 +4797,7 @@
    "jahr": "2025",
    "raq": 2.4959,
    "platz": 26,
-   "feld": 78,
+   "feld": 79,
    "start": 42238,
    "ende": 16923,
    "punkte": 2085
@@ -4785,7 +4808,7 @@
    "jahr": "2025",
    "raq": 2.2359,
    "platz": 27,
-   "feld": 78,
+   "feld": 79,
    "start": 11137,
    "ende": 4981,
    "punkte": 2245
@@ -4796,7 +4819,7 @@
    "jahr": "2025",
    "raq": 2.1914,
    "platz": 28,
-   "feld": 78,
+   "feld": 79,
    "start": 29849,
    "ende": 13621,
    "punkte": 2118
@@ -4807,7 +4830,7 @@
    "jahr": "2025",
    "raq": 1.973,
    "platz": 29,
-   "feld": 78,
+   "feld": 79,
    "start": 730,
    "ende": 370,
    "punkte": 2458
@@ -4818,7 +4841,7 @@
    "jahr": "2025",
    "raq": 1.9666,
    "platz": 30,
-   "feld": 78,
+   "feld": 79,
    "start": 16482,
    "ende": 8381,
    "punkte": 2184
@@ -4829,7 +4852,7 @@
    "jahr": "2025",
    "raq": 1.871,
    "platz": 31,
-   "feld": 78,
+   "feld": 79,
    "start": 1538,
    "ende": 822,
    "punkte": 2401
@@ -4840,7 +4863,7 @@
    "jahr": "2025",
    "raq": 1.8511,
    "platz": 32,
-   "feld": 78,
+   "feld": 79,
    "start": 18028,
    "ende": 9739,
    "punkte": 2164
@@ -4851,7 +4874,7 @@
    "jahr": "2025",
    "raq": 1.804,
    "platz": 33,
-   "feld": 78,
+   "feld": 79,
    "start": 35095,
    "ende": 19454,
    "punkte": 2062
@@ -4862,7 +4885,7 @@
    "jahr": "2025",
    "raq": 1.7228,
    "platz": 34,
-   "feld": 78,
+   "feld": 79,
    "start": 16932,
    "ende": 9828,
    "punkte": 2163
@@ -4873,7 +4896,7 @@
    "jahr": "2025",
    "raq": 1.6735,
    "platz": 35,
-   "feld": 78,
+   "feld": 79,
    "start": 82,
    "ende": 49,
    "punkte": 2559
@@ -4884,7 +4907,7 @@
    "jahr": "2025",
    "raq": 1.649,
    "platz": 36,
-   "feld": 78,
+   "feld": 79,
    "start": 62626,
    "ende": 37978,
    "punkte": 1931
@@ -4895,7 +4918,7 @@
    "jahr": "2025",
    "raq": 1.6238,
    "platz": 37,
-   "feld": 78,
+   "feld": 79,
    "start": 67372,
    "ende": 41490,
    "punkte": 1910
@@ -4906,7 +4929,7 @@
    "jahr": "2025",
    "raq": 1.5746,
    "platz": 38,
-   "feld": 78,
+   "feld": 79,
    "start": 13929,
    "ende": 8846,
    "punkte": 2177
@@ -4917,7 +4940,7 @@
    "jahr": "2025",
    "raq": 1.5718,
    "platz": 39,
-   "feld": 78,
+   "feld": 79,
    "start": 93345,
    "ende": 59386,
    "punkte": 1811
@@ -4928,7 +4951,7 @@
    "jahr": "2025",
    "raq": 1.4542,
    "platz": 40,
-   "feld": 78,
+   "feld": 79,
    "start": 15404,
    "ende": 10593,
    "punkte": 2153
@@ -4939,7 +4962,7 @@
    "jahr": "2025",
    "raq": 1.4425,
    "platz": 41,
-   "feld": 78,
+   "feld": 79,
    "start": 54567,
    "ende": 37828,
    "punkte": 1932
@@ -4950,7 +4973,7 @@
    "jahr": "2025",
    "raq": 1.4403,
    "platz": 42,
-   "feld": 78,
+   "feld": 79,
    "start": 10959,
    "ende": 7609,
    "punkte": 2197
@@ -4961,7 +4984,7 @@
    "jahr": "2025",
    "raq": 1.4336,
    "platz": 43,
-   "feld": 78,
+   "feld": 79,
    "start": 22319,
    "ende": 15568,
    "punkte": 2098
@@ -4972,7 +4995,7 @@
    "jahr": "2025",
    "raq": 1.418,
    "platz": 44,
-   "feld": 78,
+   "feld": 79,
    "start": 36432,
    "ende": 25693,
    "punkte": 2012
@@ -4983,7 +5006,7 @@
    "jahr": "2025",
    "raq": 1.392,
    "platz": 45,
-   "feld": 78,
+   "feld": 79,
    "start": 348,
    "ende": 250,
    "punkte": 2480
@@ -4994,7 +5017,7 @@
    "jahr": "2025",
    "raq": 1.3537,
    "platz": 46,
-   "feld": 78,
+   "feld": 79,
    "start": 33718,
    "ende": 24908,
    "punkte": 2018
@@ -5005,18 +5028,29 @@
    "jahr": "2025",
    "raq": 1.3278,
    "platz": 47,
-   "feld": 78,
+   "feld": 79,
    "start": 10803,
    "ende": 8136,
    "punkte": 2188
+  },
+  {
+   "id": "5f4c128670b6525d01a2f0be",
+   "saison": "2025/26",
+   "jahr": "2025",
+   "raq": 1.2592,
+   "platz": 48,
+   "feld": 79,
+   "start": 48435,
+   "ende": 38464,
+   "punkte": 1928
   },
   {
    "id": "5f48d38107fda652fc3fc8da",
    "saison": "2025/26",
    "jahr": "2025",
    "raq": 1.2544,
-   "platz": 48,
-   "feld": 78,
+   "platz": 49,
+   "feld": 79,
    "start": 99774,
    "ende": 79537,
    "punkte": 1703
@@ -5026,8 +5060,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": 1.2265,
-   "platz": 49,
-   "feld": 78,
+   "platz": 50,
+   "feld": 79,
    "start": 11512,
    "ende": 9386,
    "punkte": 2169
@@ -5037,8 +5071,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": 1.1259,
-   "platz": 50,
-   "feld": 78,
+   "platz": 51,
+   "feld": 79,
    "start": 59624,
    "ende": 52957,
    "punkte": 1845
@@ -5048,8 +5082,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": 1.1144,
-   "platz": 51,
-   "feld": 78,
+   "platz": 52,
+   "feld": 79,
    "start": 16041,
    "ende": 14394,
    "punkte": 2110
@@ -5059,8 +5093,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": 1.0786,
-   "platz": 52,
-   "feld": 78,
+   "platz": 53,
+   "feld": 79,
    "start": 29548,
    "ende": 27395,
    "punkte": 2000
@@ -5070,8 +5104,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": 1.0623,
-   "platz": 53,
-   "feld": 78,
+   "platz": 54,
+   "feld": 79,
    "start": 90389,
    "ende": 85088,
    "punkte": 1672
@@ -5081,8 +5115,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": 1.041,
-   "platz": 54,
-   "feld": 78,
+   "platz": 55,
+   "feld": 79,
    "start": 40735,
    "ende": 39129,
    "punkte": 1924
@@ -5092,8 +5126,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": 1.0,
-   "platz": 55,
-   "feld": 78,
+   "platz": 56,
+   "feld": 79,
    "start": 3,
    "ende": 3,
    "punkte": 2679
@@ -5103,8 +5137,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -1.0712,
-   "platz": 56,
-   "feld": 78,
+   "platz": 57,
+   "feld": 79,
    "start": 2514,
    "ende": 2693,
    "punkte": 2304
@@ -5114,8 +5148,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -1.1371,
-   "platz": 57,
-   "feld": 78,
+   "platz": 58,
+   "feld": 79,
    "start": 29210,
    "ende": 33216,
    "punkte": 1961
@@ -5125,8 +5159,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -1.141,
-   "platz": 58,
-   "feld": 78,
+   "platz": 59,
+   "feld": 79,
    "start": 19260,
    "ende": 21975,
    "punkte": 2041
@@ -5136,8 +5170,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -1.1901,
-   "platz": 59,
-   "feld": 78,
+   "platz": 60,
+   "feld": 79,
    "start": 4651,
    "ende": 5535,
    "punkte": 2234
@@ -5147,8 +5181,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -1.2372,
-   "platz": 60,
-   "feld": 78,
+   "platz": 61,
+   "feld": 79,
    "start": 11703,
    "ende": 14479,
    "punkte": 2109
@@ -5158,8 +5192,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -1.3557,
-   "platz": 61,
-   "feld": 78,
+   "platz": 62,
+   "feld": 79,
    "start": 149,
    "ende": 202,
    "punkte": 2489
@@ -5169,8 +5203,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -1.4324,
-   "platz": 62,
-   "feld": 78,
+   "platz": 63,
+   "feld": 79,
    "start": 7231,
    "ende": 10358,
    "punkte": 2156
@@ -5180,8 +5214,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -1.4353,
-   "platz": 63,
-   "feld": 78,
+   "platz": 64,
+   "feld": 79,
    "start": 30161,
    "ende": 43291,
    "punkte": 1900
@@ -5191,8 +5225,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -1.4364,
-   "platz": 64,
-   "feld": 78,
+   "platz": 65,
+   "feld": 79,
    "start": 1164,
    "ende": 1672,
    "punkte": 2346
@@ -5202,8 +5236,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -1.5514,
-   "platz": 65,
-   "feld": 78,
+   "platz": 66,
+   "feld": 79,
    "start": 20424,
    "ende": 31686,
    "punkte": 1971
@@ -5213,8 +5247,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -1.8109,
-   "platz": 66,
-   "feld": 78,
+   "platz": 67,
+   "feld": 79,
    "start": 6879,
    "ende": 12457,
    "punkte": 2131
@@ -5224,8 +5258,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -1.9755,
-   "platz": 67,
-   "feld": 78,
+   "platz": 68,
+   "feld": 79,
    "start": 9558,
    "ende": 18882,
    "punkte": 2067
@@ -5235,8 +5269,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -2.171,
-   "platz": 68,
-   "feld": 78,
+   "platz": 69,
+   "feld": 79,
    "start": 13356,
    "ende": 28996,
    "punkte": 1989
@@ -5246,8 +5280,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -2.2451,
-   "platz": 69,
-   "feld": 78,
+   "platz": 70,
+   "feld": 79,
    "start": 1852,
    "ende": 4158,
    "punkte": 2263
@@ -5257,8 +5291,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -2.3627,
-   "platz": 70,
-   "feld": 78,
+   "platz": 71,
+   "feld": 79,
    "start": 1227,
    "ende": 2899,
    "punkte": 2297
@@ -5268,8 +5302,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -2.5192,
-   "platz": 71,
-   "feld": 78,
+   "platz": 72,
+   "feld": 79,
    "start": 12260,
    "ende": 30885,
    "punkte": 1976
@@ -5279,8 +5313,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -2.9411,
-   "platz": 72,
-   "feld": 78,
+   "platz": 73,
+   "feld": 79,
    "start": 2190,
    "ende": 6441,
    "punkte": 2217
@@ -5290,8 +5324,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -2.9445,
-   "platz": 73,
-   "feld": 78,
+   "platz": 74,
+   "feld": 79,
    "start": 2053,
    "ende": 6045,
    "punkte": 2224
@@ -5301,8 +5335,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -3.0876,
-   "platz": 74,
-   "feld": 78,
+   "platz": 75,
+   "feld": 79,
    "start": 217,
    "ende": 670,
    "punkte": 2416
@@ -5312,8 +5346,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -4.5888,
-   "platz": 75,
-   "feld": 78,
+   "platz": 76,
+   "feld": 79,
    "start": 197,
    "ende": 904,
    "punkte": 2394
@@ -5323,8 +5357,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -4.6267,
-   "platz": 76,
-   "feld": 78,
+   "platz": 77,
+   "feld": 79,
    "start": 2336,
    "ende": 10808,
    "punkte": 2150
@@ -5334,8 +5368,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -10.012,
-   "platz": 77,
-   "feld": 78,
+   "platz": 78,
+   "feld": 79,
    "start": 167,
    "ende": 1672,
    "punkte": 2346
@@ -5345,8 +5379,8 @@
    "saison": "2025/26",
    "jahr": "2025",
    "raq": -102.5,
-   "platz": 78,
-   "feld": 78,
+   "platz": 79,
+   "feld": 79,
    "start": 4,
    "ende": 410,
    "punkte": 2451
@@ -5400,6 +5434,7 @@
   "5f48dbb34b9b885cbedd7030": "Ibrakadabra",
   "5f48ced44b9b885cbed9210b": "micki2",
   "5f575103a4c3633b4f13285c": "McGi87",
+  "5f4c128670b6525d01a2f0be": "Norbert Breimhorst",
   "5f48d38107fda652fc3fc8da": "Chancentodinho",
   "5f48d34d4b9b885cbed9dd9a": "Parker1887",
   "5f48daac4b9b885cbedd4495": "Markus Krämer",
