@@ -161,17 +161,17 @@ const AUTO = (() => {
   // Mitsubishi Lancer Evo (Sutti), nach Seitenfoto (gespiegelt): Stufenheck-Limousine in Rot mit schwarz-weißen
   // Splitter-Grafiken, großer GT-Flügel auf Stützen, schwarze Fünfspeichenfelgen, Frontsplitter
   const EVO = {
-    body: "M6 56 L4.3 51.6 L4.6 29.6 L8 27.9 L33.5 26.8 L39 17.9 Q42 15.5 48 15 L68 14.8 Q86 15 91 17.4 L116 31.7 L145.6 35.1 Q151 36.5 153 41 L155 46 L156.7 55 L158 57 L150 57.5 Z",
+    body: "M13.5 56 L11.6 51.6 L11.8 29.8 L15 27.9 L33.5 26.8 L39 17.9 Q42 15.5 48 15 L68 14.8 Q86 15 91 17.4 L116 31.7 L145.6 35.1 Q151 36.5 153 41 L155 46 L156.7 55 L158 57 L150 57.5 L16 57.5 Z",
     fenster: ["M102.5 32.2 L89.5 18.4 Q87 18 84 18 L70.5 18 L70.5 31.2 Z", "M67.5 18 L47 18.4 Q44 18.6 43 19.6 L36.5 29 L67.5 31 Z"],
     glanz: "M86 18.5 L90 18.5 L84 30.8 L80 30.8 Z",
     raeder: [32.1, 124.3], r: 11.6, cy: 51.6,
-    licht: [150, 41], name: [72, 41], band: 40, front: 157, heck: 4.5,
-    fluegel: "M1 17.6 L19 19.2 L18.6 22.6 L1.5 21.5 Z M1 16 L0.5 27.5 L5 27.5",
-    pfosten: "M8 27.5 L8.5 21.5 M14 27.2 L14.5 22",
-    muster: (a1, a2) => `<path d="M30 30.5 L118 37 L110 41 L40 33 Z" fill="${a1}"/>`
+    licht: [150, 41], name: [72, 43], band: 40, front: 157, heck: 12,
+    fluegel: "M7 17.6 L25 19.2 L24.6 22.6 L7.5 21.5 Z M7 16 L6.5 27.5 L11 27.5",
+    pfosten: "M15 27.5 L15.5 21.5 M21 27.2 L21.5 22",
+    muster: (a1, a2) => `<path d="M34 28.2 L46 27.6 L116 44 L111 50 Z" fill="${a1}"/>`
       + `<path d="M84 50 L92 36 L98 39 L104 34 L110 38 L114 36 L108 48 L100 46 L96 51 Z" fill="${a2}"/>`
       + `<path d="M76 54 L86 42 L94 45 L88 54 Z" fill="${a1}"/><path d="M104 50 L118 40 L122 44 L112 52 Z" fill="${a1}"/>`
-      + `<path d="M38 30 L116 34.5 L115.5 35.3 L38 31 Z" fill="${a2}"/>`
+      + `<path d="M40 26.3 L117 41 L116.6 42 L40 27.2 Z" fill="${a2}"/>`
       + `<path d="M40 55.5 H112 V58 H40 Z" fill="${a1}"/>`
       + `<path d="M138 46 L157 44 L158 50 L140 50 Z" fill="${a1}"/>`,
     // Frontsplitter mit Canards
