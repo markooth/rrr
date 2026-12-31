@@ -128,6 +128,23 @@ const AUTO = (() => {
     davor: (lack, ink) => `<path d="M63 17.5 L65 14.5 L74 14.5 L75 17.5 Z" fill="#0b6b3a" stroke="${ink}" stroke-width="1"/>`
       + `<rect x="139" y="34" width="18" height="6.5" rx="3" fill="${ink}"/>` + [143, 148.5, 154].map(x => `<circle cx="${x}" cy="37.2" r="2.4" fill="#fff8c4" stroke="${ink}" stroke-width=".6"/>`).join(""),
   };
+  // Ford Taunus 17 M Turnier (Turniermannschaft), nach Prospektbild: Kombi in Senfgelb mit dunkelblauem Dach,
+  // Weißwandreifen mit Chromkappen, Chromstoßstangen, lange Fensterreihe
+  const TAUNUS = {
+    body: "M5 52 L5 41 Q6 36 10 34 L13 32 L18 19.5 Q19 18 22 17.8 L52 15.4 L92 15.6 Q95 16 97 18 L112 29.3 L136 29.5 Q148 30.5 153 34 Q156 37 156.6 42 L157 52 Q157 55.5 154 55.5 L8 55.5 Q5 55.5 5 52 Z",
+    fenster: ["M14.5 31.5 L19.5 20.5 L42 19 L42 31.5 Z", "M44.5 18.8 L66 18 L66 31 L44.5 31.3 Z", "M68.5 18 L88 18 L88 30.3 L68.5 30.8 Z", "M90.5 18.3 Q93 18.5 95 20 L108 29.5 L90.5 30 Z"],
+    glanz: "M100 21 L104 24 L98 29.5 L94 29.5 Z",
+    raeder: [40, 130.5], r: 9.6, cy: 54.4, weisswand: true,
+    licht: [151, 37], name: [76, 44.5], band: 40, front: 157, heck: 5,
+    // dunkelblaues Dach, dunkle Radhäuser, Chromleiste
+    muster: (a1, a2) => `<path d="M-10 -10 H170 V18.6 H-10 Z" fill="${a2}"/>`
+      + [40, 130.5].map(x => `<circle cx="${x}" cy="54.4" r="11.6" fill="#1a1a1a"/>`).join("")
+      + `<path d="M8 34.5 L150 32" stroke="#ced4da" stroke-width="1"/>`,
+    kotfluegel: () => "",
+    davor: (lack, ink) => `<rect x="2.5" y="44" width="8" height="5.5" rx="2" fill="#dee2e6" stroke="${ink}" stroke-width="1"/>`
+      + `<rect x="150" y="42.5" width="9" height="6" rx="2" fill="#dee2e6" stroke="${ink}" stroke-width="1"/>`
+      + `<path d="M80 36.5 h6" stroke="#adb5bd" stroke-width="1.4" stroke-linecap="round"/>`,
+  };
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
     // moorhead: VW Bulli T1 hellblau/weiß mit Dachflügel. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
@@ -136,6 +153,9 @@ const AUTO = (() => {
     // Variante 0 = "hatchback", Lack hellgrau #f1f3f5, Akzente lila #845ef7/#212529, Muster "zweifarbig", Felgen #343a40, Heckflügel schwarz
     // hittmar_otzfeld: Lancia Stratos. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
     // Variante 0 = "klassik", Lack dunkelblau #1b2a4a, Akzente pink #f06595/grün #40c057, Muster "streifen", Felgen #f2c14e, ohne Flügel
+    // Turniermannschaft: Ford Taunus 17 M Turnier. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
+    // Variante 0 = "raid", Lack schwarz #212529, Akzente hellblau #74c0fc/hellgrau #f1f3f5, Muster "zweifarbig", Felgen #e9ecef
+    "5f48dc994b9b885cbeddea22": { formName: "taunus", f: TAUNUS, lack: "#e8b75a", a1: "#e8b75a", a2: "#1f2a5a", felge: "#ced4da" },
     "5f48dca24b9b885cbeddef3c": { formName: "stratos", f: STRATOS, lack: "#fbfbf8", a1: "#0b6b3a", a2: "#d7262e", felge: "#f2c14e", mitFluegel: true, fluegelFarbe: "#fbfbf8" },
     "627d59edb6c8d82028360933": { formName: "clio", f: CLIO, lack: "#33363b", a1: "#1c6fe0", a2: "#17181b", felge: "#17181b", mitFluegel: true, fluegelFarbe: "#111" },
     "5f48cf954b9b885cbed9748a": { formName: "bulli", f: BULLI_FLUEGEL, lack: "#ffffff", a1: "#74c0fc", a2: "#ffffff", felge: "#f1f3f5", mitFluegel: true, fluegelFarbe: "#74c0fc", mitLicht: true },
@@ -214,7 +234,8 @@ const AUTO = (() => {
     const rad = (x, i) => {
       const r = f.radR ? f.radR[i] : f.r, cy = f.radR ? 64 - r : f.cy; // Traktor: hinten größer als vorn
       const stollen = f.radR ? `<circle cx="${x}" cy="${cy}" r="${r - 1}" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="3 3.2"/>` : "";
-      return `<g class="rad"><circle cx="${x}" cy="${cy}" r="${r}" fill="${ink}"/>${stollen}<circle cx="${x}" cy="${cy}" r="${r * 0.58}" fill="${felge}"/><path d="M${x} ${cy - r * 0.55}v${r * 1.1}M${x - r * 0.55} ${cy}h${r * 1.1}" stroke="${ink}" stroke-width="1.4" opacity=".45"/><circle cx="${x}" cy="${cy}" r="2" fill="${ink}"/></g>`;
+      const weiss = f.weisswand ? `<circle cx="${x}" cy="${cy}" r="${r * 0.82}" fill="#f8f9fa"/>` : "";
+      return `<g class="rad"><circle cx="${x}" cy="${cy}" r="${r}" fill="${ink}"/>${stollen}${weiss}<circle cx="${x}" cy="${cy}" r="${r * 0.58}" fill="${felge}"/><path d="M${x} ${cy - r * 0.55}v${r * 1.1}M${x - r * 0.55} ${cy}h${r * 1.1}" stroke="${ink}" stroke-width="1.4" opacity=".45"/><circle cx="${x}" cy="${cy}" r="2" fill="${ink}"/></g>`;
     };
     const kotfluegel = x => `<path d="M${x - f.r - 3} ${f.cy + 4} A${f.r + 4} ${f.r + 4} 0 0 1 ${x + f.r + 3} ${f.cy + 4}" fill="none" stroke="${ink}" stroke-width="4.5"/>`;
     const [lx, ly] = f.licht;
