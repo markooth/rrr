@@ -213,21 +213,23 @@ const AUTO = (() => {
       + `<path d="M26 55 Q26.5 38 43.4 37.5 Q60 38 61 55" fill="none" stroke="${ink}" stroke-width="2"/>`,
   };
 
-  // Käfer (IjonT): eigene Gestaltung, keine Filmvorlage. Runde Kuppelform nach den Maßen des VW Käfer
-  // (4,08 m lang, 1,50 m hoch, 2,40 m Radstand), ausgestellte Kotflügel, cremeweiß mit grünem Doppelstreifen seitlich
+  // Käfer (IjonT): Form nach Foto (gespiegelt), eigene Gestaltung ohne Filmlackierung:
+  // cremeweiß mit grünem Doppelstreifen, ausgestellte Kotflügel, Trittbrett, Chromstoßstangen, Weißwandreifen
   const KAEFER = {
-    body: "M10 53 Q5 47 6 39 Q7 30 16 23 Q26 13 42 9 Q56 6.5 70 7.5 Q84 8.5 92 13 L102 25 Q120 27 136 32 Q148 36 151 44 L152 53 Z",
-    fenster: ["M26 26 Q32 16 46 13 L58 12.2 L58 26 Z", "M61.5 12 L72 11.8 Q84 12.4 89.6 15.8 L97 26 L61.5 26 Z"],
-    glanz: "M66 12.4 L71 12.4 L64 25.8 L61.5 25.8 L61.5 21 Z",
-    raeder: [39, 129], r: 11.6, cy: 52.4,
-    licht: [140, 35], name: [84, 44.5], band: 32, front: 152, heck: 7,
-    muster: (a1, a2) => `<path d="M-10 29.5 H170 V31.5 H-10 Z M-10 33 H170 V35 H-10 Z" fill="${a2}"/>` + [39, 129].map(x => `<circle cx="${x}" cy="52.4" r="13.4" fill="#1a1a1a"/>`).join(""),
+    body: "M14 55 Q12 50 14.5 47 Q16 40 20.8 34.7 Q27 26 35.4 22 Q45 15.5 56.4 14.3 L77.4 14.3 Q88 14.5 94.1 16.8 L101.5 30.5 L131.8 34.7 Q138 37 141.3 41 L146 52 L146 55 Z",
+    fenster: ["M65.8 31.5 L65.8 19 Q76 18.4 85 19.2 Q88 19.6 89 21 L94.1 31.5 Z", "M63.7 32.6 L63.7 19.6 L52 19.6 Q44 21 39.6 28.4 Q39 31 41 31.2 Z"],
+    glanz: "M78 19.2 L83 19.4 L78 31.3 L73 31.3 Z",
+    raeder: [33.3, 123.5], r: 9.4, cy: 54.6, weisswand: true,
+    licht: [139, 38.5], name: [80, 46], band: 36, front: 157, heck: 4,
+    muster: (a1, a2) => `<path d="M-10 34 H170 V35.8 H-10 Z M-10 37.2 H170 V39 H-10 Z" fill="${a2}"/>` + [33.3, 123.5].map(x => `<circle cx="${x}" cy="54.6" r="11" fill="#1a1a1a"/>`).join(""),
     kotfluegel: () => "",
     // ausgestellte Kotflügel, Trittbrett und Chromstoßstangen
-    davor: (lack, ink) => [39, 129].map(x => `<path d="M${x - 17} 51 Q${x - 15} 34 ${x} 33.5 Q${x + 15} 34 ${x + 17} 51 Z" fill="${lack}" stroke="${ink}" stroke-width="1.6"/>`).join("")
-      + `<path d="M56 52 H112" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>`
-      + `<path d="M3 48 H12 M147 48 H156" stroke="#dee2e6" stroke-width="3" stroke-linecap="round"/>`,
+    davor: (lack, ink) => `<path d="M10 55 Q9 42 22 39 Q33 37 44 40 Q52 43 53 55 Z" fill="${lack}" stroke="${ink}" stroke-width="1.5"/>`
+      + `<path d="M104 55 Q104 43 113 40 Q124 37 135 40 Q145 43 148 55 Z" fill="${lack}" stroke="${ink}" stroke-width="1.5"/>`
+      + `<path d="M53 54.5 H104" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>`
+      + `<path d="M3 52 H13 M147 51 H158" stroke="#dee2e6" stroke-width="3" stroke-linecap="round"/>`,
   };
+
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
     // moorhead: VW Bulli T1 hellblau/weiß mit Dachflügel. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
