@@ -110,20 +110,23 @@ const AUTO = (() => {
   // Lancia Stratos (hittmar_otzfeld): flacher Keil, kurzer Radstand, weiß mit grün-roten Streifen,
   // gelbe Felgen, Zusatzscheinwerfer vorn, kleiner Heckspoiler
   const STRATOS = {
-    body: "M6 56 L5 26 Q5 21 10 21 L44 19 L54 9 Q57 6.5 63 6.5 L80 6.5 Q86 6.5 92 10 L122 27 L148 33 Q155 35 156 41 L157 56 Z",
-    fenster: ["M56 10.5 Q58 9.5 62 9.5 L70 9.5 L70 20 L50 20 Z", "M74 9.5 L81 9.5 Q85 9.5 90 12.5 L104 21 L74 20.5 Z"],
-    glanz: "M77 10 L82 10 L76 20 L72 20 Z",
-    raeder: [37, 124], r: 13, cy: 51,
-    licht: [150, 45], name: [82, 41.5], band: 40, front: 157, heck: 5,
-    fluegel: "M2 17 L16 17.5 L15 21 L4 21 Z", pfosten: "M8 21 L8 21",
-    muster: (a1, a2) => `<path d="M48 35 H130 L127 46 H48 Z" fill="${a1}"/>`
-      + `<path d="M20 56 L42 22 L50 22 L28 56 Z" fill="${a1}"/><path d="M28 56 L50 22 L55 22 L33 56 Z" fill="${a2}"/><path d="M33 56 L55 22 L60 22 L38 56 Z" fill="${a1}"/>`
-      + `<path d="M-10 52 H170 V60 H-10 Z" fill="${a1}"/>`
-      + `<path d="M92 12 L124 28 L150 34 L150 36.5 L123 30.5 L91 14.5 Z" fill="${a2}"/><path d="M90 15.5 L122 32 L150 38 L150 40 L121 34 L89 17.5 Z" fill="${a1}"/>`
-      + `<path d="M55 6 H82 V8.5 H55 Z" fill="${a2}"/>`,
-    // Reihe Zusatzscheinwerfer auf der Front, Dachhutze in Grün
-    davor: (lack, ink) => `<path d="M60 6.5 L62 3 L72 3 L73 6.5 Z" fill="#0b6b3a" stroke="${ink}" stroke-width="1"/>`
-      + `<rect x="138" y="27.5" width="18" height="7" rx="3" fill="${ink}"/>` + [142, 147.5, 153].map(x => `<circle cx="${x}" cy="31" r="2.6" fill="#fff8c4" stroke="${ink}" stroke-width=".6"/>`).join(""),
+    // Proportionen nach den Maßen des Stratos HF (3,71 m lang, 1,11 m hoch, 2,18 m Radstand):
+    // sehr flach, kurzer Radstand, stark geneigte Frontscheibe, langes leicht abfallendes Heck mit Spoiler
+    body: "M6 56 L6 28 Q6 25 9 25 L52 19.5 Q56 17.5 62 17.5 L80 17.5 Q85 17.5 90 20 L114 30 L150 38 Q156 40 157 45 L157 56 Z",
+    fenster: ["M59 21 Q61 20 64 20 L72 20 L72 29 L54 29 Z", "M75 20 L81 20 Q85 20 89 22 L101 29 L75 29 Z"],
+    glanz: "M78 20.5 L83 20.5 L78 29 L74 29 Z",
+    raeder: [34, 124], r: 12.6, cy: 51.4,
+    licht: [151, 47], name: [80, 43], band: 42, front: 157, heck: 6,
+    fluegel: "M1 21 L17 21.5 L16 25 L3 25 Z", pfosten: "M8 25 L8 25",
+    muster: (a1, a2) => `<path d="M46 37 H132 L129 47.5 H46 Z" fill="${a1}"/>`
+      + `<path d="M16 56 L36 26 L44 25 L24 56 Z" fill="${a1}"/><path d="M24 56 L44 25 L49 24.5 L29 56 Z" fill="${a2}"/><path d="M29 56 L49 24.5 L54 24 L34 56 Z" fill="${a1}"/>`
+      + `<path d="M-10 52.5 H170 V60 H-10 Z" fill="${a1}"/>`
+      + `<path d="M91 21 L115 31 L152 39 L152 41.5 L114 33.5 L90 23.5 Z" fill="${a2}"/><path d="M89 24.5 L113 35 L152 43 L152 45 L112 37 L88 26.5 Z" fill="${a1}"/>`
+      + `<path d="M58 17 H84 V19.5 H58 Z" fill="${a2}"/>`
+      + `<path d="M14 27.5 L46 23.5 M14 30 L46 26 M14 32.5 L46 28.5" stroke="#111" stroke-width="1" opacity=".55"/>`,
+    // Reihe Zusatzscheinwerfer auf der flachen Front, kleine grüne Dachhutze
+    davor: (lack, ink) => `<path d="M63 17.5 L65 14.5 L74 14.5 L75 17.5 Z" fill="#0b6b3a" stroke="${ink}" stroke-width="1"/>`
+      + `<rect x="139" y="34" width="18" height="6.5" rx="3" fill="${ink}"/>` + [143, 148.5, 154].map(x => `<circle cx="${x}" cy="37.2" r="2.4" fill="#fff8c4" stroke="${ink}" stroke-width=".6"/>`).join(""),
   };
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
