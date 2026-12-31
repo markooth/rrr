@@ -213,6 +213,21 @@ const AUTO = (() => {
       + `<path d="M26 55 Q26.5 38 43.4 37.5 Q60 38 61 55" fill="none" stroke="${ink}" stroke-width="2"/>`,
   };
 
+  // Käfer (IjonT): eigene Gestaltung, keine Filmvorlage. Runde Kuppelform nach den Maßen des VW Käfer
+  // (4,08 m lang, 1,50 m hoch, 2,40 m Radstand), ausgestellte Kotflügel, cremeweiß mit grünem Doppelstreifen seitlich
+  const KAEFER = {
+    body: "M10 53 Q5 47 6 39 Q7 30 16 23 Q26 13 42 9 Q56 6.5 70 7.5 Q84 8.5 92 13 L102 25 Q120 27 136 32 Q148 36 151 44 L152 53 Z",
+    fenster: ["M26 26 Q32 16 46 13 L58 12.2 L58 26 Z", "M61.5 12 L72 11.8 Q84 12.4 89.6 15.8 L97 26 L61.5 26 Z"],
+    glanz: "M66 12.4 L71 12.4 L64 25.8 L61.5 25.8 L61.5 21 Z",
+    raeder: [39, 129], r: 11.6, cy: 52.4,
+    licht: [140, 35], name: [84, 44.5], band: 32, front: 152, heck: 7,
+    muster: (a1, a2) => `<path d="M-10 29.5 H170 V31.5 H-10 Z M-10 33 H170 V35 H-10 Z" fill="${a2}"/>` + [39, 129].map(x => `<circle cx="${x}" cy="52.4" r="13.4" fill="#1a1a1a"/>`).join(""),
+    kotfluegel: () => "",
+    // ausgestellte Kotflügel, Trittbrett und Chromstoßstangen
+    davor: (lack, ink) => [39, 129].map(x => `<path d="M${x - 17} 51 Q${x - 15} 34 ${x} 33.5 Q${x + 15} 34 ${x + 17} 51 Z" fill="${lack}" stroke="${ink}" stroke-width="1.6"/>`).join("")
+      + `<path d="M56 52 H112" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>`
+      + `<path d="M3 48 H12 M147 48 H156" stroke="#dee2e6" stroke-width="3" stroke-linecap="round"/>`,
+  };
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
     // moorhead: VW Bulli T1 hellblau/weiß mit Dachflügel. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
@@ -228,6 +243,9 @@ const AUTO = (() => {
   };
   // Vorgemerkte Wunschautos: erst aktiv, wenn der Spieler in der Ruhmeshalle ist (Eintrag dann nach WUNSCHAUTOS verschieben)
   const WUNSCHAUTOS_SPAETER = {
+    // IjonT: VW Käfer, eigene Gestaltung. Bisheriger Wagen: Variante 0 = "klassik", Lack dunkelrot #8c1d18,
+    // Akzente orange #ff922b/lila #845ef7, Muster "zweifarbig", Felgen #f2c14e, ohne Flügel
+    "5f48d35c4b9b885cbed9e43d": { formName: "kaefer", f: KAEFER, lack: "#f3eee0", a1: "#f3eee0", a2: "#1f6f43", felge: "#e9ecef" },
     // Sutti: Mitsubishi Lancer Evo
     "5f48da9c4b9b885cbedd3b8d": { formName: "evo", f: EVO, lack: "#e01818", a1: "#17181b", a2: "#f8f9fa", felge: "#2b2d31", mitFluegel: true, fluegelFarbe: "#2b2d31" },
     // PizzaPasta: Fiat 500
