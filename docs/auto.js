@@ -148,16 +148,18 @@ const AUTO = (() => {
   // Fiat 500 (PizzaPasta): kleine runde Knutschkugel, weiß mit breitem rotem Streifen, schwarzes Faltdach,
   // weiße Felgen mit Chromkappen, runde Scheinwerfer. Bewusst kürzer als die anderen Autos.
   const FIAT500 = {
-    body: "M22 55 Q13 38 24 23 Q36 9 62 8.5 Q86 8.5 95 15 L104 26 Q127 27 134 37 Q139 44 139 55 Z",
-    fenster: ["M31 28 Q33 18 46 13.6 L62 12.6 L62 28 Z", "M65 12.5 L84 12.5 Q90 13 93.5 17.5 L101 28 L65 28 Z"],
-    glanz: "M70 13.5 L75 13.5 L68 28 L65 28 L65 22 Z",
-    raeder: [42, 118], r: 10, cy: 54,
-    licht: [134, 37], name: [78, 37], band: 32, front: 140, heck: 20,
-    muster: (a1, a2) => `<path d="M-10 29.5 H118 L132 33 L132 36 L118 38.5 H-10 Z" fill="${a1}"/>` + [42, 118].map(x => `<circle cx="${x}" cy="54" r="12" fill="#1a1a1a"/>`).join(""),
+    // Form nach Seitenfoto: hohes rundes Heck mit Motorhaube, kurzes Dach, steile Scheibe, kurze runde Front
+    body: "M23 54.6 Q20 52 20 46 Q19 38 23 34 Q27 26 33 22 Q38 16 46 13 Q52 10 58 9.8 L85 9.1 Q95 9.4 99 11 L110 25 L113 26.9 L129 29.4 Q136 31 137.5 35 L138.5 42 Q138.5 50 136 54.6 Z",
+    fenster: ["M47.6 26.3 Q48 15 57 13.8 L68.4 13.8 L68.6 26.3 Z", "M72 13.8 L93.4 13.8 Q96 14.2 97.6 16.5 L102.8 25 Q103 26.3 101 26.3 L72 26.3 Z"],
+    glanz: "M77 14 L82 14 L76 26 L72 26 L72 22 Z",
+    raeder: [44.5, 123.2], r: 10.7, cy: 53.3,
+    licht: [134, 37], name: [80, 35.5], band: 32, front: 139, heck: 20,
+    muster: (a1, a2) => `<path d="M-10 29 H122 L137 32 L137.5 35.5 L122 37.5 H-10 Z" fill="${a1}"/>` + [44.5, 123.2].map(x => `<circle cx="${x}" cy="53.3" r="12.6" fill="#1a1a1a"/>`).join(""),
     kotfluegel: () => "",
     // schwarzes Faltdach und Chromstoßstange hinten
-    davor: (lack, ink) => `<path d="M44 10.2 Q62 7.6 86 9.4 L86 12 Q62 10.6 44 12.8 Z" fill="#212529"/><path d="M14 52 h10" stroke="#dee2e6" stroke-width="3" stroke-linecap="round"/>`,
+    davor: (lack, ink) => `<path d="M57 9.9 L86 9.2 L86 11.8 L57 12.4 Z" fill="#212529"/><rect x="16.5" y="44" width="9" height="3.5" rx="1.5" fill="#dee2e6" stroke="${ink}" stroke-width=".8"/>`,
   };
+
   // Mitsubishi Lancer Evo (Sutti), nach Seitenfoto (gespiegelt): Stufenheck-Limousine in Rot mit schwarz-weißen
   // Splitter-Grafiken, großer GT-Flügel auf Stützen, schwarze Fünfspeichenfelgen, Frontsplitter
   const EVO = {
