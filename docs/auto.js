@@ -227,7 +227,7 @@ const AUTO = (() => {
     glanz: "M85 11 L90 11.4 L83 25.2 L78 25.2 Z",
     raeder: [35, 133.3], r: 12.2, cy: 51.8, weisswand: true,
     licht: [149.5, 33.5], name: [86, 41], band: 30, front: 157, heck: 5,
-    muster: (a1, a2) => `<path d="M-10 27.4 H170 V29.2 H-10 Z" fill="#e8590c"/><path d="M-10 30.6 H170 V32.4 H-10 Z" fill="#0b7285"/>`
+    muster: (a1, a2) => `<path d="M-10 27.4 H170 V29.2 H-10 Z" fill="#c92a2a"/><path d="M-10 30.6 H170 V32.4 H-10 Z" fill="#1c4f9c"/>`
       + `<path d="M70.5 11 V50 M37 27 Q40 39 38 50" stroke="#111" stroke-width=".7" opacity=".45"/><path d="M98 34 h6" stroke="#adb5bd" stroke-width="1.6" stroke-linecap="round"/>`
       + `<path d="M14 29 l4 -4 M15.5 31.2 l4 -4 M17 33.4 l4 -4" stroke="#111" stroke-width="1" opacity=".5"/>`
       + [35, 133.3].map(x => `<circle cx="${x}" cy="51.8" r="13.6" fill="#1a1a1a"/>`).join(""),
@@ -320,7 +320,7 @@ const AUTO = (() => {
   const WUNSCHAUTOS_SPAETER = {
     // IjonT: VW Käfer, eigene Gestaltung. Bisheriger Wagen: Variante 0 = "klassik", Lack dunkelrot #8c1d18,
     // Akzente orange #ff922b/lila #845ef7, Muster "zweifarbig", Felgen #f2c14e, ohne Flügel
-    "5f48d35c4b9b885cbed9e43d": { formName: "kaefer", f: KAEFER, lack: "#f3eee0", a1: "#f3eee0", a2: "#1f6f43", felge: "#e9ecef" },
+    "5f48d35c4b9b885cbed9e43d": { formName: "kaefer", f: KAEFER, lack: "#fbfbf8", a1: "#fbfbf8", a2: "#1f6f43", felge: "#e9ecef" },
     // Sutti: Mitsubishi Lancer Evo
     "5f48da9c4b9b885cbedd3b8d": { formName: "evo", f: EVO, lack: "#e01818", a1: "#17181b", a2: "#f8f9fa", felge: "#2b2d31", mitFluegel: true, fluegelFarbe: "#2b2d31" },
     // PizzaPasta: Fiat 500
