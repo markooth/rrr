@@ -182,18 +182,21 @@ const AUTO = (() => {
   // DeLorean-Stil (ChrisDangerous): flacher Keil aus gebürstetem Edelstahl, schwarze Zierleiste unten,
   // Lamellen über der Heckscheibe. Proportionen nach den echten Maßen (4,21 m lang, 1,14 m hoch, 2,41 m Radstand)
   const DELOREAN = {
-    body: "M6 56 L5 34 L7 31.5 L22 30 L58 22.6 Q60 22 64 22 L86 22 Q89 22 91 23 L113 32 L150 37 Q156 38 156.5 41 L157 56 Z",
-    fenster: ["M61 25 Q62 24.5 64.5 24.5 L86 24.5 L103 32 L58 32 Z"],
-    glanz: "M90 25 L95 27.2 L90 32 L85 32 Z",
-    raeder: [38.5, 126], r: 11.6, cy: 52.4,
-    licht: [150, 42], name: [82, 42], band: 40, front: 157, heck: 6,
-    muster: (a1, a2) => `<path d="M-10 49 H170 V60 H-10 Z" fill="${a2}"/>`
-      + `<path d="M-10 38.5 H170" stroke="${a2}" stroke-width=".8" opacity=".55"/>`
-      + Array.from({ length: 9 }, (_, i) => `<path d="M-10 ${26 + i * 3} H170" stroke="#fff" stroke-width=".5" opacity=".35"/>`).join("")
-      + `<path d="M58 24.5 V48 M104 32.5 V48" stroke="${a2}" stroke-width=".7" opacity=".5"/>`,
-    // Lamellen über der Heckscheibe
-    davor: (lack, ink) => `<path d="M24 30.2 L57 23.6 L58 25.2 L26 31.2 Z" fill="#1b2a38"/>` + [30, 36, 42, 48, 54].map(x => `<path d="M${x} ${30.9 - (x - 24) * 0.2} l1.2 ${-1.6 + 0}" stroke="${lack}" stroke-width="1.6"/>`).join(""),
+    // nach Seitenfoto: flacher Keil, lange Haube, dreieckige hintere Seitenscheibe, schwarzer Doppelstreifen
+    body: "M7 54 L5 49 L4 42 L6.5 31 L10 29.8 L15 27.5 L53.6 22.1 Q56 21.8 60 21.9 L79.4 22.8 L105.2 33.7 L151.3 38.7 Q155.5 39.5 156.4 42.1 L157 47 L152.5 54.5 L150 57.3 L10 57.3 Z",
+    fenster: ["M16.5 31.6 L46.6 23.9 L46.2 31.6 Z", "M57.8 23.6 L79.6 23.6 L87.6 33.4 L57.8 33.4 Z", "M48.4 23.8 H51.6 V32.6 H48.4 Z"],
+    glanz: "M66 24 L71 24 L64 33.2 L59 33.2 Z",
+    raeder: [36.8, 126], r: 11.8, cy: 52.2,
+    licht: [151, 40.5], name: [86, 40.6], band: 40, front: 157, heck: 5,
+    muster: (a1, a2) => Array.from({ length: 10 }, (_, i) => `<path d="M-10 ${24 + i * 3} H170" stroke="#fff" stroke-width=".5" opacity=".3"/>`).join("")
+      + `<path d="M-10 41.3 H170 V46 H-10 Z" fill="${a2}"/><path d="M8 43.4 H150 V44 H8 Z" fill="#c9ced3" opacity=".8"/>`
+      + `<path d="M-10 53.5 H170 V60 H-10 Z" fill="${a2}"/>`
+      + `<path d="M52.5 22.5 V53 M93.5 34 L88 53.5" stroke="#495057" stroke-width=".7" opacity=".6"/>`,
+    // Lamellen in der hinteren Seitenscheibe, schwarze Stoßfänger vorn und hinten
+    davor: (lack, ink) => [19, 21.5, 24].map(x => `<path d="M${x} ${31.2 - (x - 16.5) * 0.25} L${x + 1.5} ${31.4}" stroke="${lack}" stroke-width="1"/>`).join("")
+      + `<rect x="3" y="41" width="6" height="6" rx="1" fill="${ink}"/><rect x="152" y="43.5" width="6" height="5.5" rx="1" fill="${ink}"/>`,
   };
+
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
     // moorhead: VW Bulli T1 hellblau/weiß mit Dachflügel. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
