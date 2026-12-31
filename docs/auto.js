@@ -221,7 +221,7 @@ const AUTO = (() => {
     glanz: "M70 13.2 L75 13.2 L68 27.3 L64 27.3 L64 22 Z",
     raeder: [33, 124], r: 10.5, cy: 53.5, weisswand: true,
     licht: [146.5, 38.5], name: [78, 40.5], band: 33, front: 152, heck: 6,
-    muster: (a1, a2) => `<path d="M-10 30 H170 V31.8 H-10 Z M-10 33.2 H170 V35 H-10 Z" fill="${a2}"/>`
+    muster: (a1, a2) => `<path d="M-10 30 H170 V31.8 H-10 Z" fill="#c92a2a"/><path d="M-10 33.2 H170 V35 H-10 Z" fill="#1c4f9c"/>`
       + `<path d="M86 13.5 L91 27.5" stroke="#111" stroke-width=".8"/><path d="M62 28 V50 M99 30 Q101 40 100 50" stroke="#111" stroke-width=".7" opacity=".45"/><path d="M90 37 h6" stroke="#adb5bd" stroke-width="1.6" stroke-linecap="round"/>`
       + `<path d="M17 28 l4 -4 M18.5 30 l4 -4 M20 32 l4 -4" stroke="#111" stroke-width="1" opacity=".5"/>`
       + [33, 124].map(x => `<circle cx="${x}" cy="53.5" r="12" fill="#1a1a1a"/>`).join(""),
