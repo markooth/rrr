@@ -243,6 +243,32 @@ const AUTO = (() => {
 
 
 
+  const VESPA = {
+    // Motorroller mit Fahrer: Motorhaube hinten, Trittbrett, Beinschild, Lenkkopf mit Scheinwerfer
+    body: "M18 47 Q11 40 15 32 Q21 22.5 38 22 L72 22 Q79 23 79 31 L80 44 L100 44 Q101 20 111 3 L117 3 Q113 22 115 50 L58 51 L56 46 Q40 41.5 18 47 Z",
+    fenster: [],
+    glanz: "M22 29 Q28 24.5 40 24.5 L38 27.5 Q30 27.5 25 31 Z",
+    raeder: [40, 128], r: 10, cy: 54, oben: -24,
+    licht: [121.5, -1.5], name: [50, 38.5], nummer: [24, 35], band: 30, front: 128, heck: 15,
+    muster: (a1, a2) => `<path d="M-10 42 H170 V43.6 H-10 Z" fill="${a2}"/><path d="M104 40 Q106 22 113 6" fill="none" stroke="${a2}" stroke-width="1.4"/>`,
+    // Sitzbank, Lenker und Fahrer vor dem Roller
+    davor: (lack, ink) => `<path d="M30 22 Q31 15.5 39 15.5 L71 15.5 Q77.5 15.5 78 22 Z" fill="#212529" stroke="${ink}" stroke-width="1.2"/>`
+      + `<rect x="80" y="43.4" width="20" height="2.4" fill="#343a40"/><circle cx="15.6" cy="35" r="1.8" fill="#e03131" stroke="${ink}" stroke-width=".6"/>`
+      + `<path d="M113 3 L112 -2" stroke="${ink}" stroke-width="3"/><path d="M98 -5 L106 -3" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>`
+      + `<path d="M104 -2 L117 -4.5 Q123 -5 123 0 L120.5 2.5 L106 2.5 Z" fill="${lack}" stroke="${ink}" stroke-width="1.2"/>`
+      // Fahrer: Overall weiß mit roten Ärmeln, Helm weiß mit Streifen
+      + `<path d="M62 14 L86 11" stroke="${ink}" stroke-width="8" stroke-linecap="round"/><path d="M62 14 L86 11" stroke="#f1f3f5" stroke-width="6" stroke-linecap="round"/>`
+      + `<path d="M86 11 L95 40" stroke="${ink}" stroke-width="7" stroke-linecap="round"/><path d="M86 11 L95 40" stroke="#f1f3f5" stroke-width="5" stroke-linecap="round"/>`
+      + `<path d="M91.5 33 L95 43.5 L101 43.5 L100 40 L96 31.5 Z" fill="#212529" stroke="${ink}" stroke-width=".8"/>`
+      + `<path d="M55 16 Q53.5 3 62 -6.5 L72 -6.5 Q75 4 70 16 Z" fill="#f1f3f5" stroke="${ink}" stroke-width="1.2"/>`
+      + `<path d="M70 -4 L81 4 L98 -4" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 -4 L81 4 L98 -4" fill="none" stroke="#c92a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`
+      + `<circle cx="99" cy="-4.5" r="2.4" fill="#212529"/>`
+      + `<circle cx="68" cy="-13" r="7" fill="#fff" stroke="${ink}" stroke-width="1.2"/><path d="M61.5 -15 Q68 -21 74.5 -15" fill="none" stroke="#c92a2a" stroke-width="2"/><path d="M69.5 -14.5 L75 -13.5 Q75.6 -10.5 74 -9 L69.5 -9.5 Z" fill="#1b2a38"/>`,
+    // Vorderradschwinge und Kotflügel über dem Vorderrad
+    kotfluegel: (lack, ink) => `<path d="M117 42 L128 54" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`
+      + `<path d="M115.5 47 Q117 39 128 38.5 Q138.5 39 141 46.5 L138 47.5 Q135 42.5 128 42.5 Q121 42.5 118.5 48 Z" fill="${lack}" stroke="${ink}" stroke-width="1.2"/>`,
+  };
+
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
     // moorhead: VW Bulli T1 hellblau/weiß mit Dachflügel. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
@@ -254,6 +280,9 @@ const AUTO = (() => {
     // mik_muc: Porsche 911 Turbo (930). Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
     // Variante 0 = "coupe", Lack grün #2f9e44, Akzente schwarz #212529/gelb #ffd43b, Muster "pfeile", Felgen #343a40, schwarzer Heckflügel
     "5f48d35b07fda652fc3fb6e9": { formName: "porsche930", f: PORSCHE930, lack: "#b9a46c", a1: "#cbb987", a2: "#1d1f22", felge: "#212529", mitFluegel: true, fluegelFarbe: "#1d1f22" },
+    // Garnet: Vespa-Roller mit Fahrer. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
+    // Variante 0 = "raid", Lack dunkelblau #1b2a4a, Akzente orange #ff922b/hellgrau #f1f3f5, Muster "dach", Felgen #343a40
+    "5f48cf0c07fda652fc3f2f67": { formName: "vespa", f: VESPA, lack: "#2f5fae", a1: "#2f5fae", a2: "#f1f3f5", felge: "#ced4da" },
     "65db47f2219ff333ea1bf1cb": { formName: "bulli", f: BULLI, lack: "#fffdf7", a1: "#8a1220", a2: "#e9ecef", felge: "#f1f3f5" }, // Frau J
   };
   // Vorgemerkte Wunschautos: erst aktiv, wenn der Spieler in der Ruhmeshalle ist (Eintrag dann nach WUNSCHAUTOS verschieben)
