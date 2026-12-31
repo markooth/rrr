@@ -244,30 +244,34 @@ const AUTO = (() => {
 
 
   const VESPA = {
-    // Motorroller mit Fahrer: Motorhaube hinten, Trittbrett, Beinschild, Lenkkopf mit Scheinwerfer
-    body: "M18 47 Q11 40 15 32 Q21 22.5 38 22 L72 22 Q79 23 79 31 L80 44 L100 44 Q101 20 111 3 L117 3 Q113 22 115 50 L58 51 L56 46 Q40 41.5 18 47 Z",
+    // Motorroller mit Fahrer: runde Motorhaube hinten, hohe Sitzbank, tiefes Trittbrett,
+    // geschwungenes Beinschild bis zum Lenkkopf, eigener Kotflügel über dem Vorderrad
+    body: "M12 50 Q9.5 40 17 32.5 Q25 25 36 24 L70 24 Q75 24.5 74 29.5 Q67 35.5 67 41.5 Q67.5 46.5 74 46.5 L100 46.5 Q105.5 46 105.5 40 Q105 28 109 16 Q112 7 111.5 1.5 L117.5 1.5 Q119.5 11 119 21 Q118.5 33 123 40.5 L119 44.5 Q114 50.5 106 51 L62 51 Q58 51 56 47.5 Q44 44.5 30 46.5 Q19 48 12 50 Z",
     fenster: [],
-    glanz: "M22 29 Q28 24.5 40 24.5 L38 27.5 Q30 27.5 25 31 Z",
-    raeder: [40, 128], r: 10, cy: 54, oben: -24,
-    licht: [121.5, -1.5], name: [50, 38.5], nummer: [24, 35], band: 30, front: 128, heck: 15,
-    muster: (a1, a2) => `<path d="M-10 42 H170 V43.6 H-10 Z" fill="${a2}"/><path d="M104 40 Q106 22 113 6" fill="none" stroke="${a2}" stroke-width="1.4"/>`,
-    // Sitzbank, Lenker und Fahrer vor dem Roller
-    davor: (lack, ink) => `<path d="M30 22 Q31 15.5 39 15.5 L71 15.5 Q77.5 15.5 78 22 Z" fill="#212529" stroke="${ink}" stroke-width="1.2"/>`
-      + `<rect x="80" y="43.4" width="20" height="2.4" fill="#343a40"/><circle cx="15.6" cy="35" r="1.8" fill="#e03131" stroke="${ink}" stroke-width=".6"/>`
-      + `<path d="M113 3 L112 -2" stroke="${ink}" stroke-width="3"/><path d="M98 -5 L106 -3" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>`
-      + `<path d="M104 -2 L117 -4.5 Q123 -5 123 0 L120.5 2.5 L106 2.5 Z" fill="${lack}" stroke="${ink}" stroke-width="1.2"/>`
+    glanz: "M20 31 Q27 26.5 38 26 L36.5 28.6 Q28 29 22.5 33 Z",
+    raeder: [42, 130], r: 9.5, cy: 54.5, oben: -24,
+    licht: [123.6, -1.6], name: [47, 38.5], nummer: [128, 33], band: 30, front: 130, heck: 12,
+    muster: (a1, a2) => `<path d="M12 45 Q36 40.5 66 44.5" fill="none" stroke="${a2}" stroke-width="1.3"/><path d="M107.5 42 Q107 28 111 16 Q113.5 8 113.5 3" fill="none" stroke="${a2}" stroke-width="1.2"/>`
+      + `<path d="M19 40.5 h9 M18.6 42.6 h9" stroke="#111" stroke-width=".9" opacity=".45"/>`,
+    // Sitzbank, Trittbrettgummi, Rücklicht, Lenkkopf und Fahrer
+    davor: (lack, ink) => `<path d="M23 24.5 Q23 17 31 17 L68 17 Q76 17 76 22 L75 24.5 Z" fill="#212529" stroke="${ink}" stroke-width="1.2"/><path d="M30 19 H66" stroke="#495057" stroke-width="1.2" stroke-linecap="round"/>`
+      + `<rect x="74" y="45.2" width="30" height="2.2" fill="#343a40"/><rect x="8.6" y="33.5" width="4" height="4.5" rx="1" fill="#e03131" stroke="${ink}" stroke-width=".6"/>`
+      + `<path d="M114.5 1.5 L114 -3" stroke="${ink}" stroke-width="3"/><path d="M99 -3.5 L107 -1.5" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`
+      + `<path d="M106.5 -1 Q108.5 -5.5 114 -5.5 L121 -5.5 Q125 -5.5 125 -1 L124.5 2.5 L108 2.8 Z" fill="${lack}" stroke="${ink}" stroke-width="1.2"/>`
       // Fahrer: Overall weiß mit roten Ärmeln, Helm weiß mit Streifen
-      + `<path d="M62 14 L86 11" stroke="${ink}" stroke-width="8" stroke-linecap="round"/><path d="M62 14 L86 11" stroke="#f1f3f5" stroke-width="6" stroke-linecap="round"/>`
-      + `<path d="M86 11 L95 40" stroke="${ink}" stroke-width="7" stroke-linecap="round"/><path d="M86 11 L95 40" stroke="#f1f3f5" stroke-width="5" stroke-linecap="round"/>`
-      + `<path d="M91.5 33 L95 43.5 L101 43.5 L100 40 L96 31.5 Z" fill="#212529" stroke="${ink}" stroke-width=".8"/>`
-      + `<path d="M55 16 Q53.5 3 62 -6.5 L72 -6.5 Q75 4 70 16 Z" fill="#f1f3f5" stroke="${ink}" stroke-width="1.2"/>`
-      + `<path d="M70 -4 L81 4 L98 -4" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 -4 L81 4 L98 -4" fill="none" stroke="#c92a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`
-      + `<circle cx="99" cy="-4.5" r="2.4" fill="#212529"/>`
+      + `<path d="M62 15 L88 12.5" stroke="${ink}" stroke-width="8" stroke-linecap="round"/><path d="M62 15 L88 12.5" stroke="#f1f3f5" stroke-width="6" stroke-linecap="round"/>`
+      + `<path d="M88 12.5 L96 40" stroke="${ink}" stroke-width="7" stroke-linecap="round"/><path d="M88 12.5 L96 40" stroke="#f1f3f5" stroke-width="5" stroke-linecap="round"/>`
+      + `<path d="M92.5 33.5 L95.5 45 L102.5 45 L101.5 41 L97 32 Z" fill="#212529" stroke="${ink}" stroke-width=".8"/>`
+      + `<path d="M55 17 Q53.5 3 62 -6.5 L72 -6.5 Q75 4 70 17 Z" fill="#f1f3f5" stroke="${ink}" stroke-width="1.2"/>`
+      + `<path d="M70 -4 L81 4 L99 -3.5" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 -4 L81 4 L99 -3.5" fill="none" stroke="#c92a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`
+      + `<circle cx="100" cy="-3.8" r="2.4" fill="#212529"/>`
       + `<circle cx="68" cy="-13" r="7" fill="#fff" stroke="${ink}" stroke-width="1.2"/><path d="M61.5 -15 Q68 -21 74.5 -15" fill="none" stroke="#c92a2a" stroke-width="2"/><path d="M69.5 -14.5 L75 -13.5 Q75.6 -10.5 74 -9 L69.5 -9.5 Z" fill="#1b2a38"/>`,
-    // Vorderradschwinge und Kotflügel über dem Vorderrad
-    kotfluegel: (lack, ink) => `<path d="M117 42 L128 54" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`
-      + `<path d="M115.5 47 Q117 39 128 38.5 Q138.5 39 141 46.5 L138 47.5 Q135 42.5 128 42.5 Q121 42.5 118.5 48 Z" fill="${lack}" stroke="${ink}" stroke-width="1.2"/>`,
+    // Haube reicht über das Hinterrad, Federbein und Kotflügel vorn
+    kotfluegel: (lack, ink) => `<path d="M30 43.5 L57 43.5 L56 47.5 Q44 44.5 30 46.5 Z" fill="${lack}"/><path d="M30 46.5 Q44 44.5 56 47.5" fill="none" stroke="${ink}" stroke-width="1.7"/>`
+      + `<path d="M121 43 L130 54.5" stroke="${ink}" stroke-width="3" stroke-linecap="round"/><path d="M123 45.5 l3 -2 M124.5 47.5 l3 -2 M126 49.5 l3 -2" stroke="#868e96" stroke-width="1"/>`
+      + `<path d="M118.5 50 Q120 39.5 131 39 Q142 39.5 146 47 L142.5 48 Q139 43.5 131 43.5 Q123.5 43.5 121.5 50 Z" fill="${lack}" stroke="${ink}" stroke-width="1.2"/>`,
   };
+
 
   const ENTE = {
     // Citroën-2CV-Stil: hohe runde Dachlinie, freistehende Kotflügel, Hinterrad halb verdeckt
