@@ -107,12 +107,33 @@ const AUTO = (() => {
       + [25, 133].map(x => `<path d="M${x - 17} 54 Q${x - 16} 35 ${x} 34.5 Q${x + 16} 35 ${x + 17} 54" fill="none" stroke="${ink}" stroke-width="2"/>`).join("")
       + `<path d="M142 57 H161" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/><path d="M40 58.5 H112" stroke="${ink}" stroke-width="2"/>`,
   };
+  // Lancia Stratos (hittmar_otzfeld): flacher Keil, kurzer Radstand, weiß mit grün-roten Streifen,
+  // gelbe Felgen, Zusatzscheinwerfer vorn, kleiner Heckspoiler
+  const STRATOS = {
+    body: "M6 56 L5 26 Q5 21 10 21 L44 19 L54 9 Q57 6.5 63 6.5 L80 6.5 Q86 6.5 92 10 L122 27 L148 33 Q155 35 156 41 L157 56 Z",
+    fenster: ["M56 10.5 Q58 9.5 62 9.5 L70 9.5 L70 20 L50 20 Z", "M74 9.5 L81 9.5 Q85 9.5 90 12.5 L104 21 L74 20.5 Z"],
+    glanz: "M77 10 L82 10 L76 20 L72 20 Z",
+    raeder: [37, 124], r: 13, cy: 51,
+    licht: [150, 45], name: [82, 41.5], band: 40, front: 157, heck: 5,
+    fluegel: "M2 17 L16 17.5 L15 21 L4 21 Z", pfosten: "M8 21 L8 21",
+    muster: (a1, a2) => `<path d="M48 35 H130 L127 46 H48 Z" fill="${a1}"/>`
+      + `<path d="M20 56 L42 22 L50 22 L28 56 Z" fill="${a1}"/><path d="M28 56 L50 22 L55 22 L33 56 Z" fill="${a2}"/><path d="M33 56 L55 22 L60 22 L38 56 Z" fill="${a1}"/>`
+      + `<path d="M-10 52 H170 V60 H-10 Z" fill="${a1}"/>`
+      + `<path d="M92 12 L124 28 L150 34 L150 36.5 L123 30.5 L91 14.5 Z" fill="${a2}"/><path d="M90 15.5 L122 32 L150 38 L150 40 L121 34 L89 17.5 Z" fill="${a1}"/>`
+      + `<path d="M55 6 H82 V8.5 H55 Z" fill="${a2}"/>`,
+    // Reihe Zusatzscheinwerfer auf der Front, Dachhutze in Grün
+    davor: (lack, ink) => `<path d="M60 6.5 L62 3 L72 3 L73 6.5 Z" fill="#0b6b3a" stroke="${ink}" stroke-width="1"/>`
+      + `<rect x="138" y="27.5" width="18" height="7" rx="3" fill="${ink}"/>` + [142, 147.5, 153].map(x => `<circle cx="${x}" cy="31" r="2.6" fill="#fff8c4" stroke="${ink}" stroke-width=".6"/>`).join(""),
+  };
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
     // moorhead: VW Bulli T1 hellblau/weiß mit Dachflügel. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
     // Variante 0 = "klassik", Lack #212529, Akzente #74c0fc/#1c7ed6, Muster "schraeg", Flügel #74c0fc
     // Brudi_Voeller: Renault Clio Rally3. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
     // Variante 0 = "hatchback", Lack hellgrau #f1f3f5, Akzente lila #845ef7/#212529, Muster "zweifarbig", Felgen #343a40, Heckflügel schwarz
+    // hittmar_otzfeld: Lancia Stratos. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
+    // Variante 0 = "klassik", Lack dunkelblau #1b2a4a, Akzente pink #f06595/grün #40c057, Muster "streifen", Felgen #f2c14e, ohne Flügel
+    "5f48dca24b9b885cbeddef3c": { formName: "stratos", f: STRATOS, lack: "#fbfbf8", a1: "#0b6b3a", a2: "#d7262e", felge: "#f2c14e", mitFluegel: true, fluegelFarbe: "#fbfbf8" },
     "627d59edb6c8d82028360933": { formName: "clio", f: CLIO, lack: "#33363b", a1: "#1c6fe0", a2: "#17181b", felge: "#17181b", mitFluegel: true, fluegelFarbe: "#111" },
     "5f48cf954b9b885cbed9748a": { formName: "bulli", f: BULLI_FLUEGEL, lack: "#ffffff", a1: "#74c0fc", a2: "#ffffff", felge: "#f1f3f5", mitFluegel: true, fluegelFarbe: "#74c0fc", mitLicht: true },
     "65db47f2219ff333ea1bf1cb": { formName: "bulli", f: BULLI, lack: "#fffdf7", a1: "#8a1220", a2: "#e9ecef", felge: "#f1f3f5" }, // Frau J
