@@ -179,11 +179,29 @@ const AUTO = (() => {
     // Frontsplitter mit Canards
     davor: (lack, ink) => `<path d="M138 57.5 H160" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/><path d="M150 49 L158 47.5 M151 52 L158.5 51" stroke="${ink}" stroke-width="1.4"/>`,
   };
+  // DeLorean-Stil (ChrisDangerous): flacher Keil aus gebürstetem Edelstahl, schwarze Zierleiste unten,
+  // Lamellen über der Heckscheibe. Proportionen nach den echten Maßen (4,21 m lang, 1,14 m hoch, 2,41 m Radstand)
+  const DELOREAN = {
+    body: "M6 56 L5 34 L7 31.5 L22 30 L58 22.6 Q60 22 64 22 L86 22 Q89 22 91 23 L113 32 L150 37 Q156 38 156.5 41 L157 56 Z",
+    fenster: ["M61 25 Q62 24.5 64.5 24.5 L86 24.5 L103 32 L58 32 Z"],
+    glanz: "M90 25 L95 27.2 L90 32 L85 32 Z",
+    raeder: [38.5, 126], r: 11.6, cy: 52.4,
+    licht: [150, 42], name: [82, 42], band: 40, front: 157, heck: 6,
+    muster: (a1, a2) => `<path d="M-10 49 H170 V60 H-10 Z" fill="${a2}"/>`
+      + `<path d="M-10 38.5 H170" stroke="${a2}" stroke-width=".8" opacity=".55"/>`
+      + Array.from({ length: 9 }, (_, i) => `<path d="M-10 ${26 + i * 3} H170" stroke="#fff" stroke-width=".5" opacity=".35"/>`).join("")
+      + `<path d="M58 24.5 V48 M104 32.5 V48" stroke="${a2}" stroke-width=".7" opacity=".5"/>`,
+    // Lamellen über der Heckscheibe
+    davor: (lack, ink) => `<path d="M24 30.2 L57 23.6 L58 25.2 L26 31.2 Z" fill="#1b2a38"/>` + [30, 36, 42, 48, 54].map(x => `<path d="M${x} ${30.9 - (x - 24) * 0.2} l1.2 ${-1.6 + 0}" stroke="${lack}" stroke-width="1.6"/>`).join(""),
+  };
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
     // moorhead: VW Bulli T1 hellblau/weiß mit Dachflügel. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
     // Variante 0 = "klassik", Lack #212529, Akzente #74c0fc/#1c7ed6, Muster "schraeg", Flügel #74c0fc
     "5f48cf954b9b885cbed9748a": { formName: "bulli", f: BULLI_FLUEGEL, lack: "#ffffff", a1: "#74c0fc", a2: "#ffffff", felge: "#f1f3f5", mitFluegel: true, fluegelFarbe: "#74c0fc", mitLicht: true },
+    // ChrisDangerous: DeLorean-Stil. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
+    // Variante 0 = "klassik", Lack lila #7048e8, Akzente hellblau #74c0fc/orange #ff922b, Muster "dach", Felgen #f2c14e, Heckflügel hellblau
+    "5f48dbdc4b9b885cbedd84a7": { formName: "delorean", f: DELOREAN, lack: "#c9ced3", a1: "#8a929a", a2: "#1d1f22", felge: "#adb5bd" },
     "65db47f2219ff333ea1bf1cb": { formName: "bulli", f: BULLI, lack: "#fffdf7", a1: "#8a1220", a2: "#e9ecef", felge: "#f1f3f5" }, // Frau J
   };
   // Vorgemerkte Wunschautos: erst aktiv, wenn der Spieler in der Ruhmeshalle ist (Eintrag dann nach WUNSCHAUTOS verschieben)
