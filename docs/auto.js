@@ -92,11 +92,21 @@ const AUTO = (() => {
   // Clio Rally3 (Brudi_Voeller): Schrägheck in Anthrazit mit kantigen blauen Flächen,
   // großer schwarzer Heckflügel auf Schwanenhälsen, blaue Dachhutze, schwarze Felgen
   const CLIO = {
-    ...FORMEN.hatchback,
-    fluegel: "M10 -7 L50 -6 L49 -0.5 L12 -1.5 Z M10 -10 L9 2 M50 -9 L49 3",
-    pfosten: "M42 6 Q41 1 38 -1 M30 18 Q28 6 24 -1",
-    muster: (a1, a2) => `<path d="M-10 42 L20 30 L32 40 L14 58 L-10 58 Z" fill="${a1}"/><path d="M36 58 L52 36 L66 34 L50 58 Z" fill="${a2}"/><path d="M64 58 L82 32 L94 32 L78 58 Z" fill="${a1}"/><path d="M90 30 L120 24 L113 36 L96 36 Z" fill="${a1}"/><path d="M118 58 L134 36 L166 34 L166 58 Z" fill="${a1}"/><path d="M30 23 L110 23 L108 25.5 L30 25.5 Z" fill="${a1}"/><path d="M98 58 L112 42 L122 42 L108 58 Z" fill="${a2}"/>`,
-    davor: () => `<path d="M58 4 L61 -1.5 L77 -1.5 L79 4 Z" fill="#1c6fe0" stroke="#111" stroke-width="1"/>`,
+    // Clio V: kurze Front, lange flache Frontscheibe, Dach fällt nach hinten ab, steile Heckklappe, Frontsplitter
+    body: "M6 57 L3 38 Q4 29 10 25 L31 8 Q35 4 43 4 L86 4 Q92 4 96 8 L117 23 L146 28 Q155 30 156 39 L157 51 L162 54 L162 57 Z",
+    fenster: ["M27 20 L39 9 Q42 7 47 7 L62 7 L62 21 L26 21 Z", "M66 7 L86 7 Q91 7 94 10 L108 21 L66 21 Z", "M10 25 L29 9 L31 11 L14 26 Z"],
+    glanz: "M70 8 L76 8 L65 21 L59 21 Z",
+    raeder: [33, 127], r: 13, cy: 51,
+    licht: [141, 32], name: [82, 37], band: 40, front: 157, heck: 4,
+    // großer Heckflügel auf Schwanenhälsen, ragt über das Heck hinaus
+    fluegel: "M-6 -9 L42 -8 L41 -3 L-4 -4 Z M-6 -12 L-7 1 M42 -11 L41 2",
+    pfosten: "M30 8 Q31 1 27 -3 M15 20 Q18 4 12 -3",
+    oben: -20,
+    muster: (a1, a2) => `<path d="M-10 44 L18 30 L30 40 L12 60 L-10 60 Z" fill="${a1}"/><path d="M38 60 L54 36 L66 34 L50 60 Z" fill="${a2}"/><path d="M64 60 L82 32 L94 32 L78 60 Z" fill="${a1}"/><path d="M94 30 L122 25 L114 36 L98 36 Z" fill="${a1}"/><path d="M120 60 L134 37 L166 34 L166 60 Z" fill="${a1}"/><path d="M24 23 L112 23 L110 25.5 L24 25.5 Z" fill="${a1}"/><path d="M98 60 L112 43 L122 43 L108 60 Z" fill="${a2}"/>`,
+    // blaue Dachhutze, ausgestellte Radläufe, schwarzer Frontsplitter
+    davor: (lack, ink) => `<path d="M60 4 L63 -1.5 L78 -1.5 L80 4 Z" fill="#1c6fe0" stroke="${ink}" stroke-width="1"/>`
+      + [33, 127].map(x => `<path d="M${x - 19} 53 Q${x - 18} 33 ${x} 32 Q${x + 18} 33 ${x + 19} 53" fill="none" stroke="${ink}" stroke-width="2.2"/>`).join("")
+      + `<path d="M140 56 H163" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`,
   };
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
