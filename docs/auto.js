@@ -89,10 +89,22 @@ const AUTO = (() => {
   };
   // Bulli mit großem Dachflügel über dem Heck (moorhead)
   const BULLI_FLUEGEL = { ...BULLI, fluegel: "M-18 -24 L34 -23 L33 -17 L-15 -18 Z M-18 -26 L-16 -15 M34 -25 L33 -15", pfosten: "M5 -9 L3 -18 M24 -9 L23 -17", oben: -28 };
+  // Clio Rally3 (Brudi_Voeller): Schrägheck in Anthrazit mit kantigen blauen Flächen,
+  // großer schwarzer Heckflügel auf Schwanenhälsen, blaue Dachhutze, schwarze Felgen
+  const CLIO = {
+    ...FORMEN.hatchback,
+    fluegel: "M10 -7 L50 -6 L49 -0.5 L12 -1.5 Z M10 -10 L9 2 M50 -9 L49 3",
+    pfosten: "M42 6 Q41 1 38 -1 M30 18 Q28 6 24 -1",
+    muster: (a1, a2) => `<path d="M-10 42 L20 30 L32 40 L14 58 L-10 58 Z" fill="${a1}"/><path d="M36 58 L52 36 L66 34 L50 58 Z" fill="${a2}"/><path d="M64 58 L82 32 L94 32 L78 58 Z" fill="${a1}"/><path d="M90 30 L120 24 L113 36 L96 36 Z" fill="${a1}"/><path d="M118 58 L134 36 L166 34 L166 58 Z" fill="${a1}"/><path d="M30 23 L110 23 L108 25.5 L30 25.5 Z" fill="${a1}"/><path d="M98 58 L112 42 L122 42 L108 58 Z" fill="${a2}"/>`,
+    davor: () => `<path d="M58 4 L61 -1.5 L77 -1.5 L79 4 Z" fill="#1c6fe0" stroke="#111" stroke-width="1"/>`,
+  };
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
     // moorhead: VW Bulli T1 hellblau/weiß mit Dachflügel. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
     // Variante 0 = "klassik", Lack #212529, Akzente #74c0fc/#1c7ed6, Muster "schraeg", Flügel #74c0fc
+    // Brudi_Voeller: Renault Clio Rally3. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
+    // Variante 0 = "hatchback", Lack hellgrau #f1f3f5, Akzente lila #845ef7/#212529, Muster "zweifarbig", Felgen #343a40, Heckflügel schwarz
+    "627d59edb6c8d82028360933": { formName: "clio", f: CLIO, lack: "#33363b", a1: "#1c6fe0", a2: "#17181b", felge: "#17181b", mitFluegel: true, fluegelFarbe: "#111" },
     "5f48cf954b9b885cbed9748a": { formName: "bulli", f: BULLI_FLUEGEL, lack: "#ffffff", a1: "#74c0fc", a2: "#ffffff", felge: "#f1f3f5", mitFluegel: true, fluegelFarbe: "#74c0fc", mitLicht: true },
     "65db47f2219ff333ea1bf1cb": { formName: "bulli", f: BULLI, lack: "#fffdf7", a1: "#8a1220", a2: "#e9ecef", felge: "#f1f3f5" }, // Frau J
   };
