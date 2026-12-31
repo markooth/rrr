@@ -220,25 +220,25 @@ const AUTO = (() => {
   // Käfer (IjonT): frei gezeichnet ohne Vorlage, eigene Gestaltung ohne Filmlackierung.
   // Kuppeldach, abfallende Motorhaube mit Lüftungsschlitzen, tropfenförmige Kotflügel mit Scheinwerfer, Trittbrett
   const KAEFER = {
-    // Proportionen nach echten Maßen (Länge 4,08 m, Höhe 1,50 m, Radstand 2,40 m): flachere Kuppel,
+    // kompakter (horizontal auf 86 %), Proportionen nach echten Maßen (Länge 4,08 m, Höhe 1,50 m, Radstand 2,40 m): flachere Kuppel,
     // lang abfallendes Heck, kurze abfallende Haube, kleinere Räder, vorn mehr Überhang
-    body: "M7 50 L5.5 45 Q5.5 39.5 9.5 35 C12 21 36 8.5 78 8.5 Q92 8.6 99.5 12 L109.5 24.5 Q134 26 146.5 31 Q153 34.5 154 40 L155 50 Z",
-    fenster: ["M77.5 26 L77.5 12.2 Q90 11.8 97 14.2 L105.5 26 Z", "M73 26 L73 12.2 Q50 12.6 38 18.5 Q33 21.5 30.5 26 Z"],
-    glanz: "M87 13.2 L92 13.6 L85 25.6 L80 25.6 Z",
-    raeder: [40, 128], r: 11, cy: 53, weisswand: true,
-    licht: [149.5, 35], name: [92, 41.5], band: 30, front: 157, heck: 6,
-    muster: (a1, a2) => `<path d="M-10 27.6 H170 V29.4 H-10 Z" fill="#c92a2a"/><path d="M-10 30.8 H170 V32.6 H-10 Z" fill="#1c4f9c"/>`
-      + `<path d="M75.2 13 V50" stroke="#111" stroke-width=".7" opacity=".45"/><path d="M100 35 h6" stroke="#adb5bd" stroke-width="1.6" stroke-linecap="round"/>`
-      + `<path d="M15 27.5 l4 -4 M17 29.5 l4 -4 M19 31.5 l4 -4" stroke="#111" stroke-width="1" opacity=".5"/>`
-      + [40, 128].map(x => `<circle cx="${x}" cy="53" r="12.4" fill="#1a1a1a"/>`).join(""),
+    body: "M17.2 50 L15.9 45 Q15.9 39.5 19.4 35 C21.5 21 42.2 8.5 78.3 8.5 Q90.3 8.6 96.8 12 L105.4 24.5 Q126.4 26 137.2 31 Q142.8 34.5 143.6 40 L144.5 50Z",
+    fenster: ["M77.8 26 L77.8 12.2 Q88.6 11.8 94.6 14.2 L101.9 26Z", "M74 26 L74 12.2 Q54.2 12.6 43.9 18.5 Q39.6 21.5 37.4 26Z"],
+    glanz: "M86 13.2 L90.3 13.6 L84.3 25.6 L80 25.6Z",
+    raeder: [45.6, 121.3], r: 11, cy: 53, weisswand: true,
+    licht: [139.8, 35], name: [90.3, 41.5], band: 30, front: 146.2, heck: 16.4,
+    muster: (a1, a2) => `<path d="M2.6 27.6 H157.4 V29.4 H2.6Z" fill="#c92a2a"/><path d="M2.6 30.8 H157.4 V32.6 H2.6Z" fill="#1c4f9c"/>`
+      + `<path d="M75.9 13 V50" stroke="#111" stroke-width=".7" opacity=".45"/><path d="M97.2 35 h5.2" stroke="#adb5bd" stroke-width="1.6" stroke-linecap="round"/>`
+      + `<path d="M24.1 27.5 l3.4 -4 M25.8 29.5 l3.4 -4 M27.5 31.5 l3.4 -4" stroke="#111" stroke-width="1" opacity=".5"/>`
+      + [45.6, 121.3].map(x => `<circle cx="${x}" cy="53" r="12.4" fill="#1a1a1a"/>`).join(""),
     kotfluegel: () => "",
     // freistehende Kotflügel mit Scheinwerfer vorn und Rücklicht hinten, Trittbrett, Chromstoßstangen
-    davor: (lack, ink) => `<path d="M5 53 Q4 40 15 34.5 Q27 29 40 30.5 Q53 32.5 57 53 Z" fill="${lack}" stroke="${ink}" stroke-width="1.5"/>`
-      + `<path d="M110 53 Q111 37 123 32.5 Q137 29 148.5 33.5 Q155 37.5 156 49 L155 53 Z" fill="${lack}" stroke="${ink}" stroke-width="1.5"/>`
-      + `<ellipse cx="150" cy="35.5" rx="2.8" ry="3.4" fill="#ffe066" stroke="${ink}" stroke-width="1"/>`
-      + `<path d="M5.6 40.5 Q6.6 38 9 37.7 L9.4 42.1 Q7 42.3 5.6 40.5 Z" fill="#e03131" stroke="${ink}" stroke-width=".6"/>`
-      + `<path d="M57 52.4 H110" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`
-      + `<path d="M1.5 50.5 H11 M151 50.5 H160" stroke="#dee2e6" stroke-width="3" stroke-linecap="round"/><path d="M1.5 50.5 H11 M151 50.5 H160" stroke="${ink}" stroke-width=".6" opacity=".5"/>`,
+    davor: (lack, ink) => `<path d="M15.5 53 Q14.6 40 24.1 34.5 Q34.4 29 45.6 30.5 Q56.8 32.5 60.2 53Z" fill="${lack}" stroke="${ink}" stroke-width="1.5"/>`
+      + `<path d="M105.8 53 Q106.7 37 117 32.5 Q129 29 138.9 33.5 Q144.5 37.5 145.4 49 L144.5 53Z" fill="${lack}" stroke="${ink}" stroke-width="1.5"/>`
+      + `<ellipse cx="140.2" cy="35.5" rx="2.8" ry="3.4" fill="#ffe066" stroke="${ink}" stroke-width="1"/>`
+      + `<path d="M16 40.5 Q16.9 38 18.9 37.7 L19.3 42.1 Q17.2 42.3 16 40.5Z" fill="#e03131" stroke="${ink}" stroke-width=".6"/>`
+      + `<path d="M60.2 52.4 H105.8" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`
+      + `<path d="M12.5 50.5 H20.7 M141.1 50.5 H148.8" stroke="#dee2e6" stroke-width="3" stroke-linecap="round"/><path d="M12.5 50.5 H20.7 M141.1 50.5 H148.8" stroke="${ink}" stroke-width=".6" opacity=".5"/>`,
   };
 
 
