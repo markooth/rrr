@@ -249,7 +249,7 @@ const AUTO = (() => {
     body: "M12 50 Q9.5 40 17 32.5 Q25 25 36 24 L70 24 Q75 24.5 74 29.5 Q67 35.5 67 41.5 Q67.5 46.5 74 46.5 L100 46.5 Q105.5 46 105.5 40 Q105 28 109 16 Q112 7 111.5 1.5 L117.5 1.5 Q119.5 11 119 21 Q118.5 33 123 40.5 L119 44.5 Q114 50.5 106 51 L62 51 Q60 51 59.5 53.5 Q42 51.5 22 53.5 Q13 53.5 12 50 Z",
     fenster: [],
     glanz: "M20 31 Q27 26.5 38 26 L36.5 28.6 Q28 29 22.5 33 Z",
-    raeder: [42, 130], r: 9.5, cy: 54.5, oben: -27,
+    raeder: [42, 130], r: 9.5, cy: 54.5, skala: 0.8, // kleiner als die Autos
     licht: [123.6, -1.6], name: [47, 38.5], nummer: [128, 33], band: 30, front: 130, heck: 12,
     muster: (a1, a2) => `<path d="M12 44 Q36 40 66 43.5" fill="none" stroke="${a2}" stroke-width="1.3"/><path d="M107.5 42 Q107 28 111 16 Q113.5 8 113.5 3" fill="none" stroke="${a2}" stroke-width="1.2"/>`
       + `<path d="M19 40.5 h9 M18.6 42.6 h9" stroke="#111" stroke-width=".9" opacity=".45"/>`,
@@ -413,7 +413,8 @@ const AUTO = (() => {
     const [nx, ny] = f.nummer || [f.raeder[1] - 4, f.cy - f.r - 9];
     const nr = opt.nummer != null ? `<circle cx="${nx}" cy="${ny}" r="6.5" fill="#fff" stroke="${ink}" stroke-width="1"/><text x="${nx}" y="${ny + 3.2}" text-anchor="middle" class="auto-nr">${esc(opt.nummer)}</text>` : "";
 
-    return `<g class="wagen ${opt.klasse || ""}" data-form="${formName}">
+    const sk = f.skala ? `<g transform="translate(80 64) scale(${f.skala}) translate(-80 -64)">` : "";
+    return `<g class="wagen ${opt.klasse || ""}" data-form="${formName}">${sk}
       <ellipse cx="80" cy="64.5" rx="${f.front / 2 + 4}" ry="3.2" fill="#000" opacity=".35"/>
       ${opt.staub ? `<g class="staub" fill="#e6dccb" opacity=".35"><ellipse cx="-14" cy="58" rx="22" ry="6"/><ellipse cx="-40" cy="56" rx="15" ry="4.5"/></g><g fill="#b79f7c" opacity=".9"><path d="M-6 60l5-3 3 4-4 3z"/><path d="M-20 54l4-2 2 3-3 2z"/><path d="M-30 61l3-2 2 3-3 1z"/></g>` : ""}
       ${opt.flamme ? `<path class="flamme" d="M${f.heck} 50 L${f.heck - 14} 47 L${f.heck - 8} 50 L${f.heck - 18} 52 L${f.heck} 53 Z" fill="#ff922b"/>` : ""}
@@ -434,7 +435,7 @@ const AUTO = (() => {
       <rect x="${f.raeder[0] + f.r + 4}" y="${f.cy - 2}" width="4" height="${64 - f.cy - 1}" fill="${a1}" stroke="${ink}" stroke-width=".8"/>`}
       ${f.raeder.map(rad).join("")}${f.kotfluegel ? f.kotfluegel(lack, ink) : ""}
       ${nr}
-    </g>`;
+    ${sk ? "</g>" : ""}</g>`;
   }
 
   /* Gemeinsame Definitionen (einmal pro SVG nötig) */
