@@ -213,22 +213,28 @@ const AUTO = (() => {
       + `<path d="M26 55 Q26.5 38 43.4 37.5 Q60 38 61 55" fill="none" stroke="${ink}" stroke-width="2"/>`,
   };
 
-  // Käfer (IjonT): Form nach Foto (gespiegelt), eigene Gestaltung ohne Filmlackierung:
-  // cremeweiß mit grünem Doppelstreifen, ausgestellte Kotflügel, Trittbrett, Chromstoßstangen, Weißwandreifen
+  // Käfer (IjonT): frei gezeichnet ohne Vorlage, eigene Gestaltung ohne Filmlackierung.
+  // Kuppeldach, abfallende Motorhaube mit Lüftungsschlitzen, tropfenförmige Kotflügel mit Scheinwerfer, Trittbrett
   const KAEFER = {
-    body: "M14 55 Q12 50 14.5 47 Q16 40 20.8 34.7 Q27 26 35.4 22 Q45 15.5 56.4 14.3 L77.4 14.3 Q88 14.5 94.1 16.8 L101.5 30.5 L131.8 34.7 Q138 37 141.3 41 L146 52 L146 55 Z",
-    fenster: ["M65.8 31.5 L65.8 19 Q76 18.4 85 19.2 Q88 19.6 89 21 L94.1 31.5 Z", "M63.7 32.6 L63.7 19.6 L52 19.6 Q44 21 39.6 28.4 Q39 31 41 31.2 Z"],
-    glanz: "M78 19.2 L83 19.4 L78 31.3 L73 31.3 Z",
-    raeder: [33.3, 123.5], r: 9.4, cy: 54.6, weisswand: true,
-    licht: [139, 38.5], name: [80, 46], band: 36, front: 157, heck: 4,
-    muster: (a1, a2) => `<path d="M-10 34 H170 V35.8 H-10 Z M-10 37.2 H170 V39 H-10 Z" fill="${a2}"/>` + [33.3, 123.5].map(x => `<circle cx="${x}" cy="54.6" r="11" fill="#1a1a1a"/>`).join(""),
+    body: "M14 50 Q10 44 12 36 Q14 28 22 22 Q32 13 48 10 Q62 8 74 9 Q86 10 93 15 L104 29 Q122 30 136 35 Q144 38 146 44 L147 50 Z",
+    fenster: ["M27.5 27.5 Q33 17.5 47 14.2 L60 13.2 L60 27.5 Z", "M63.5 13 L74 12.8 Q85 13.3 90 17.2 L98.5 27.5 L63.5 27.5 Z"],
+    glanz: "M70 13.2 L75 13.2 L68 27.3 L64 27.3 L64 22 Z",
+    raeder: [33, 124], r: 10.5, cy: 53.5, weisswand: true,
+    licht: [146.5, 38.5], name: [78, 40.5], band: 33, front: 152, heck: 6,
+    muster: (a1, a2) => `<path d="M-10 30 H170 V31.8 H-10 Z M-10 33.2 H170 V35 H-10 Z" fill="${a2}"/>`
+      + `<path d="M86 13.5 L91 27.5" stroke="#111" stroke-width=".8"/><path d="M62 28 V50 M99 30 Q101 40 100 50" stroke="#111" stroke-width=".7" opacity=".45"/><path d="M90 37 h6" stroke="#adb5bd" stroke-width="1.6" stroke-linecap="round"/>`
+      + `<path d="M17 28 l4 -4 M18.5 30 l4 -4 M20 32 l4 -4" stroke="#111" stroke-width="1" opacity=".5"/>`
+      + [33, 124].map(x => `<circle cx="${x}" cy="53.5" r="12" fill="#1a1a1a"/>`).join(""),
     kotfluegel: () => "",
-    // ausgestellte Kotflügel, Trittbrett und Chromstoßstangen
-    davor: (lack, ink) => `<path d="M10 55 Q9 42 22 39 Q33 37 44 40 Q52 43 53 55 Z" fill="${lack}" stroke="${ink}" stroke-width="1.5"/>`
-      + `<path d="M104 55 Q104 43 113 40 Q124 37 135 40 Q145 43 148 55 Z" fill="${lack}" stroke="${ink}" stroke-width="1.5"/>`
-      + `<path d="M53 54.5 H104" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>`
-      + `<path d="M3 52 H13 M147 51 H158" stroke="#dee2e6" stroke-width="3" stroke-linecap="round"/>`,
+    // tropfenförmige Kotflügel, runder Scheinwerfer vorn, Rücklicht hinten, Trittbrett, Chromstoßstangen
+    davor: (lack, ink) => `<path d="M8 53 Q6 44 13 39.5 Q23 34 37 35 Q50 36.5 54 53 Z" fill="${lack}" stroke="${ink}" stroke-width="1.5"/>`
+      + `<path d="M102 53 Q102 40 113 36 Q126 32 139 34 Q148 36 150 44 Q151 51 148 53 Z" fill="${lack}" stroke="${ink}" stroke-width="1.5"/>`
+      + `<ellipse cx="146" cy="38.6" rx="3" ry="3.6" fill="#ffe066" stroke="${ink}" stroke-width="1"/>`
+      + `<path d="M9 42.5 Q10 40 13 40 L13 44 Q10 44 9 42.5 Z" fill="#e03131" stroke="${ink}" stroke-width=".6"/>`
+      + `<path d="M54 52.5 H102" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`
+      + `<path d="M2 50 H12 M148 50 H158" stroke="#dee2e6" stroke-width="3" stroke-linecap="round"/><path d="M2 50 H12 M148 50 H158" stroke="${ink}" stroke-width=".6" opacity=".5"/>`,
   };
+
 
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
