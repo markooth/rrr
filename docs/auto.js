@@ -277,23 +277,25 @@ const AUTO = (() => {
 
 
   const ENTE = {
-    // Citroën-2CV-Stil: hohe runde Dachlinie, freistehende Kotflügel, Hinterrad halb verdeckt
-    body: "M6 52 L5 46 Q6 36 14 26 Q24 14 40 9.5 Q55 6.5 72 6.5 Q92 6.8 103 10 Q107 12 110 18 L117 27 Q138 29.5 150 34 Q155 36.5 155.5 42 L156 52 Z",
-    fenster: ["M20 27 Q27 16 43 11.6 L48 11.2 L48 27 Z", "M53 27 L53 11.4 Q53 10.2 55 10.1 L79 10 L79 27 Z", "M83 27 L83 10.2 L99 11 Q103 12 105.5 16 L111.5 27 Z"],
-    glanz: "M62 10.4 L67 10.4 L60 26.6 L55 26.6 Z",
-    raeder: [33, 128], r: 10.5, cy: 53.5, weisswand: true,
-    licht: [145, 31], name: [80, 38.5], band: 30, front: 157, heck: 6,
-    // Zweifarbig: dunkles Heck und Schweller mit geschwungener Trennlinie und weißer Zierlinie
-    muster: (a1, a2) => `<path d="M-10 -10 H170 V9 H62 Q54 22 38 34 Q70 44 100 45 Q130 46 170 46.5 V70 H-10 Z" fill="${a2}"/>`
-      + `<path d="M62 9 Q54 22 38 34 Q70 44 100 45 Q130 46 157 46.5" fill="none" stroke="#f1f3f5" stroke-width=".9"/>`
-      + `<path d="M81 10 V50 M51 10 V48" stroke="#111" stroke-width=".7" opacity=".5"/><path d="M73 30 h4 M100 30 h4" stroke="#dee2e6" stroke-width="1.4" stroke-linecap="round"/>`,
+    // Citroën-2CV-Stil nach Silhouette: lang abfallendes Heck, flaches Dach, steile Scheibe,
+    // lange flache Haube, kleine Räder weit außen, freistehender Kotflügel vorn
+    body: "M7 51 L6.5 47 L9.5 37 Q22 17 40 6 Q46 3 58 2.8 Q76 3 87 4.6 Q91 5.4 93 8.5 L104.7 23.2 Q128 25.5 142 28.8 Q150 31.5 152 37 L153 46 L152 51 Z",
+    fenster: ["M29.5 24 Q35 13 46 9.6 L45 24 Z", "M48.5 24 L48.5 11 Q48.6 8.6 51 8.4 L68 8.2 Q70 8.3 70 10.5 L70 24 Z", "M73.5 24 L73.5 10.5 Q73.6 8.4 76 8.5 L88 9 Q90.5 9.3 92 11.5 L101 24 Z"],
+    glanz: "M58 8.6 L63 8.6 L56 23.6 L51 23.6 Z",
+    raeder: [33.5, 128], r: 11.2, cy: 52.8, weisswand: true,
+    licht: [146, 30.5], name: [72, 37.5], band: 30, front: 157, heck: 6,
+    // Zweifarbig: dunkles Dach, Heck und Schweller, geschwungene Trennlinie mit weißer Zierlinie
+    muster: (a1, a2) => `<path d="M-10 -10 H170 V6.5 H49 Q46 24 44.5 34 Q60 45.5 100 44.8 Q120 44.5 170 46 V70 H-10 Z" fill="${a2}"/>`
+      + `<path d="M49 6.5 Q46 24 44.5 34 Q60 45.5 100 44.8 Q120 44.5 157 46" fill="none" stroke="#f1f3f5" stroke-width=".9"/>`
+      + `<path d="M71.8 8 V49 M47 8 V27" stroke="#111" stroke-width=".7" opacity=".5"/><path d="M63 27.5 h4 M90 27.5 h4" stroke="#dee2e6" stroke-width="1.4" stroke-linecap="round"/>`,
     // Vorderer Kotflügel mit Scheinwerfer, Kühlergrill, dünne Stoßstangen
-    davor: (lack, ink) => `<path d="M106 54 Q106 37 121 33 Q140 30 151 37.5 Q156.5 42 156.5 54 Z" fill="#1d1f22" stroke="${ink}" stroke-width="1.3"/>`
-      + `<path d="M152 41 V50 M154.5 42 V50" stroke="#adb5bd" stroke-width="1"/>`
-      + `<path d="M1 49.5 H12" stroke="#dee2e6" stroke-width="2.6" stroke-linecap="round"/><path d="M1 49.5 H12" stroke="${ink}" stroke-width=".5" opacity=".5"/>`,
-    // Radschürze über dem Hinterrad
-    kotfluegel: (lack, ink) => `<path d="M10 51 Q11 37 31 36 Q49 36.5 56 47 L55.5 50 Q46 46.5 33 46.5 Q20 46.5 10 51 Z" fill="#1d1f22" stroke="${ink}" stroke-width="1.3"/>`,
+    davor: (lack, ink) => `<path d="M111 54 Q111 40 119 35 Q128 31 140 32.3 Q150 34.5 153.2 44 L154 54 Z" fill="#1d1f22" stroke="${ink}" stroke-width="1.3"/>`
+      + `<path d="M150.5 38 V47 M152.5 39 V47" stroke="#adb5bd" stroke-width=".9"/>`
+      + `<path d="M2.5 45 H10" stroke="#dee2e6" stroke-width="2.6" stroke-linecap="round"/><path d="M2.5 45 H10" stroke="${ink}" stroke-width=".5" opacity=".5"/><rect x="6.4" y="39" width="2.4" height="3.6" rx=".6" fill="#e03131"/>`,
+    // Hinterrad oben vom Radlauf verdeckt
+    kotfluegel: (lack, ink) => `<path d="M23.5 47.8 A11.2 11.2 0 0 1 43.5 47.8 Q33.5 41.2 23.5 47.8 Z" fill="#1d1f22"/><path d="M21 47.5 Q33.5 41.5 46 47.5" fill="none" stroke="${ink}" stroke-width="1.4"/>`,
   };
+
 
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
