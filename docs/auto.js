@@ -197,6 +197,22 @@ const AUTO = (() => {
       + `<rect x="3" y="41" width="6" height="6" rx="1" fill="${ink}"/><rect x="152" y="43.5" width="6" height="5.5" rx="1" fill="${ink}"/>`,
   };
 
+  // Porsche 911 Turbo Typ 930 (mik_muc), nach dem Prospektfoto (gespiegelt): Elfer-Linie mit abfallendem Heck,
+  // großer schwarzer Heckflügel, breite hintere Radläufe, schwarze Stoßfänger und Schweller, Lack champagner-metallic
+  const PORSCHE930 = {
+    body: "M15.6 57 L10 55 L4 53.4 L4 48 L10.3 46.3 L15.6 40.1 Q24 33 33.2 30.4 L54.5 21.6 Q64 18 73 18 L88 18.5 L104 30.4 L117.2 33 L142.9 35.7 Q147 36 148.2 37.5 L155 44 L157 48 L157 54 L152.6 58.3 Z",
+    fenster: ["M63.3 33 L61.6 22.6 Q72 20.6 83.6 21.6 L86.3 33 Z", "M43 32.2 L52 23.9 Q56 23 60.5 22.8 L62.2 33 Z", "M88.5 21 L101.5 30.2 L89 31.6 Z"],
+    glanz: "M75 21.3 L80 21.4 L76 32.8 L71 32.8 Z",
+    raeder: [43.4, 126.5], r: 10.8, cy: 53.2,
+    licht: [145, 39.5], name: [86, 45.5], band: 40, front: 157, heck: 6,
+    fluegel: "M6.5 30 L29 29.8 L26.5 33.6 L15 38.6 L9 36.2 Z", pfosten: "M18 36 L18 36",
+    muster: (a1, a2) => `<path d="M-10 55.6 H170 V60 H-10 Z" fill="${a2}"/>`,
+    // schwarze Stoßfänger mit Blinkern, breite hintere Radläufe
+    davor: (lack, ink) => `<path d="M146.5 47 L157.5 46.5 L158 55 L153 58.5 L146.5 58 Z" fill="${ink}"/><rect x="152.5" y="47.8" width="4" height="2.2" fill="#ff922b"/>`
+      + `<path d="M2.5 47.5 L12 46.5 L13 54 L3 54 Z" fill="${ink}"/><rect x="7" y="43" width="7" height="2.6" fill="#ff922b" stroke="${ink}" stroke-width=".5"/>`
+      + `<path d="M26 55 Q26.5 38 43.4 37.5 Q60 38 61 55" fill="none" stroke="${ink}" stroke-width="2"/>`,
+  };
+
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
     // moorhead: VW Bulli T1 hellblau/weiß mit Dachflügel. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
@@ -205,6 +221,9 @@ const AUTO = (() => {
     // ChrisDangerous: DeLorean-Stil. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
     // Variante 0 = "klassik", Lack lila #7048e8, Akzente hellblau #74c0fc/orange #ff922b, Muster "dach", Felgen #f2c14e, Heckflügel hellblau
     "5f48dbdc4b9b885cbedd84a7": { formName: "delorean", f: DELOREAN, lack: "#c9ced3", a1: "#8a929a", a2: "#1d1f22", felge: "#adb5bd" },
+    // mik_muc: Porsche 911 Turbo (930). Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
+    // Variante 0 = "coupe", Lack grün #2f9e44, Akzente schwarz #212529/gelb #ffd43b, Muster "pfeile", Felgen #343a40, schwarzer Heckflügel
+    "5f48d35b07fda652fc3fb6e9": { formName: "porsche930", f: PORSCHE930, lack: "#b9a46c", a1: "#cbb987", a2: "#1d1f22", felge: "#212529", mitFluegel: true, fluegelFarbe: "#1d1f22" },
     "65db47f2219ff333ea1bf1cb": { formName: "bulli", f: BULLI, lack: "#fffdf7", a1: "#8a1220", a2: "#e9ecef", felge: "#f1f3f5" }, // Frau J
   };
   // Vorgemerkte Wunschautos: erst aktiv, wenn der Spieler in der Ruhmeshalle ist (Eintrag dann nach WUNSCHAUTOS verschieben)
