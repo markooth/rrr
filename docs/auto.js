@@ -200,18 +200,22 @@ const AUTO = (() => {
   // Porsche 911 Turbo Typ 930 (mik_muc), nach dem Prospektfoto (gespiegelt): Elfer-Linie mit abfallendem Heck,
   // großer schwarzer Heckflügel, breite hintere Radläufe, schwarze Stoßfänger und Schweller, Lack champagner-metallic
   const PORSCHE930 = {
-    body: "M13.9 55.5 L9 54.5 L4 52 L4 46.5 L9.8 40 Q13 34 18 31 L33.5 25.2 Q44 19.5 54.8 16.6 L82.6 15.9 Q86 16.3 88 18 L103.8 29.3 L138 32.5 Q142 33 143.5 35 L148 40.8 L157 45.7 L157 52 L152.9 56 Z",
-    fenster: ["M65.4 30.9 L62.9 20.6 Q72 19.4 81 19.5 L87.5 30.9 Z", "M63 30.9 L60.5 21.6 Q53 23.6 44.9 29.5 L44.9 30.9 Z", "M88.8 19.2 L101.8 29.3 L89.6 30.6 Z"],
-    glanz: "M74 19.6 L79 19.7 L75 30.6 L70 30.6 Z",
-    raeder: [43.3, 124.3], r: 11.6, cy: 52.2,
-    licht: [144.5, 37], name: [86, 44.5], band: 40, front: 157, heck: 6,
-    fluegel: "M4.8 26.9 L24.5 26.4 L24.5 28.5 L13.8 35 L8.5 33.5 Z", pfosten: "M18 33 L18 33",
-    muster: (a1, a2) => `<path d="M-10 55.6 H170 V60 H-10 Z" fill="${a2}"/>`,
-    // schwarze Stoßfänger mit Blinkern, breite hintere Radläufe
-    davor: (lack, ink) => `<path d="M146.5 47 L157.5 46.5 L158 55 L153 58.5 L146.5 58 Z" fill="${ink}"/><rect x="152.5" y="47.8" width="4" height="2.2" fill="#ff922b"/>`
-      + `<path d="M2.5 47.5 L12 46.5 L13 54 L3 54 Z" fill="${ink}"/><rect x="7" y="43" width="7" height="2.6" fill="#ff922b" stroke="${ink}" stroke-width=".5"/>`
-      + `<path d="M26 55 Q26.5 38 43.4 37.5 Q60 38 61 55" fill="none" stroke="${ink}" stroke-width="2"/>`,
+    // glatte Elfer-Linie: lange abfallende Heckpartie, flaches Dach, kurze Haube mit Scheinwerferbuckel
+    body: "M7 57.4 Q5 56 5.2 52 L6 45.2 Q8 40.5 14 39.2 Q22 35.5 30 31.2 Q41 26 52 23.2 Q59 21.2 66 21 L82 21 Q85 21.2 87 22.6 L98 34 Q118 35.2 134 38 Q143 39.5 148 42 Q153 45 154 49.2 L156 54 L154 57.4 Z",
+    fenster: ["M46.5 34 Q52 28 59.5 25.4 L63.6 25.2 L63.2 34.2 Z", "M66 25.2 L83.4 24.6 Q85.6 24.8 87 26.4 L93.2 34 L66 34.2 Z", "M88.4 24 L96.6 33.6 L94.2 33.8 Z"],
+    glanz: "M74 25 L79 24.9 L75 34 L70 34 Z",
+    raeder: [41.2, 125.3], r: 10.4, cy: 53.6,
+    licht: [147.5, 42.5], name: [86, 45], band: 40, front: 157, heck: 6,
+    fluegel: "M8 33 Q9 31.6 12 31.8 L32.5 33.4 L31 35.6 L13 37.4 Q9 37 8 35 Z", pfosten: "M18 37 L18 37",
+    muster: (a1, a2) => `<path d="M-10 56 H170 V60 H-10 Z" fill="${a2}"/>`
+      // schwarzer Steinschlagschutz vor dem Hinterrad
+      + `<path d="M55 44 Q58 50 58 57 L64 57 Q62 49 57.5 43.6 Z" fill="${a2}"/>`,
+    kotfluegel: (lack, ink) => [41.2, 125.3].map(x => `<path d="M${x - 14} 55 Q${x - 13} 41 ${x} 40.6 Q${x + 13} 41 ${x + 14} 55" fill="none" stroke="${ink}" stroke-width="1.4"/>`).join(""),
+    // schlanke schwarze Stoßfänger mit Blinkern
+    davor: (lack, ink) => `<path d="M144 50 L157.5 49.5 L157.5 55 L146 55.5 Z" fill="${ink}"/><rect x="151.5" y="46" width="5" height="2.4" rx=".8" fill="#ff922b"/>`
+      + `<path d="M3.8 49.5 L13 49.5 L13 55 L4 55 Z" fill="${ink}"/><rect x="5" y="45.4" width="7" height="2.6" rx=".8" fill="#ff922b"/>`,
   };
+
 
   // Käfer (IjonT): frei gezeichnet ohne Vorlage, eigene Gestaltung ohne Filmlackierung.
   // Kuppeldach, abfallende Motorhaube mit Lüftungsschlitzen, tropfenförmige Kotflügel mit Scheinwerfer, Trittbrett
