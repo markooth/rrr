@@ -486,3 +486,11 @@ table.kicker-erg .klein { font-size: 11px; color: var(--text-2); }
 .fb-tip { width: 260px; }
 .fb-tip .fb-name { font-size: 20px; }
 .fb-tab td:first-child { text-align: left; }
+/* Spielerkachel: Tabelle passt immer in die Kachel */
+.tooltip:has(.fb-tip) { max-width: none; }
+.fb-tip { width: 300px; max-width: calc(100vw - 40px); }
+.fb-karte { box-sizing: border-box; }
+.fb-tab { table-layout: auto; min-width: 0; }
+.fb-tab th, .fb-tab td { padding-left: 3px; padding-right: 3px; white-space: nowrap; }
+.fb-tab td:first-child { white-space: normal; }
+.fb-tab td:first-child .klein { display: block; line-height: 1.2; }
