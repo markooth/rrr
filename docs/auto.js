@@ -183,23 +183,21 @@ const AUTO = (() => {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
     // moorhead: VW Bulli T1 hellblau/weiß mit Dachflügel. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
     // Variante 0 = "klassik", Lack #212529, Akzente #74c0fc/#1c7ed6, Muster "schraeg", Flügel #74c0fc
-    // Brudi_Voeller: Renault Clio Rally3. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
-    // Variante 0 = "hatchback", Lack hellgrau #f1f3f5, Akzente lila #845ef7/#212529, Muster "zweifarbig", Felgen #343a40, Heckflügel schwarz
-    // hittmar_otzfeld: Lancia Stratos. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
-    // Variante 0 = "klassik", Lack dunkelblau #1b2a4a, Akzente pink #f06595/grün #40c057, Muster "streifen", Felgen #f2c14e, ohne Flügel
-    // Turniermannschaft: Ford Taunus 17 M Turnier. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
-    // Variante 0 = "raid", Lack schwarz #212529, Akzente hellblau #74c0fc/hellgrau #f1f3f5, Muster "zweifarbig", Felgen #e9ecef
-    // PizzaPasta: Fiat 500. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
-    // Variante 0 = "klassik", Lack dunkelblau #1b2a4a, Akzente hellgrau #f1f3f5/grün #40c057, Muster "streifen", Felgen #e9ecef, schwarzer Heckflügel
-    // Sutti: Mitsubishi Lancer Evo. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
-    // Variante 0 = "raid", Lack grau #adb5bd, Akzente hellgrau #f1f3f5/schwarz #212529, Muster "schraeg", Felgen #e9ecef
-    "5f48da9c4b9b885cbedd3b8d": { formName: "evo", f: EVO, lack: "#e01818", a1: "#17181b", a2: "#f8f9fa", felge: "#2b2d31", mitFluegel: true, fluegelFarbe: "#2b2d31" },
-    "5f48d3aa4b9b885cbeda0595": { formName: "fiat500", f: FIAT500, lack: "#f8f6f0", a1: "#c92a2a", a2: "#212529", felge: "#f1f3f5" },
-    "5f48dc994b9b885cbeddea22": { formName: "taunus", f: TAUNUS, lack: "#e8b75a", a1: "#e8b75a", a2: "#1f2a5a", felge: "#ced4da" },
-    "5f48dca24b9b885cbeddef3c": { formName: "stratos", f: STRATOS, lack: "#fbfbf8", a1: "#0b6b3a", a2: "#d7262e", felge: "#f2c14e", mitFluegel: true, fluegelFarbe: "#fbfbf8" },
-    "627d59edb6c8d82028360933": { formName: "clio", f: CLIO, lack: "#33363b", a1: "#1c6fe0", a2: "#17181b", felge: "#17181b", mitFluegel: true, fluegelFarbe: "#111" },
     "5f48cf954b9b885cbed9748a": { formName: "bulli", f: BULLI_FLUEGEL, lack: "#ffffff", a1: "#74c0fc", a2: "#ffffff", felge: "#f1f3f5", mitFluegel: true, fluegelFarbe: "#74c0fc", mitLicht: true },
     "65db47f2219ff333ea1bf1cb": { formName: "bulli", f: BULLI, lack: "#fffdf7", a1: "#8a1220", a2: "#e9ecef", felge: "#f1f3f5" }, // Frau J
+  };
+  // Vorgemerkte Wunschautos: erst aktiv, wenn der Spieler in der Ruhmeshalle ist (Eintrag dann nach WUNSCHAUTOS verschieben)
+  const WUNSCHAUTOS_SPAETER = {
+    // Sutti: Mitsubishi Lancer Evo
+    "5f48da9c4b9b885cbedd3b8d": { formName: "evo", f: EVO, lack: "#e01818", a1: "#17181b", a2: "#f8f9fa", felge: "#2b2d31", mitFluegel: true, fluegelFarbe: "#2b2d31" },
+    // PizzaPasta: Fiat 500
+    "5f48d3aa4b9b885cbeda0595": { formName: "fiat500", f: FIAT500, lack: "#f8f6f0", a1: "#c92a2a", a2: "#212529", felge: "#f1f3f5" },
+    // Turniermannschaft: Ford Taunus 17 M Turnier
+    "5f48dc994b9b885cbeddea22": { formName: "taunus", f: TAUNUS, lack: "#e8b75a", a1: "#e8b75a", a2: "#1f2a5a", felge: "#ced4da" },
+    // hittmar_otzfeld: Lancia Stratos
+    "5f48dca24b9b885cbeddef3c": { formName: "stratos", f: STRATOS, lack: "#fbfbf8", a1: "#0b6b3a", a2: "#d7262e", felge: "#f2c14e", mitFluegel: true, fluegelFarbe: "#fbfbf8" },
+    // Brudi_Voeller: Renault Clio Rally3
+    "627d59edb6c8d82028360933": { formName: "clio", f: CLIO, lack: "#33363b", a1: "#1c6fe0", a2: "#17181b", felge: "#17181b", mitFluegel: true, fluegelFarbe: "#111" },
   };
 
   let zaehler = 0;
