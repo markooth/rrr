@@ -269,6 +269,25 @@ const AUTO = (() => {
       + `<path d="M115.5 47 Q117 39 128 38.5 Q138.5 39 141 46.5 L138 47.5 Q135 42.5 128 42.5 Q121 42.5 118.5 48 Z" fill="${lack}" stroke="${ink}" stroke-width="1.2"/>`,
   };
 
+  const ENTE = {
+    // Citroën-2CV-Stil: hohe runde Dachlinie, freistehende Kotflügel, Hinterrad halb verdeckt
+    body: "M6 52 L5 46 Q6 36 14 26 Q24 14 40 9.5 Q55 6.5 72 6.5 Q92 6.8 103 10 Q107 12 110 18 L117 27 Q138 29.5 150 34 Q155 36.5 155.5 42 L156 52 Z",
+    fenster: ["M20 27 Q27 16 43 11.6 L48 11.2 L48 27 Z", "M53 27 L53 11.4 Q53 10.2 55 10.1 L79 10 L79 27 Z", "M83 27 L83 10.2 L99 11 Q103 12 105.5 16 L111.5 27 Z"],
+    glanz: "M62 10.4 L67 10.4 L60 26.6 L55 26.6 Z",
+    raeder: [33, 128], r: 10.5, cy: 53.5, weisswand: true,
+    licht: [145, 31], name: [80, 38.5], band: 30, front: 157, heck: 6,
+    // Zweifarbig: dunkles Heck und Schweller mit geschwungener Trennlinie und weißer Zierlinie
+    muster: (a1, a2) => `<path d="M-10 -10 H170 V9 H62 Q54 22 38 34 Q70 44 100 45 Q130 46 170 46.5 V70 H-10 Z" fill="${a2}"/>`
+      + `<path d="M62 9 Q54 22 38 34 Q70 44 100 45 Q130 46 157 46.5" fill="none" stroke="#f1f3f5" stroke-width=".9"/>`
+      + `<path d="M81 10 V50 M51 10 V48" stroke="#111" stroke-width=".7" opacity=".5"/><path d="M73 30 h4 M100 30 h4" stroke="#dee2e6" stroke-width="1.4" stroke-linecap="round"/>`,
+    // Vorderer Kotflügel mit Scheinwerfer, Kühlergrill, dünne Stoßstangen
+    davor: (lack, ink) => `<path d="M106 54 Q106 37 121 33 Q140 30 151 37.5 Q156.5 42 156.5 54 Z" fill="#1d1f22" stroke="${ink}" stroke-width="1.3"/>`
+      + `<path d="M152 41 V50 M154.5 42 V50" stroke="#adb5bd" stroke-width="1"/>`
+      + `<path d="M1 49.5 H12" stroke="#dee2e6" stroke-width="2.6" stroke-linecap="round"/><path d="M1 49.5 H12" stroke="${ink}" stroke-width=".5" opacity=".5"/>`,
+    // Radschürze über dem Hinterrad
+    kotfluegel: (lack, ink) => `<path d="M10 51 Q11 37 31 36 Q49 36.5 56 47 L55.5 50 Q46 46.5 33 46.5 Q20 46.5 10 51 Z" fill="#1d1f22" stroke="${ink}" stroke-width="1.3"/>`,
+  };
+
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
     // moorhead: VW Bulli T1 hellblau/weiß mit Dachflügel. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
@@ -283,6 +302,9 @@ const AUTO = (() => {
     // Garnet: Vespa-Roller mit Fahrer. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
     // Variante 0 = "raid", Lack dunkelblau #1b2a4a, Akzente orange #ff922b/hellgrau #f1f3f5, Muster "dach", Felgen #343a40
     "5f48cf0c07fda652fc3f2f67": { formName: "vespa", f: VESPA, lack: "#2f5fae", a1: "#2f5fae", a2: "#f1f3f5", felge: "#ced4da" },
+    // Relax: Ente (2CV-Stil), bordeaux/schwarz. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
+    // Variante 0 = "coupe", Lack gelb #fcc419, Akzente rot #e03131/lila #845ef7, Muster "pfeile", Felgen #f2c14e, Hutze, Zusatzscheinwerfer
+    "5f48d99c4b9b885cbedcb471": { formName: "ente", f: ENTE, lack: "#8a1c2b", a1: "#8a1c2b", a2: "#1d1f22", felge: "#c92a2a" },
     "65db47f2219ff333ea1bf1cb": { formName: "bulli", f: BULLI, lack: "#fffdf7", a1: "#8a1220", a2: "#e9ecef", felge: "#f1f3f5" }, // Frau J
   };
   // Vorgemerkte Wunschautos: erst aktiv, wenn der Spieler in der Ruhmeshalle ist (Eintrag dann nach WUNSCHAUTOS verschieben)
