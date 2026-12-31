@@ -494,3 +494,5 @@ table.kicker-erg .klein { font-size: 11px; color: var(--text-2); }
 .fb-tab th, .fb-tab td { padding-left: 3px; padding-right: 3px; white-space: nowrap; }
 .fb-tab td:first-child { white-space: normal; }
 .fb-tab td:first-child .klein { display: block; line-height: 1.2; }
+/* Ruhmeshalle-Überschrift: auf dem Handy kleiner, Sterne brechen nicht um */
+.ruhm-kopf h2 { white-space: nowrap; font-size: clamp(26px, 9vw, 46px); }
