@@ -200,12 +200,12 @@ const AUTO = (() => {
   // Porsche 911 Turbo Typ 930 (mik_muc), nach dem Prospektfoto (gespiegelt): Elfer-Linie mit abfallendem Heck,
   // großer schwarzer Heckflügel, breite hintere Radläufe, schwarze Stoßfänger und Schweller, Lack champagner-metallic
   const PORSCHE930 = {
-    body: "M15.6 57 L10 55 L4 53.4 L4 48 L10.3 46.3 L15.6 40.1 Q24 33 33.2 30.4 L54.5 21.6 Q64 18 73 18 L88 18.5 L104 30.4 L117.2 33 L142.9 35.7 Q147 36 148.2 37.5 L155 44 L157 48 L157 54 L152.6 58.3 Z",
-    fenster: ["M63.3 33 L61.6 22.6 Q72 20.6 83.6 21.6 L86.3 33 Z", "M43 32.2 L52 23.9 Q56 23 60.5 22.8 L62.2 33 Z", "M88.5 21 L101.5 30.2 L89 31.6 Z"],
-    glanz: "M75 21.3 L80 21.4 L76 32.8 L71 32.8 Z",
-    raeder: [43.4, 126.5], r: 10.8, cy: 53.2,
-    licht: [145, 39.5], name: [86, 45.5], band: 40, front: 157, heck: 6,
-    fluegel: "M6.5 30 L29 29.8 L26.5 33.6 L15 38.6 L9 36.2 Z", pfosten: "M18 36 L18 36",
+    body: "M13.9 55.5 L9 54.5 L4 52 L4 46.5 L9.8 40 Q13 34 18 31 L33.5 25.2 Q44 19.5 54.8 16.6 L82.6 15.9 Q86 16.3 88 18 L103.8 29.3 L138 32.5 Q142 33 143.5 35 L148 40.8 L157 45.7 L157 52 L152.9 56 Z",
+    fenster: ["M65.4 30.9 L62.9 20.6 Q72 19.4 81 19.5 L87.5 30.9 Z", "M63 30.9 L60.5 21.6 Q53 23.6 44.9 29.5 L44.9 30.9 Z", "M88.8 19.2 L101.8 29.3 L89.6 30.6 Z"],
+    glanz: "M74 19.6 L79 19.7 L75 30.6 L70 30.6 Z",
+    raeder: [43.3, 124.3], r: 11.6, cy: 52.2,
+    licht: [144.5, 37], name: [86, 44.5], band: 40, front: 157, heck: 6,
+    fluegel: "M4.8 26.9 L24.5 26.4 L24.5 28.5 L13.8 35 L8.5 33.5 Z", pfosten: "M18 33 L18 33",
     muster: (a1, a2) => `<path d="M-10 55.6 H170 V60 H-10 Z" fill="${a2}"/>`,
     // schwarze Stoßfänger mit Blinkern, breite hintere Radläufe
     davor: (lack, ink) => `<path d="M146.5 47 L157.5 46.5 L158 55 L153 58.5 L146.5 58 Z" fill="${ink}"/><rect x="152.5" y="47.8" width="4" height="2.2" fill="#ff922b"/>`
