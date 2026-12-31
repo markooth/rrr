@@ -145,6 +145,19 @@ const AUTO = (() => {
       + `<rect x="150" y="42.5" width="9" height="6" rx="2" fill="#dee2e6" stroke="${ink}" stroke-width="1"/>`
       + `<path d="M80 36.5 h6" stroke="#adb5bd" stroke-width="1.4" stroke-linecap="round"/>`,
   };
+  // Fiat 500 (PizzaPasta): kleine runde Knutschkugel, weiß mit breitem rotem Streifen, schwarzes Faltdach,
+  // weiße Felgen mit Chromkappen, runde Scheinwerfer. Bewusst kürzer als die anderen Autos.
+  const FIAT500 = {
+    body: "M22 55 Q13 38 24 23 Q36 9 62 8.5 Q86 8.5 95 15 L104 26 Q127 27 134 37 Q139 44 139 55 Z",
+    fenster: ["M31 28 Q33 18 46 13.6 L62 12.6 L62 28 Z", "M65 12.5 L84 12.5 Q90 13 93.5 17.5 L101 28 L65 28 Z"],
+    glanz: "M70 13.5 L75 13.5 L68 28 L65 28 L65 22 Z",
+    raeder: [42, 118], r: 10, cy: 54,
+    licht: [134, 37], name: [78, 37], band: 32, front: 140, heck: 20,
+    muster: (a1, a2) => `<path d="M-10 29.5 H118 L132 33 L132 36 L118 38.5 H-10 Z" fill="${a1}"/>` + [42, 118].map(x => `<circle cx="${x}" cy="54" r="12" fill="#1a1a1a"/>`).join(""),
+    kotfluegel: () => "",
+    // schwarzes Faltdach und Chromstoßstange hinten
+    davor: (lack, ink) => `<path d="M44 10.2 Q62 7.6 86 9.4 L86 12 Q62 10.6 44 12.8 Z" fill="#212529"/><path d="M14 52 h10" stroke="#dee2e6" stroke-width="3" stroke-linecap="round"/>`,
+  };
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
     // moorhead: VW Bulli T1 hellblau/weiß mit Dachflügel. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
@@ -155,6 +168,9 @@ const AUTO = (() => {
     // Variante 0 = "klassik", Lack dunkelblau #1b2a4a, Akzente pink #f06595/grün #40c057, Muster "streifen", Felgen #f2c14e, ohne Flügel
     // Turniermannschaft: Ford Taunus 17 M Turnier. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
     // Variante 0 = "raid", Lack schwarz #212529, Akzente hellblau #74c0fc/hellgrau #f1f3f5, Muster "zweifarbig", Felgen #e9ecef
+    // PizzaPasta: Fiat 500. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
+    // Variante 0 = "klassik", Lack dunkelblau #1b2a4a, Akzente hellgrau #f1f3f5/grün #40c057, Muster "streifen", Felgen #e9ecef, schwarzer Heckflügel
+    "5f48d3aa4b9b885cbeda0595": { formName: "fiat500", f: FIAT500, lack: "#f8f6f0", a1: "#c92a2a", a2: "#212529", felge: "#f1f3f5" },
     "5f48dc994b9b885cbeddea22": { formName: "taunus", f: TAUNUS, lack: "#e8b75a", a1: "#e8b75a", a2: "#1f2a5a", felge: "#ced4da" },
     "5f48dca24b9b885cbeddef3c": { formName: "stratos", f: STRATOS, lack: "#fbfbf8", a1: "#0b6b3a", a2: "#d7262e", felge: "#f2c14e", mitFluegel: true, fluegelFarbe: "#fbfbf8" },
     "627d59edb6c8d82028360933": { formName: "clio", f: CLIO, lack: "#33363b", a1: "#1c6fe0", a2: "#17181b", felge: "#17181b", mitFluegel: true, fluegelFarbe: "#111" },
