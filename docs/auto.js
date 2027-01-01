@@ -337,9 +337,7 @@ const AUTO = (() => {
     // Variante 0 = "coupe", Lack gelb #fcc419, Akzente rot #e03131/lila #845ef7, Muster "pfeile", Felgen #f2c14e, Hutze, Zusatzscheinwerfer
     "5f48d99c4b9b885cbedcb471": { formName: "ente", f: ENTE, lack: "#8a1c2b", a1: "#8a1c2b", a2: "#1d1f22", felge: "#c92a2a" },
     "65db47f2219ff333ea1bf1cb": { formName: "bulli", f: BULLI, lack: "#fffdf7", a1: "#8a1220", a2: "#e9ecef", felge: "#f1f3f5" }, // Frau J
-  };
-  // Vorgemerkte Wunschautos: erst aktiv, wenn der Spieler in der Ruhmeshalle ist (Eintrag dann nach WUNSCHAUTOS verschieben)
-  const WUNSCHAUTOS_SPAETER = {
+    // freigeschaltet am 01.01.2027 (vorher vorgemerkt):
     // McEbi: BMW Isetta rot/schwarz (Freiburger Farben), klein wie im Original. Bisheriger Wagen:
     // Variante 0 = "hatchback", Lack schwarz #212529, Akzente blau #1c7ed6/gelb #ffd43b, Muster "schraeg", Felgen #ced4da, schwarzer Heckflügel, Hutze
     "5f48dca04b9b885cbeddee66": { formName: "isetta", f: ISETTA, lack: "#d7262e", a1: "#17181b", a2: "#17181b", felge: "#d7262e" },
@@ -356,6 +354,9 @@ const AUTO = (() => {
     "5f48dca24b9b885cbeddef3c": { formName: "stratos", f: STRATOS, lack: "#fbfbf8", a1: "#0b6b3a", a2: "#d7262e", felge: "#f2c14e", mitFluegel: true, fluegelFarbe: "#fbfbf8" },
     // Brudi_Voeller: Renault Clio Rally3
     "627d59edb6c8d82028360933": { formName: "clio", f: CLIO, lack: "#33363b", a1: "#1c6fe0", a2: "#17181b", felge: "#17181b", mitFluegel: true, fluegelFarbe: "#111" },
+  };
+  // Vorgemerkte Wunschautos (erst aktiv ab Ruhmeshalle). Seit 01.01.2027 sind alle freigeschaltet, die Liste ist leer.
+  const WUNSCHAUTOS_SPAETER = {
   };
 
   let zaehler = 0;
