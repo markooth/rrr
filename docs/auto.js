@@ -222,23 +222,23 @@ const AUTO = (() => {
   const KAEFER = {
     // Nach Seitenfoto nachgezogen (1:1 gemessen): hohe runde Kuppel, rund abfallendes Heck, kurze gewölbte Haube,
     // große hohe Kotflügel, kleine Seitenfenster mit runder hinterer Ecke, Trittbrett
-    body: "M17 53.5 L16.5 45 Q17 38 20.5 32.5 C25 24 33 15 45 11 Q58 7 73 7.2 Q88 7.5 97 11 L106.7 22.8 Q125 25.5 136 31 Q142 34 144 38 L146 53.5 Z",
-    fenster: ["M66.2 12.6 Q67.6 12.6 67.6 14 L67.6 27 L46 27 Q42 27 43.6 23.6 Q47.5 16.5 55 13.6 Q58.5 12.6 62 12.6 Z", "M70.3 26.5 L70.3 12.8 L91 12.8 Q94 12.9 96 14.5 L103.8 26.5 Z"],
-    glanz: "M82 13 L87 13 L80 26.2 L75 26.2 Z",
-    raeder: [35.5, 131.9], r: 11.2, cy: 52.8, weisswand: true,
-    licht: [147.5, 38.4], name: [88, 44], band: 30, front: 155, heck: 12,
-    muster: (a1, a2) => `<path d="M-10 28.6 H170 V30.4 H-10 Z" fill="#c92a2a"/><path d="M-10 31.6 H170 V33.4 H-10 Z" fill="#1c4f9c"/>`
-      + `<path d="M69.2 12.6 V54" stroke="#111" stroke-width=".7" opacity=".45"/><path d="M71 36.5 h6" stroke="#adb5bd" stroke-width="1.6" stroke-linecap="round"/>`
-      + `<path d="M21 27.5 l3 -3 M22 29.6 l3 -3 M23 31.7 l3 -3" stroke="#111" stroke-width=".9" opacity=".5"/>`
-      + [35.5, 131.9].map(x => `<circle cx="${x}" cy="52.8" r="12.5" fill="#1a1a1a"/>`).join(""),
+    body: "M21 53.5L20.5 45Q21 38 24.5 32.5C28.76 24 34.88 15 45 11Q58 7 73 7.2Q88 7.5 97 11L106.05 22.8Q121 25.5 132 31Q138 34 140 38L142 53.5Z",
+    fenster: ["M66.2 12.6Q67.6 12.6 67.6 14L67.6 27L46 27Q42 27 43.6 23.6Q47.5 16.5 55 13.6Q58.5 12.6 62 12.6Z", "M70.3 26.5L70.3 12.8L91 12.8Q94 12.9 96 14.5L103.8 26.5Z"],
+    glanz: "M82 13L87 13L80 26.2L75 26.2Z",
+    raeder: [36.79, 127.9], r: 11.2, cy: 52.8, weisswand: true,
+    licht: [143.5, 38.4], name: [88, 44], band: 30, front: 151, heck: 16,
+    muster: (a1, a2) => `<path d="M-6 28.6H166V30.4H-6Z" fill="#c92a2a"/><path d="M-6 31.6H166V33.4H-6Z" fill="#1c4f9c"/>`
+      + `<path d="M69.2 12.6V54" stroke="#111" stroke-width=".7" opacity=".45"/><path d="M71 36.5h6" stroke="#adb5bd" stroke-width="1.6" stroke-linecap="round"/>`
+      + `<path d="M25 27.5l3 -3M26 29.6l3 -3M27 31.7l3 -3" stroke="#111" stroke-width=".9" opacity=".5"/>`
+      + [36.79, 127.9].map(x => `<circle cx="${x}" cy="52.8" r="12.5" fill="#1a1a1a"/>`).join(""),
     kotfluegel: () => "",
     // große Kotflügel (hinten mit Rücklicht, vorn mit Scheinwerfer), Trittbrett, Chromstoßstangen
-    davor: (lack, ink) => `<path d="M16 55 Q15.5 45 18 40 Q21.5 33.5 28 32.4 Q38 30.8 46 34 Q53 38 54.8 55 Z" fill="${lack}" stroke="${ink}" stroke-width="1.5"/>`
-      + `<path d="M108.3 55 Q108.6 43 113 38.5 Q118 32.6 126 32 Q137 31.4 144 35.5 Q149 39 149.8 45 L150 52 L147 55 Z" fill="${lack}" stroke="${ink}" stroke-width="1.5"/>`
-      + `<ellipse cx="147.6" cy="39.2" rx="2.4" ry="3.2" fill="#ffe066" stroke="${ink}" stroke-width="1"/>`
-      + `<path d="M17.4 40.5 Q18.4 37.6 21.2 36.6 L22 41 Q19.5 41.8 17.4 40.5 Z" fill="#e8590c" stroke="${ink}" stroke-width=".6"/>`
-      + `<path d="M54.8 54.4 H108.3" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/><path d="M56 53 H107" stroke="#dee2e6" stroke-width=".8"/>`
-      + `<path d="M10.5 47.5 H18.5 M148 46.5 H156" stroke="#dee2e6" stroke-width="3" stroke-linecap="round"/><path d="M10.5 47.5 H18.5 M148 46.5 H156" stroke="${ink}" stroke-width=".6" opacity=".5"/>`,
+    davor: (lack, ink) => `<path d="M20 55Q19.5 45 22 40Q25.5 33.5 31.06 32.4Q38.71 30.8 46 34Q53 38 54.8 55Z" fill="${lack}" stroke="${ink}" stroke-width="1.5"/>`
+      + `<path d="M107.17 55Q107.39 43 110.48 38.5Q114 32.6 122 32Q133 31.4 140 35.5Q145 39 145.8 45L146 52L143 55Z" fill="${lack}" stroke="${ink}" stroke-width="1.5"/>`
+      + `<ellipse cx="143.6" cy="39.2" rx="2.4" ry="3.2" fill="#ffe066" stroke="${ink}" stroke-width="1"/>`
+      + `<path d="M21.4 40.5Q22.4 37.6 25.2 36.6L26 41Q23.5 41.8 21.4 40.5Z" fill="#e8590c" stroke="${ink}" stroke-width=".6"/>`
+      + `<path d="M54.8 54.4H107.17" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/><path d="M56 53H106.26" stroke="#dee2e6" stroke-width=".8"/>`
+      + `<path d="M14.5 47.5H22.5M144 46.5H152" stroke="#dee2e6" stroke-width="3" stroke-linecap="round"/><path d="M14.5 47.5H22.5M144 46.5H152" stroke="${ink}" stroke-width=".6" opacity=".5"/>`,
   };
 
 
