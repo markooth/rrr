@@ -349,6 +349,30 @@ const AUTO = (() => {
     davor: (lack, ink) => `<ellipse cx="155.6" cy="36.4" rx="2.4" ry="3.2" fill="#212529" stroke="${ink}" stroke-width=".8"/><ellipse cx="155.6" cy="43.4" rx="2.4" ry="3.2" fill="#212529" stroke="${ink}" stroke-width=".8"/>`,
   };
 
+  const GOLF1 = {
+    // VW-Golf-1-Stil (Dreitürer) nach Seitenzeichnung (gespiegelt): kantige Keilform, steile Heckklappe,
+    // schwarze Stoßstangen, Zierleiste, Blinker vorn. Etwas kürzer als die großen Rallyeautos wie im Original.
+    body: "M149.8 53.3 L151.3 42.7 L151.8 35.8 Q151.6 34.4 148.1 33.8 Q129.7 30.6 115.3 29 L109 28.7 L96.7 13.7 Q95.8 12.8 87.7 11.9 Q60.7 11.1 38.8 13.3 Q37.5 13.5 36.8 14.7 L18.7 29.8 Q17.5 31 17.5 33 L17.5 43.9 L18.7 46.2 L23.9 53.6 Z",
+    fenster: ["M105.8 29.5 L95.4 16 Q94 14.9 91.8 14.8 L68.2 14.5 Q66.7 14.8 66.9 16.3 L68.5 28.9 Q69 30.1 70.1 30.1 L104.9 30.1 Q106.1 30.1 105.8 29.5 Z",
+      "M65.1 16.3 Q64.8 14.7 63.2 14.7 L46.3 15.1 Q45.2 15.4 44.4 16.3 L36.8 25.5 Q36 26.9 37.1 28 L39.8 29.8 L65.3 29.8 Q66.2 29.8 66 28.9 Z",
+      "M115.6 29 L97.3 14 L96.2 13.6 L109 28.7 Z"],
+    glanz: "M84.8 14.9 L79.1 14.9 L88.3 29.8 L94 29.8 Z",
+    raeder: [38.3, 126.8], r: 10.7, cy: 53.3, schatten: [85, 72],
+    licht: [146, 38], name: [76, 45.5], nummer: [110, 41.5], band: 36, front: 155, heck: 15,
+    // Radhäuser dunkel, Zierleiste, Türfugen, Griff, Tankdeckel
+    muster: () => [38.3, 126.8].map(x => `<circle cx="${x}" cy="53.3" r="12.6" fill="#1d1f22"/>`).join("")
+      + `<path d="M151 35.6 L19.3 35.2" stroke="#111" stroke-width="1"/><path d="M151 36.5 L19.3 36.1" stroke="#adb5bd" stroke-width=".7"/>`
+      + `<path d="M109.2 29.5 L108.8 52.8 M66.5 15.1 L66.9 51 M93.5 15.1 L95.4 29.8" fill="none" stroke="#111" stroke-width=".6" opacity=".7"/>`
+      + `<path d="M75.6 32.6 L69.2 32.6" stroke="#adb5bd" stroke-width="1.3" stroke-linecap="round"/><circle cx="32.3" cy="33.1" r="1.5" fill="none" stroke="#111" stroke-width=".5"/>`,
+    // Stoßstangen, Blinker, Rücklicht, Schweller, Auspuff
+    davor: (lack, ink) => `<path d="M155 44.1 L138.9 44.1 L139.1 46.4 L155 46.4 Z" fill="#1d1f22"/><path d="M154.8 46.4 L139.1 46.4 L140.1 48.7 L152.9 48.7 Z" fill="#adb5bd" stroke="${ink}" stroke-width=".4"/>`
+      + `<path d="M26 44.1 L14.7 44.1 L14.5 46.4 L26 46.4 Z" fill="#1d1f22"/><path d="M26 46.4 L14.5 46.4 L15.3 48.7 L25 48.7 Z" fill="#adb5bd" stroke="${ink}" stroke-width=".4"/>`
+      + `<rect x="143.2" y="37.9" width="4.3" height="2.2" fill="#ff6b00" stroke="${ink}" stroke-width=".3"/><rect x="22.4" y="36.9" width="4.4" height="2.1" fill="#ff6b00" stroke="${ink}" stroke-width=".3"/>`
+      + `<rect x="17.2" y="35.8" width="2" height="4.9" fill="#e03131"/><rect x="151" y="36.6" width="1.2" height="3.2" fill="#ffe066"/>`
+      + `<rect x="52.4" y="53.1" width="61.2" height="1.5" fill="#111"/><rect x="18.5" y="52" width="6" height="1.4" rx=".6" fill="#868e96"/>`,
+    kotfluegel: (lack, ink) => [38.3, 126.8].map(x => `<path d="M${x - 12.6} 53.4 A12.6 12.6 0 0 1 ${x + 12.6} 53.4" fill="none" stroke="${ink}" stroke-width="1.1"/>`).join(""),
+  };
+
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
     // moorhead: VW Bulli T1 hellblau/weiß mit Dachflügel. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
@@ -366,6 +390,9 @@ const AUTO = (() => {
     // Relax: Ente (2CV-Stil), bordeaux/schwarz. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
     // Variante 0 = "coupe", Lack gelb #fcc419, Akzente rot #e03131/lila #845ef7, Muster "pfeile", Felgen #f2c14e, Hutze, Zusatzscheinwerfer
     "5f48d99c4b9b885cbedcb471": { formName: "ente", f: ENTE, lack: "#8a1c2b", a1: "#8a1c2b", a2: "#1d1f22", felge: "#c92a2a" },
+    // McGi87: VW Golf 1 in Giftgrün. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
+    // Variante 0 = "coupe", Lack rot #e03131, Akzente orange #ff922b/hellgrau #f1f3f5, Muster "schraeg", Felgen #f2c14e, Heckflügel orange, Hutze, Zusatzscheinwerfer
+    "5f575103a4c3633b4f13285c": { formName: "golf1", f: GOLF1, lack: "#a6d400", a1: "#a6d400", a2: "#1d1f22", felge: "#adb5bd", keinLicht: true },
     "65db47f2219ff333ea1bf1cb": { formName: "bulli", f: BULLI, lack: "#fffdf7", a1: "#8a1220", a2: "#e9ecef", felge: "#f1f3f5" }, // Frau J
     // Fazer: eigenes Coupé mit 70, Dachgriff, Antenne, Hutzen. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
     // Variante 0 = "coupe", Lack orange #f76707, Akzente #f1f3f5/#ffd43b, Muster "zweifarbig", Felgen #ff922b, schwarzer Heckflügel
@@ -492,7 +519,7 @@ const AUTO = (() => {
       <path d="${f.glanz}" fill="#fff" opacity=".25"/>
       ${mitHutze ? `<path d="${f.hutze}" fill="${ink}"/>` : ""}
       ${name ? `<text x="${f.name[0]}" y="${f.name[1]}" text-anchor="middle" class="auto-name" font-size="${nameGroesse}" fill="${nameFarbe}">${esc(name)}</text>` : ""}
-      ${muster === "wunsch" && !m.grundLicht ? `<circle cx="${lx}" cy="${ly}" r="4.2" fill="#ffe066" stroke="${ink}" stroke-width="1.2"/>${f.radR ? "" : `<path d="M${f.front - 10} 55h13" stroke="#dee2e6" stroke-width="3.5" stroke-linecap="round"/>`}` : mitLicht ? `<rect x="${lx}" y="${ly}" width="16" height="7" rx="2" fill="${ink}"/><circle cx="${lx + 4}" cy="${ly + 3.5}" r="2.5" fill="#ffe066"/><circle cx="${lx + 12}" cy="${ly + 3.5}" r="2.5" fill="#ffe066"/>`
+      ${m.keinLicht ? "" : muster === "wunsch" && !m.grundLicht ? `<circle cx="${lx}" cy="${ly}" r="4.2" fill="#ffe066" stroke="${ink}" stroke-width="1.2"/>${f.radR ? "" : `<path d="M${f.front - 10} 55h13" stroke="#dee2e6" stroke-width="3.5" stroke-linecap="round"/>`}` : mitLicht ? `<rect x="${lx}" y="${ly}" width="16" height="7" rx="2" fill="${ink}"/><circle cx="${lx + 4}" cy="${ly + 3.5}" r="2.5" fill="#ffe066"/><circle cx="${lx + 12}" cy="${ly + 3.5}" r="2.5" fill="#ffe066"/>`
         : `<path d="M${f.front - 9} ${ly + 1} L${f.front - 1} ${ly + 2} L${f.front} ${ly + 6} L${f.front - 8} ${ly + 5} Z" fill="#ffe066" stroke="${ink}" stroke-width=".8"/>`}
       ${f.davor ? f.davor(lack, ink) : ""}
       ${f.kotfluegel ? "" : `${f.raeder.map(kotfluegel).join("")}
