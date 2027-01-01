@@ -312,7 +312,8 @@ const AUTO = (() => {
       + `<path d="M36 40.2 Q60 39.4 106 38.6" fill="none" stroke="#dee2e6" stroke-width="1"/>`
       + `<path d="M71.2 17.8 V30" stroke="#dee2e6" stroke-width="1"/><path d="M109.3 27 Q112.6 40 113 56" fill="none" stroke="#111" stroke-width=".8" opacity=".55"/>`
       + [49.9, 107.8].map(x => `<circle cx="${x}" cy="55.8" r="9.8" fill="#0b0b0c"/>`).join(""),
-    kotfluegel: () => "",
+    // Hinterrad oben leicht vom Kotflügel verdeckt (vorn frei im Radlauf)
+    kotfluegel: (lack, ink, m) => `<path d="M42.3 49.6 A9.8 9.8 0 0 1 57.5 49.4 Q50 47.4 42.3 49.6 Z" fill="${m ? m.a1 : lack}"/><path d="M42.3 49.6 A9.8 9.8 0 0 1 57.5 49.4 Q50 47.4 42.3 49.6 Z" fill="#000" opacity=".085"/><path d="M42.3 49.6 Q50 47.4 57.5 49.4" fill="none" stroke="${ink}" stroke-width="1"/>`,
     // Faltdach, Rücklicht, hintere Stoßstange
     davor: (lack, ink) => `<path d="M64 13.9 L85 13.4" stroke="#212529" stroke-width="2.2" stroke-linecap="round"/>`
       + `<ellipse cx="39.6" cy="38.5" rx="1.6" ry="2.2" fill="#e03131" stroke="${ink}" stroke-width=".6"/>`
@@ -452,8 +453,8 @@ const AUTO = (() => {
     // SR66: Audi Sport quattro S1 (Rallye-Stil weiß/gelb, ohne Logos). Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
     // Variante 0 = "coupe", Lack dunkelrot #8c1d18, Akzente orange #ff922b/lila #845ef7, Muster "zweifarbig", Felgen #ced4da, Hutze, Zusatzscheinwerfer
     "5f48da894b9b885cbedd31a2": { formName: "quattro_s1", f: QUATTRO_S1, lack: "#f8f9fa", a1: "#f4b400", a2: "#212529", nameGrund: "#f8f9fa", felge: "#f8f9fa", mitFluegel: true, fluegelFarbe: "#f8f9fa" },
-    // Amitaener (neu seit 01.01.2027): ganz rote Isetta. Vorher kein Auto in der Liste.
-    "5f48d8ef4b9b885cbedc586f": { formName: "isetta", f: ISETTA, lack: "#d7262e", a1: "#d7262e", a2: "#d7262e", felge: "#d7262e" },
+    // Amitaener (neu seit 01.01.2027): ganz rote Isetta mit schwarzem Heckflügel. Vorher kein Auto in der Liste.
+    "5f48d8ef4b9b885cbedc586f": { formName: "isetta", f: { ...ISETTA, fluegel: "M32 22 L52 21.2 L52.4 24.4 L33.8 25.2 Q31.6 25 32 23.6 Z", pfosten: "M41.5 33 L40 25 M48 29.5 L47 24.6" }, mitFluegel: true, fluegelFarbe: "#17181b", lack: "#d7262e", a1: "#d7262e", a2: "#d7262e", felge: "#d7262e" },
     // freigeschaltet am 01.01.2027 (vorher vorgemerkt):
     // McEbi: BMW Isetta rot/schwarz (Freiburger Farben), klein wie im Original. Bisheriger Wagen:
     // Variante 0 = "hatchback", Lack schwarz #212529, Akzente blau #1c7ed6/gelb #ffd43b, Muster "schraeg", Felgen #ced4da, schwarzer Heckflügel, Hutze
@@ -576,7 +577,7 @@ const AUTO = (() => {
       ${f.davor ? f.davor(lack, ink) : ""}
       ${f.kotfluegel ? "" : `${f.raeder.map(kotfluegel).join("")}
       <rect x="${f.raeder[0] + f.r + 4}" y="${f.cy - 2}" width="4" height="${64 - f.cy - 1}" fill="${a1}" stroke="${ink}" stroke-width=".8"/>`}
-      ${f.raeder.map(rad).join("")}${f.kotfluegel ? f.kotfluegel(lack, ink) : ""}
+      ${f.raeder.map(rad).join("")}${f.kotfluegel ? f.kotfluegel(lack, ink, m) : ""}
       ${nr}
     ${sk ? "</g>" : ""}</g>`;
   }
