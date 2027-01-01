@@ -398,6 +398,27 @@ const AUTO = (() => {
     kotfluegel: () => "",
   };
 
+  const IDBUZZ = {
+    // VW-ID.-Buzz-Stil nach Zeichnung: hoher Van mit kurzer runder Front, großen Fenstern, drei Schlitzen an der hinteren Säule,
+    // dunklere untere Flanke, gelbe Linie am Schweller, schwarze Radläufe. Ohne Film-Emblem.
+    body: "M7.6 54.4 L6.3 29.3 Q7.2 13.3 14.6 4.9 Q17.8 3 24.9 2.7 L105.2 2.4 Q112.2 2.7 118 5.6 L136.3 19.7 Q144.3 22.9 148.8 29.3 Q153 34.5 153 40.9 L153.3 54.4 Z",
+    fenster: ["M26.8 6.2 L46.4 6.2 L46.4 21.3 L28.8 21.3 Q25.2 21.3 25.5 18.1 Z", "M48.7 6.2 L78.8 5.6 L78.5 21.3 L48.7 21.3 Z",
+      "M82 5.6 L104.5 5.6 Q107.7 5.9 109.6 8.5 L118.6 21.3 L81.7 21.3 Z", "M111 6 L116.7 5.9 L134.7 20 L127.6 21.6 L121 21.6 Z"],
+    glanz: "M53.8 6.9 L57.6 6.9 L51.2 20.3 L47.4 20.3 Z",
+    raeder: [32.9, 128.6], r: 12.6, cy: 51.6, schatten: [80, 76], oben: -12,
+    licht: [145.9, 30], name: [81, 38.5], nummer: [110, 32], band: 40, front: 155, heck: 6,
+    muster: (a1, a2) => `<rect x="-10" y="43.8" width="180" height="30" fill="${a1}"/><rect x="-10" y="50.8" width="180" height="1.8" fill="#fcc419"/>`
+      + [32.9, 128.6].map(x => `<circle cx="${x}" cy="51.6" r="15.4" fill="#17181b"/>`).join("")
+      + `<path d="M47.7 6.2 L47.7 54.4 M80.1 5.6 L80.1 54.4 M119 22.3 L119.6 54.4" fill="none" stroke="#111" stroke-width=".6" opacity=".6"/>`
+      + `<path d="M19.8 8.8 L26.2 8.1 M18.8 13 L25.9 12.3 M18.2 17.1 L25.5 16.5" stroke="#17181b" stroke-width="1.6" stroke-linecap="round"/>`,
+    // Rücklicht, runder Scheinwerfer, Grill, Tagfahrlicht, Stoßfänger hinten
+    davor: (lack, ink) => `<path d="M8.2 24.8 L21.7 24.8 L21.1 28.7 L8.9 28.7 Z" fill="#e03131" stroke="${ink}" stroke-width=".6"/>`
+      + `<circle cx="145.9" cy="30" r="2.6" fill="#ffe066" stroke="${ink}" stroke-width=".8"/>`
+      + `<path d="M148.8 41.5 L152.7 41.5 L152.7 50.5 L149.5 50.5 Z" fill="#17181b"/>`
+      + `<rect x="144.3" y="53.8" width="11" height="1.9" rx=".9" fill="#f8f9fa" stroke="${ink}" stroke-width=".5"/><rect x="4.4" y="50.5" width="7" height="2.6" rx=".8" fill="#f8f9fa" stroke="${ink}" stroke-width=".5"/>`,
+    kotfluegel: () => "",
+  };
+
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
     // moorhead: VW Bulli T1 hellblau/weiß mit Dachflügel. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
@@ -421,6 +442,9 @@ const AUTO = (() => {
     // j.ko: alter Mercedes-Leichenwagen (Heckflosse), schwarz mit Chrom und pinken Vorhängen. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
     // Variante 0 = "klassik", Lack dunkelblau #1b2a4a, Akzente gelb #ffd43b/orange #ff922b, Muster "streifen", Felgen #ff922b, Heckflügel schwarz (falls gezogen), Zusatzscheinwerfer
     "5f48d3724b9b885cbed9ed3c": { formName: "leichenwagen", f: LEICHENWAGEN, lack: "#17181b", a1: "#17181b", a2: "#dee2e6", felge: "#ced4da", keinLicht: true },
+    // Der Lutz: VW ID. Buzz, silbergrau/grau mit gelben Felgen und gelber Linie (ohne Film-Emblem). Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
+    // Variante 0 = "hatchback", Lack blau #1971c2, Akzente gelb #ffd43b/hellblau #74c0fc, Muster "streifen", Felgen #f2c14e, Heckflügel schwarz, Hutze, Zusatzscheinwerfer
+    "5f48ceff4b9b885cbed9367c": { formName: "idbuzz", f: IDBUZZ, lack: "#c3c7cc", a1: "#8a9098", a2: "#fcc419", nameGrund: "#c3c7cc", felge: "#fcc419", keinLicht: true },
     "65db47f2219ff333ea1bf1cb": { formName: "bulli", f: BULLI, lack: "#fffdf7", a1: "#8a1220", a2: "#e9ecef", felge: "#f1f3f5" }, // Frau J
     // Fazer: eigenes Coupé mit 70, Dachgriff, Antenne, Hutzen. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
     // Variante 0 = "coupe", Lack orange #f76707, Akzente #f1f3f5/#ffd43b, Muster "zweifarbig", Felgen #ff922b, schwarzer Heckflügel
