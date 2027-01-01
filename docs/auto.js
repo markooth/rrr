@@ -299,6 +299,26 @@ const AUTO = (() => {
   };
 
 
+  const ISETTA = {
+    // BMW-Isetta-Stil im echten Größenverhältnis (2,3 m statt rund 4 m): Fronttür als runde Nase,
+    // hohes Dach, kleine Räder, kurzes Heck. Nach Seitenfoto nachgezogen (gespiegelt).
+    body: "M38.5 57 L37.4 47 Q37.5 40 42.8 35.8 Q46.5 32.5 48.3 29.6 Q50 25 52.2 21.8 Q55 15 61 14 L88 13.2 Q93 13.2 96 14.2 Q104 17.5 109.3 27 Q114.5 31 116.6 37.4 Q121.5 40 122.2 45 Q122.6 52 119 57 Z",
+    fenster: ["M100.7 29.8 L89.8 17.6 L60.5 17.9 Q57.6 18.1 57.3 21 L57 30 Z", "M55 20.4 Q52.6 24.5 51.2 30 L54.6 30 Z", "M109 27.5 Q104 20.5 97.6 16.6 L96.6 18.2 Q100.8 22 103.6 29.6 Z"],
+    glanz: "M81 18 L86 18 L80 29.6 L75 29.6 Z",
+    raeder: [49.9, 107.8], r: 8.2, cy: 55.8, schatten: [80, 47],
+    licht: [104, 34], name: [79, 51], nummer: [115, 46], band: 36, front: 124, heck: 38,
+    // unten schwarz, oben rot (Freiburger Farben), Chromleiste auf der Gürtellinie
+    muster: (a1, a2) => `<path d="M-10 40.2 Q60 39.4 106 38.6 Q110 38.6 111.2 41 Q112.4 46 113.2 50.5 L170 50.5 V70 H-10 Z" fill="${a1}"/>`
+      + `<path d="M36 40.2 Q60 39.4 106 38.6" fill="none" stroke="#dee2e6" stroke-width="1"/>`
+      + `<path d="M71.2 17.8 V30" stroke="#dee2e6" stroke-width="1"/><path d="M109.3 27 Q112.6 40 113 56" fill="none" stroke="#111" stroke-width=".8" opacity=".55"/>`
+      + [49.9, 107.8].map(x => `<circle cx="${x}" cy="55.8" r="9.8" fill="#0b0b0c"/>`).join(""),
+    kotfluegel: () => "",
+    // Faltdach, Rücklicht, hintere Stoßstange
+    davor: (lack, ink) => `<path d="M64 13.9 L85 13.4" stroke="#212529" stroke-width="2.2" stroke-linecap="round"/>`
+      + `<ellipse cx="39.6" cy="38.5" rx="1.6" ry="2.2" fill="#e03131" stroke="${ink}" stroke-width=".6"/>`
+      + `<path d="M33.5 52.5 H41" stroke="#dee2e6" stroke-width="2.6" stroke-linecap="round"/><path d="M33.5 52.5 H41" stroke="${ink}" stroke-width=".5" opacity=".5"/>`,
+  };
+
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
     // moorhead: VW Bulli T1 hellblau/weiß mit Dachflügel. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
@@ -320,6 +340,9 @@ const AUTO = (() => {
   };
   // Vorgemerkte Wunschautos: erst aktiv, wenn der Spieler in der Ruhmeshalle ist (Eintrag dann nach WUNSCHAUTOS verschieben)
   const WUNSCHAUTOS_SPAETER = {
+    // McEbi: BMW Isetta rot/schwarz (Freiburger Farben), klein wie im Original. Bisheriger Wagen:
+    // Variante 0 = "hatchback", Lack schwarz #212529, Akzente blau #1c7ed6/gelb #ffd43b, Muster "schraeg", Felgen #ced4da, schwarzer Heckflügel, Hutze
+    "5f48dca04b9b885cbeddee66": { formName: "isetta", f: ISETTA, lack: "#d7262e", a1: "#17181b", a2: "#17181b", felge: "#d7262e" },
     // IjonT: VW Käfer, eigene Gestaltung. Bisheriger Wagen: Variante 0 = "klassik", Lack dunkelrot #8c1d18,
     // Akzente orange #ff922b/lila #845ef7, Muster "zweifarbig", Felgen #f2c14e, ohne Flügel
     "5f48d35c4b9b885cbed9e43d": { formName: "kaefer", f: KAEFER, lack: "#fbfbf8", a1: "#fbfbf8", a2: "#1f6f43", felge: "#e9ecef" },
@@ -417,7 +440,7 @@ const AUTO = (() => {
 
     const sk = f.skala ? `<g transform="translate(80 64) scale(${f.skala}) translate(-80 -64)">` : "";
     return `<g class="wagen ${opt.klasse || ""}" data-form="${formName}">${sk}
-      <ellipse cx="80" cy="64.5" rx="${f.front / 2 + 4}" ry="3.2" fill="#000" opacity=".35"/>
+      <ellipse cx="${f.schatten ? f.schatten[0] : 80}" cy="64.5" rx="${f.schatten ? f.schatten[1] : f.front / 2 + 4}" ry="3.2" fill="#000" opacity=".35"/>
       ${opt.staub ? `<g class="staub" fill="#e6dccb" opacity=".35"><ellipse cx="-14" cy="58" rx="22" ry="6"/><ellipse cx="-40" cy="56" rx="15" ry="4.5"/></g><g fill="#b79f7c" opacity=".9"><path d="M-6 60l5-3 3 4-4 3z"/><path d="M-20 54l4-2 2 3-3 2z"/><path d="M-30 61l3-2 2 3-3 1z"/></g>` : ""}
       ${opt.flamme ? `<path class="flamme" d="M${f.heck} 50 L${f.heck - 14} 47 L${f.heck - 8} 50 L${f.heck - 18} 52 L${f.heck} 53 Z" fill="#ff922b"/>` : ""}
       ${mitFluegel ? `<path d="${f.pfosten}" stroke="${ink}" stroke-width="3"/><path d="${f.fluegel}" fill="${m.fluegelFarbe}" stroke="${ink}" stroke-width="1.2"/>` : ""}
