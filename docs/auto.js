@@ -330,6 +330,25 @@ const AUTO = (() => {
       + [131.3, 135.6, 139.9, 144.2].map(x => { const y = 26 + (x + 1.5 - 122) * 4 / 26; return `<rect x="${x}" y="${(y - 3.4).toFixed(1)}" width="3" height="3.6" fill="${ink}"/>`; }).join(""),
   };
 
+  const QUATTRO_S1 = {
+    // Audi-Sport-quattro-S1-Stil nach Seitenfoto (gespiegelt): kurzes kantiges Heck mit großem Flügel, steile Scheibe,
+    // lange flache Front mit Zusatzscheinwerfern, Antenne. Lackierung weiß/gelb mit orangen Linien, ohne Sponsoren und Logos.
+    body: "M5.5 56 L5 31 L6 29.6 L17.6 28.6 L43.9 13.1 L81.6 13.6 Q84 13.8 86 15.5 L101 28.6 L125 31.2 L143 32.4 Q148.5 33 149.5 36 L154 43 L154.5 56 Z",
+    fenster: ["M57 30.3 L57 16.7 L81 16.7 Q83 16.8 84.5 18.5 L96 30.3 Z", "M55 16.7 L44.8 16.7 L32.2 29.7 L55 29.7 Z"],
+    glanz: "M70 17 L75 17 L68 30 L63 30 Z",
+    raeder: [35.9, 118.2], r: 11.4, cy: 52.6,
+    fluegel: "M-2 13.6 L23.5 15.2 L24.5 19.5 L1 19.2 Q-2 18.5 -2 16 Z", pfosten: "M10 28.8 L12 19 M19 28.6 L20 19.2",
+    licht: [147.6, 38.2], name: [72, 46.2], nummer: [110, 41], band: 36, front: 154, heck: 5,
+    muster: (a1, a2) => `<rect x="-10" y="30.3" width="180" height="5.6" fill="${a1}"/><rect x="-10" y="50.6" width="180" height="8" fill="${a1}"/>`
+      + `<path d="M-10 36.6 H170 M-10 49.8 H170" stroke="#e8590c" stroke-width=".7"/>`
+      + `<path d="M44.5 12.5 L41 12.5 L33.5 20.5 L37 20.5 Z" fill="#e03131"/><path d="M40.4 12.5 L36.9 12.5 L29.4 20.5 L32.9 20.5 Z" fill="#868e96"/>`
+      + `<path d="M103 36.2 Q128 40 152.5 54" fill="none" stroke="#212529" stroke-width="2.6"/>`
+      + `<rect x="46.4" y="34.5" width="4.4" height="17" rx="1" fill="#212529"/>`,
+    dahinter: () => `<path d="M55.3 13 L44.4 1.6" stroke="#adb5bd" stroke-width="1" stroke-linecap="round"/>`,
+    // Zusatzscheinwerfer vorn
+    davor: (lack, ink) => `<ellipse cx="155.6" cy="36.4" rx="2.4" ry="3.2" fill="#212529" stroke="${ink}" stroke-width=".8"/><ellipse cx="155.6" cy="43.4" rx="2.4" ry="3.2" fill="#212529" stroke="${ink}" stroke-width=".8"/>`,
+  };
+
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
     // moorhead: VW Bulli T1 hellblau/weiß mit Dachflügel. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
@@ -351,6 +370,9 @@ const AUTO = (() => {
     // Fazer: eigenes Coupé mit 70, Dachgriff, Antenne, Hutzen. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
     // Variante 0 = "coupe", Lack orange #f76707, Akzente #f1f3f5/#ffd43b, Muster "zweifarbig", Felgen #ff922b, schwarzer Heckflügel
     "5f48d53f4b9b885cbedab02f": { formName: "fazer", f: FAZER, lack: "#f76707", a1: "#f1f3f5", nameGrund: "#f76707", a2: "#ffd43b", felge: "#ff922b", mitFluegel: true, fluegelFarbe: "#111", grundLicht: true },
+    // SR66: Audi Sport quattro S1 (Rallye-Stil weiß/gelb, ohne Logos). Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
+    // Variante 0 = "coupe", Lack dunkelrot #8c1d18, Akzente orange #ff922b/lila #845ef7, Muster "zweifarbig", Felgen #ced4da, Hutze, Zusatzscheinwerfer
+    "5f48da894b9b885cbedd31a2": { formName: "quattro_s1", f: QUATTRO_S1, lack: "#f8f9fa", a1: "#f4b400", a2: "#212529", nameGrund: "#f8f9fa", felge: "#f8f9fa", mitFluegel: true, fluegelFarbe: "#f8f9fa" },
     // freigeschaltet am 01.01.2027 (vorher vorgemerkt):
     // McEbi: BMW Isetta rot/schwarz (Freiburger Farben), klein wie im Original. Bisheriger Wagen:
     // Variante 0 = "hatchback", Lack schwarz #212529, Akzente blau #1c7ed6/gelb #ffd43b, Muster "schraeg", Felgen #ced4da, schwarzer Heckflügel, Hutze
