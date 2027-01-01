@@ -381,7 +381,7 @@ const AUTO = (() => {
     fenster: ["M98.3 35.1 L97.6 28.1 Q96.3 25.9 93.4 25.9 L79.9 25.9 L79.9 35.1 Z", "M107.7 33.6 L96.4 20.8 L94.8 20.5 L99.8 33.6 Z",
       "M74.5 35.4 L74.5 23.1 Q74.3 21.8 73.4 21.8 L21.3 21.5 Q19.5 21.8 19.1 23.4 L17.2 34.5 Q17.0 35.4 18.4 35.4 Z"],
     glanz: "M87.0 26.3 L84.0 26.3 L89.9 34.8 L92.8 34.8 Z",
-    raeder: [47.1, 128.9], r: 9.3, cy: 54.6, schatten: [81, 70], oben: -10, skala: 1.14,
+    raeder: [47.1, 128.9], r: 9.3, cy: 54.6, schatten: [81, 70], oben: -10, skala: 1.254, skalaMitte: 104,
     licht: [150, 40], name: [80, 51.2], nummer: [114, 43], band: 40, front: 155, heck: 11,
     // Radhäuser, Chromleiste, Türfugen, Griffe
     muster: () => [47.1, 128.9].map(x => `<circle cx="${x}" cy="54.6" r="10.9" fill="#050506"/>`).join("")
@@ -557,7 +557,7 @@ const AUTO = (() => {
     const [nx, ny] = f.nummer || [f.raeder[1] - 4, f.cy - f.r - 9];
     const nr = opt.nummer != null ? `<circle cx="${nx}" cy="${ny}" r="6.5" fill="#fff" stroke="${ink}" stroke-width="1"/><text x="${nx}" y="${ny + 3.2}" text-anchor="middle" class="auto-nr">${esc(opt.nummer)}</text>` : "";
 
-    const sk = f.skala ? `<g transform="translate(80 64) scale(${f.skala}) translate(-80 -64)">` : "";
+    const sk = f.skala ? `<g transform="translate(${f.skalaMitte || 80} 64) scale(${f.skala}) translate(${-(f.skalaMitte || 80)} -64)">` : "";
     return `<g class="wagen ${opt.klasse || ""}" data-form="${formName}">${sk}
       <ellipse cx="${f.schatten ? f.schatten[0] : 80}" cy="64.5" rx="${f.schatten ? f.schatten[1] : f.front / 2 + 4}" ry="3.2" fill="#000" opacity=".35"/>
       ${opt.staub ? `<g class="staub" fill="#e6dccb" opacity=".35"><ellipse cx="-14" cy="58" rx="22" ry="6"/><ellipse cx="-40" cy="56" rx="15" ry="4.5"/></g><g fill="#b79f7c" opacity=".9"><path d="M-6 60l5-3 3 4-4 3z"/><path d="M-20 54l4-2 2 3-3 2z"/><path d="M-30 61l3-2 2 3-3 1z"/></g>` : ""}
@@ -592,8 +592,8 @@ const AUTO = (() => {
   }
   /* Winzige Version ohne Namen, z. B. für Tabellen */
   function mini(id, variante = 0) {
-    const oben = merkmale(id, variante || 0).f.oben ?? -14;
-    return `<svg class="auto-mini" viewBox="-8 ${Math.min(oben, -14)} 174 ${82 - 14 - Math.min(oben, -14)}" aria-hidden="true">${svg(id, { variante })}</svg>`;
+    const fm = merkmale(id, variante || 0).f, oben = fm.oben ?? -14, breit = (fm.skala || 1) > 1.2; // sehr große Autos: etwas mehr Platz in der Breite
+    return `<svg class="auto-mini" viewBox="${breit ? -14 : -8} ${Math.min(oben, -14)} ${breit ? 188 : 174} ${82 - 14 - Math.min(oben, -14)}" aria-hidden="true">${svg(id, { variante })}</svg>`;
   }
   return { svg, bild, mini, DEFS, merkmale, verteile, naechste };
 })();
