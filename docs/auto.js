@@ -319,6 +319,17 @@ const AUTO = (() => {
       + `<path d="M33.5 52.5 H41" stroke="#dee2e6" stroke-width="2.6" stroke-linecap="round"/><path d="M33.5 52.5 H41" stroke="${ink}" stroke-width=".5" opacity=".5"/>`,
   };
 
+  // Fazer: sein bisheriges Coupé mit eigenen Ergänzungen (nach seiner Skizze): Startnummer 70 mit Doppelpfeilen,
+  // Dachgriff, Antenne, vier Lufthutzen auf der Haube. Kotflügelverbreiterung und Schmutzfänger hatte es schon.
+  const FAZER = { ...FORMEN.coupe, nummer: [118, 35],
+    muster: (a1, a2) => `<rect x="-10" y="41" width="180" height="30" fill="#f1f3f5"/><rect x="-10" y="39" width="180" height="2.5" fill="#ffd43b"/>`
+      + `<text x="80" y="54.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="13" fill="#111">70</text>`
+      + [[58, 1], [62.5, 1], [97.5, -1], [102, -1]].map(([x, r]) => `<path d="M${x + 2 * r} 45.5 L${x - 2 * r} 48.8 L${x + 2 * r} 52" fill="none" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/>`).join(""),
+    dahinter: () => `<path d="M60 11 L51.5 3.5" stroke="#111" stroke-width="1.6" stroke-linecap="round"/>`,
+    davor: (lack, ink) => `<path d="M78.6 10 V6.6 Q78.6 5.4 80 5.4 H85 L86.2 3.6 L87.4 5.4 H92.6 Q94 5.4 94 6.6 V10" fill="none" stroke="${ink}" stroke-width="2"/>`
+      + [131.3, 135.6, 139.9, 144.2].map(x => { const y = 26 + (x + 1.5 - 122) * 4 / 26; return `<rect x="${x}" y="${(y - 3.4).toFixed(1)}" width="3" height="3.6" fill="${ink}"/>`; }).join(""),
+  };
+
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
     // moorhead: VW Bulli T1 hellblau/weiß mit Dachflügel. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
@@ -337,6 +348,9 @@ const AUTO = (() => {
     // Variante 0 = "coupe", Lack gelb #fcc419, Akzente rot #e03131/lila #845ef7, Muster "pfeile", Felgen #f2c14e, Hutze, Zusatzscheinwerfer
     "5f48d99c4b9b885cbedcb471": { formName: "ente", f: ENTE, lack: "#8a1c2b", a1: "#8a1c2b", a2: "#1d1f22", felge: "#c92a2a" },
     "65db47f2219ff333ea1bf1cb": { formName: "bulli", f: BULLI, lack: "#fffdf7", a1: "#8a1220", a2: "#e9ecef", felge: "#f1f3f5" }, // Frau J
+    // Fazer: eigenes Coupé mit 70, Dachgriff, Antenne, Hutzen. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
+    // Variante 0 = "coupe", Lack orange #f76707, Akzente #f1f3f5/#ffd43b, Muster "zweifarbig", Felgen #ff922b, schwarzer Heckflügel
+    "5f48d53f4b9b885cbedab02f": { formName: "fazer", f: FAZER, lack: "#f76707", a1: "#f1f3f5", nameGrund: "#f76707", a2: "#ffd43b", felge: "#ff922b", mitFluegel: true, fluegelFarbe: "#111", grundLicht: true },
     // freigeschaltet am 01.01.2027 (vorher vorgemerkt):
     // McEbi: BMW Isetta rot/schwarz (Freiburger Farben), klein wie im Original. Bisheriger Wagen:
     // Variante 0 = "hatchback", Lack schwarz #212529, Akzente blau #1c7ed6/gelb #ffd43b, Muster "schraeg", Felgen #ced4da, schwarzer Heckflügel, Hutze
@@ -422,7 +436,7 @@ const AUTO = (() => {
     else liv = `<rect x="-10" y="-10" width="180" height="${yb - 18}" fill="${a1}"/><rect x="-10" y="${yb + 6}" width="180" height="3.5" fill="${a2}"/>`;
 
     // Namensfarbe: gegen die Fläche hinter dem Namen kontrastieren. Bei Zweifarbigen steht er über dem Farbwechsel, also auf dem Lack.
-    const grund = muster === "wunsch" ? a1 : lack;
+    const grund = muster === "wunsch" ? (m.nameGrund || a1) : lack;
     const nameFarbe = hell(grund) > 0.55 ? "#111" : "#fff";
     let name = String(opt.name || "");
     if (name.length > 13) name = name.slice(0, 12) + "…";
@@ -454,7 +468,7 @@ const AUTO = (() => {
       <path d="${f.glanz}" fill="#fff" opacity=".25"/>
       ${mitHutze ? `<path d="${f.hutze}" fill="${ink}"/>` : ""}
       ${name ? `<text x="${f.name[0]}" y="${f.name[1]}" text-anchor="middle" class="auto-name" font-size="${nameGroesse}" fill="${nameFarbe}">${esc(name)}</text>` : ""}
-      ${muster === "wunsch" ? `<circle cx="${lx}" cy="${ly}" r="4.2" fill="#ffe066" stroke="${ink}" stroke-width="1.2"/>${f.radR ? "" : `<path d="M${f.front - 10} 55h13" stroke="#dee2e6" stroke-width="3.5" stroke-linecap="round"/>`}` : mitLicht ? `<rect x="${lx}" y="${ly}" width="16" height="7" rx="2" fill="${ink}"/><circle cx="${lx + 4}" cy="${ly + 3.5}" r="2.5" fill="#ffe066"/><circle cx="${lx + 12}" cy="${ly + 3.5}" r="2.5" fill="#ffe066"/>`
+      ${muster === "wunsch" && !m.grundLicht ? `<circle cx="${lx}" cy="${ly}" r="4.2" fill="#ffe066" stroke="${ink}" stroke-width="1.2"/>${f.radR ? "" : `<path d="M${f.front - 10} 55h13" stroke="#dee2e6" stroke-width="3.5" stroke-linecap="round"/>`}` : mitLicht ? `<rect x="${lx}" y="${ly}" width="16" height="7" rx="2" fill="${ink}"/><circle cx="${lx + 4}" cy="${ly + 3.5}" r="2.5" fill="#ffe066"/><circle cx="${lx + 12}" cy="${ly + 3.5}" r="2.5" fill="#ffe066"/>`
         : `<path d="M${f.front - 9} ${ly + 1} L${f.front - 1} ${ly + 2} L${f.front} ${ly + 6} L${f.front - 8} ${ly + 5} Z" fill="#ffe066" stroke="${ink}" stroke-width=".8"/>`}
       ${f.davor ? f.davor(lack, ink) : ""}
       ${f.kotfluegel ? "" : `${f.raeder.map(kotfluegel).join("")}
