@@ -223,7 +223,7 @@ const AUTO = (() => {
     // Nach Seitenfoto nachgezogen (1:1 gemessen): hohe runde Kuppel, rund abfallendes Heck, kurze gewölbte Haube,
     // große hohe Kotflügel, kleine Seitenfenster mit runder hinterer Ecke, Trittbrett
     body: "M12 53.5 L12.5 44 Q15 37 20 32 C25 24 33 15 45 11 Q58 7 73 7.2 Q88 7.5 97 11 L106.7 22.8 Q125 25.5 136 31 Q142 34 144 38 L146 53.5 Z",
-    fenster: ["M42 27 Q40.5 27 40.6 25 L40.8 18 Q41.5 13 48 12.6 L67.6 12.6 L67.6 27 Z", "M70.3 26.5 L70.3 12.8 L91 12.8 Q94 12.9 96 14.5 L103.8 26.5 Z"],
+    fenster: ["M66.2 12.6 Q67.6 12.6 67.6 14 L67.6 27 L46 27 Q42 27 43.6 23.6 Q47.5 16.5 55 13.6 Q58.5 12.6 62 12.6 Z", "M70.3 26.5 L70.3 12.8 L91 12.8 Q94 12.9 96 14.5 L103.8 26.5 Z"],
     glanz: "M82 13 L87 13 L80 26.2 L75 26.2 Z",
     raeder: [35.5, 131.9], r: 11.2, cy: 52.8, weisswand: true,
     licht: [147.5, 38.4], name: [88, 44], band: 30, front: 155, heck: 6,
