@@ -393,6 +393,9 @@ const AUTO = (() => {
   };
   // Vorgemerkte Wunschautos (erst aktiv ab Ruhmeshalle). Seit 01.01.2027 sind alle freigeschaltet, die Liste ist leer.
   const WUNSCHAUTOS_SPAETER = {
+    // Amitaener (neu, Kicker-ID noch unbekannt, erscheint nach seinem ersten gewerteten Spieltag):
+    // ganz rote Isetta. Sobald die ID in data/spieler.csv steht, "ID_AMITAENER" ersetzen und den Eintrag nach WUNSCHAUTOS verschieben.
+    "ID_AMITAENER": { formName: "isetta", f: ISETTA, lack: "#d7262e", a1: "#d7262e", a2: "#d7262e", felge: "#d7262e" },
   };
 
   let zaehler = 0;
