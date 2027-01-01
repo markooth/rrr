@@ -412,6 +412,9 @@ def main():
                 for e in liga_tabelle(alt, liga_id, 34) or []:
                     liga_ids.setdefault(e["userId"], (e.get("name") or "").strip())
             print(f"Liga-Mitglieder inkl. Neuzugänge aus älteren Tabellen: {len(liga_ids)}")
+            # Neuzugänge, deren ID Markus per Link geschickt hat (erscheinen öffentlich erst nach ihrem ersten Liga-Spieltag)
+            for uid in cfg.get("neue_mitglieder", []):
+                liga_ids.setdefault(uid, (by_id.get(uid) or {}).get("kicker_name", ""))
 
         if ist_aktuell:
             # Spielerliste pflegen: neue Liga-Mitglieder ergänzen, Kicker-Namen aktualisieren

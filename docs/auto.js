@@ -373,6 +373,8 @@ const AUTO = (() => {
     // SR66: Audi Sport quattro S1 (Rallye-Stil weiß/gelb, ohne Logos). Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
     // Variante 0 = "coupe", Lack dunkelrot #8c1d18, Akzente orange #ff922b/lila #845ef7, Muster "zweifarbig", Felgen #ced4da, Hutze, Zusatzscheinwerfer
     "5f48da894b9b885cbedd31a2": { formName: "quattro_s1", f: QUATTRO_S1, lack: "#f8f9fa", a1: "#f4b400", a2: "#212529", nameGrund: "#f8f9fa", felge: "#f8f9fa", mitFluegel: true, fluegelFarbe: "#f8f9fa" },
+    // Amitaener (neu seit 01.01.2027): ganz rote Isetta. Vorher kein Auto in der Liste.
+    "5f48d8ef4b9b885cbedc586f": { formName: "isetta", f: ISETTA, lack: "#d7262e", a1: "#d7262e", a2: "#d7262e", felge: "#d7262e" },
     // freigeschaltet am 01.01.2027 (vorher vorgemerkt):
     // McEbi: BMW Isetta rot/schwarz (Freiburger Farben), klein wie im Original. Bisheriger Wagen:
     // Variante 0 = "hatchback", Lack schwarz #212529, Akzente blau #1c7ed6/gelb #ffd43b, Muster "schraeg", Felgen #ced4da, schwarzer Heckflügel, Hutze
@@ -393,9 +395,6 @@ const AUTO = (() => {
   };
   // Vorgemerkte Wunschautos (erst aktiv ab Ruhmeshalle). Seit 01.01.2027 sind alle freigeschaltet, die Liste ist leer.
   const WUNSCHAUTOS_SPAETER = {
-    // Amitaener (neu, Kicker-ID noch unbekannt, erscheint nach seinem ersten gewerteten Spieltag):
-    // ganz rote Isetta. Sobald die ID in data/spieler.csv steht, "ID_AMITAENER" ersetzen und den Eintrag nach WUNSCHAUTOS verschieben.
-    "ID_AMITAENER": { formName: "isetta", f: ISETTA, lack: "#d7262e", a1: "#d7262e", a2: "#d7262e", felge: "#d7262e" },
   };
 
   let zaehler = 0;
