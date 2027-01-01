@@ -373,6 +373,31 @@ const AUTO = (() => {
     kotfluegel: (lack, ink) => [38.3, 126.8].map(x => `<path d="M${x - 12.6} 53.4 A12.6 12.6 0 0 1 ${x + 12.6} 53.4" fill="none" stroke="${ink}" stroke-width="1.1"/>`).join(""),
   };
 
+  const LEICHENWAGEN = {
+    // Alter Mercedes-Leichenwagen (Heckflossen-Basis) nach Seitenfoto (gespiegelt): lang, hoher Kastenaufbau,
+    // steile Scheibe, kurze Haube, kleine Räder, viel Chrom, pinke Vorhänge im großen Seitenfenster
+    body: "M149.9 54.4 L153.1 50.9 L154 40.6 Q153.5 36.8 148.4 35.8 L114.8 33.9 L102 19.3 Q100.2 17.3 95.9 16.7 L16.3 16.1 Q13.4 16.4 12.4 19 L8.3 35.8 L7.4 49.7 L8.3 54.4 Z",
+    fenster: ["M104.3 35.1 L103.6 28.1 Q102.3 25.9 99.4 25.9 L85.9 25.9 L85.9 35.1 Z", "M113.7 33.6 L102.4 20.8 L100.8 20.5 L105.8 33.6 Z",
+      "M80.5 35.4 L80.5 23.1 Q80.2 21.8 78.6 21.8 L15.3 21.5 Q13.5 21.8 13.1 23.4 L11.2 34.5 Q11 35.4 12.4 35.4 Z"],
+    glanz: "M93 26.3 L90 26.3 L95.9 34.8 L98.8 34.8 Z",
+    raeder: [41.1, 134.9], r: 9.3, cy: 54.6, schatten: [80, 76], oben: -8,
+    licht: [150, 40], name: [68, 51.2], nummer: [100, 48.5], band: 40, front: 155, heck: 5,
+    // Radhäuser, Chromleiste, Türfugen, Griffe
+    muster: () => [41.1, 134.9].map(x => `<circle cx="${x}" cy="54.6" r="10.9" fill="#050506"/>`).join("")
+      + `<path d="M152.8 42.4 L7.7 42.4" stroke="#dee2e6" stroke-width="1"/>`
+      + `<path d="M85.7 25.9 L85.7 54.1 M114.8 35.1 L114.1 54.1 M80.5 35.8 L80.5 54.1" fill="none" stroke="#495057" stroke-width=".6"/>`
+      + `<path d="M92.2 39.2 L88.6 39.2 M51.3 39 L47.7 39" stroke="#dee2e6" stroke-width="1.1" stroke-linecap="round"/>`,
+    // Vorhänge, Chromrahmen, Stoßstangen, Scheinwerfer, Rücklicht, Schwellerleiste
+    davor: (lack, ink) => `<path d="M79.6 35 L79.6 23.9 Q79.4 22.8 78 22.8 L15.8 22.5 Q14.4 22.8 14.1 24 L12.2 34.3 Q12.1 35 13.2 35 Z" fill="#e64980"/>`
+      + Array.from({ length: 16 }, (_, i) => `<path d="M${(16.5 + i * 4).toFixed(1)} 23 V34.8" stroke="#a61e4d" stroke-width=".8"/>`).join("")
+      + `<path d="M14.5 23.6 H79.5" stroke="#c2255c" stroke-width="1.2"/>`
+      + `<path d="M80.5 35.4 L80.5 23.1 Q80.2 21.8 78.6 21.8 L15.3 21.5 Q13.5 21.8 13.1 23.4 L11.2 34.5 Q11 35.4 12.4 35.4 Z M104.3 35.1 L103.6 28.1 Q102.3 25.9 99.4 25.9 L85.9 25.9 L85.9 35.1 Z" fill="none" stroke="#ced4da" stroke-width=".9"/>`
+      + `<path d="M155.4 50.4 L146.7 50.4 L146.7 52.6 L154.3 54.7 Q155.4 53.8 155.4 51.9 Z M17.8 50.9 L5.1 50.9 Q4.5 52.6 5.4 54.7 L17.8 54.7 Z" fill="#dee2e6" stroke="${ink}" stroke-width=".6"/>`
+      + `<ellipse cx="153" cy="40.6" rx="1.6" ry="2.8" fill="#fff3bf" stroke="#ced4da" stroke-width=".9"/><path d="M154.2 45 V49.5" stroke="#dee2e6" stroke-width="1.4"/>`
+      + `<rect x="7.3" y="44.6" width="2" height="5" fill="#e03131"/><path d="M51.3 54.2 L125.1 54.2" stroke="#dee2e6" stroke-width="1.2"/>`,
+    kotfluegel: () => "",
+  };
+
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
     // moorhead: VW Bulli T1 hellblau/weiß mit Dachflügel. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
@@ -393,6 +418,9 @@ const AUTO = (() => {
     // McGi87: VW Golf 1 in Giftgrün. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
     // Variante 0 = "coupe", Lack rot #e03131, Akzente orange #ff922b/hellgrau #f1f3f5, Muster "schraeg", Felgen #f2c14e, Heckflügel orange, Hutze, Zusatzscheinwerfer
     "5f575103a4c3633b4f13285c": { formName: "golf1", f: GOLF1, lack: "#a6d400", a1: "#a6d400", a2: "#1d1f22", felge: "#adb5bd", keinLicht: true },
+    // j.ko: alter Mercedes-Leichenwagen (Heckflosse), schwarz mit Chrom und pinken Vorhängen. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
+    // Variante 0 = "klassik", Lack dunkelblau #1b2a4a, Akzente gelb #ffd43b/orange #ff922b, Muster "streifen", Felgen #ff922b, Heckflügel schwarz (falls gezogen), Zusatzscheinwerfer
+    "5f48d3724b9b885cbed9ed3c": { formName: "leichenwagen", f: LEICHENWAGEN, lack: "#17181b", a1: "#17181b", a2: "#dee2e6", felge: "#ced4da", keinLicht: true },
     "65db47f2219ff333ea1bf1cb": { formName: "bulli", f: BULLI, lack: "#fffdf7", a1: "#8a1220", a2: "#e9ecef", felge: "#f1f3f5" }, // Frau J
     // Fazer: eigenes Coupé mit 70, Dachgriff, Antenne, Hutzen. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
     // Variante 0 = "coupe", Lack orange #f76707, Akzente #f1f3f5/#ffd43b, Muster "zweifarbig", Felgen #ff922b, schwarzer Heckflügel
