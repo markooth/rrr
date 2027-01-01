@@ -376,25 +376,25 @@ const AUTO = (() => {
   const LEICHENWAGEN = {
     // Alter Mercedes-Leichenwagen (Heckflossen-Basis) nach Seitenfoto (gespiegelt): lang, hoher Kastenaufbau,
     // steile Scheibe, kurze Haube, kleine Räder, viel Chrom, pinke Vorhänge im großen Seitenfenster
-    body: "M149.9 54.4 L153.1 50.9 L154 40.6 Q153.5 36.8 148.4 35.8 L114.8 33.9 L102 19.3 Q100.2 17.3 95.9 16.7 L16.3 16.1 Q13.4 16.4 12.4 19 L8.3 35.8 L7.4 49.7 L8.3 54.4 Z",
-    fenster: ["M104.3 35.1 L103.6 28.1 Q102.3 25.9 99.4 25.9 L85.9 25.9 L85.9 35.1 Z", "M113.7 33.6 L102.4 20.8 L100.8 20.5 L105.8 33.6 Z",
-      "M80.5 35.4 L80.5 23.1 Q80.2 21.8 78.6 21.8 L15.3 21.5 Q13.5 21.8 13.1 23.4 L11.2 34.5 Q11 35.4 12.4 35.4 Z"],
-    glanz: "M93 26.3 L90 26.3 L95.9 34.8 L98.8 34.8 Z",
-    raeder: [41.1, 134.9], r: 9.3, cy: 54.6, schatten: [80, 76], oben: -8,
-    licht: [150, 40], name: [68, 51.2], nummer: [100, 48.5], band: 40, front: 155, heck: 5,
+    body: "M143.9 54.4 L147.1 50.9 L148.0 40.6 Q147.5 36.8 142.4 35.8 L108.8 33.9 L96.0 19.3 Q94.2 17.3 89.9 16.7 L22.3 16.1 Q19.4 16.4 18.4 19 L14.3 35.8 L13.4 49.7 L14.3 54.4 Z",
+    fenster: ["M98.3 35.1 L97.6 28.1 Q96.3 25.9 93.4 25.9 L79.9 25.9 L79.9 35.1 Z", "M107.7 33.6 L96.4 20.8 L94.8 20.5 L99.8 33.6 Z",
+      "M74.5 35.4 L74.5 23.1 Q74.3 21.8 73.4 21.8 L21.3 21.5 Q19.5 21.8 19.1 23.4 L17.2 34.5 Q17.0 35.4 18.4 35.4 Z"],
+    glanz: "M87.0 26.3 L84.0 26.3 L89.9 34.8 L92.8 34.8 Z",
+    raeder: [47.1, 128.9], r: 9.3, cy: 54.6, schatten: [81, 70], oben: -10, skala: 1.08,
+    licht: [150, 40], name: [80, 51.2], nummer: [114, 43], band: 40, front: 155, heck: 11,
     // Radhäuser, Chromleiste, Türfugen, Griffe
-    muster: () => [41.1, 134.9].map(x => `<circle cx="${x}" cy="54.6" r="10.9" fill="#050506"/>`).join("")
-      + `<path d="M152.8 42.4 L7.7 42.4" stroke="#dee2e6" stroke-width="1"/>`
-      + `<path d="M85.7 25.9 L85.7 54.1 M114.8 35.1 L114.1 54.1 M80.5 35.8 L80.5 54.1" fill="none" stroke="#495057" stroke-width=".6"/>`
-      + `<path d="M92.2 39.2 L88.6 39.2 M51.3 39 L47.7 39" stroke="#dee2e6" stroke-width="1.1" stroke-linecap="round"/>`,
+    muster: () => [47.1, 128.9].map(x => `<circle cx="${x}" cy="54.6" r="10.9" fill="#050506"/>`).join("")
+      + `<path d="M146.8 42.4 L13.7 42.4" stroke="#dee2e6" stroke-width="1"/>`
+      + `<path d="M79.7 25.9 L79.7 54.1 M108.8 35.1 L108.1 54.1 M74.5 35.8 L74.5 54.1" fill="none" stroke="#495057" stroke-width=".6"/>`
+      + `<path d="M86.2 39.2 L82.6 39.2 M57.3 39 L53.7 39" stroke="#dee2e6" stroke-width="1.1" stroke-linecap="round"/>`,
     // Vorhänge, Chromrahmen, Stoßstangen, Scheinwerfer, Rücklicht, Schwellerleiste
-    davor: (lack, ink) => `<path d="M79.6 35 L79.6 23.9 Q79.4 22.8 78 22.8 L15.8 22.5 Q14.4 22.8 14.1 24 L12.2 34.3 Q12.1 35 13.2 35 Z" fill="#e64980"/>`
-      + Array.from({ length: 16 }, (_, i) => `<path d="M${(16.5 + i * 4).toFixed(1)} 23 V34.8" stroke="#a61e4d" stroke-width=".8"/>`).join("")
-      + `<path d="M14.5 23.6 H79.5" stroke="#c2255c" stroke-width="1.2"/>`
-      + `<path d="M80.5 35.4 L80.5 23.1 Q80.2 21.8 78.6 21.8 L15.3 21.5 Q13.5 21.8 13.1 23.4 L11.2 34.5 Q11 35.4 12.4 35.4 Z M104.3 35.1 L103.6 28.1 Q102.3 25.9 99.4 25.9 L85.9 25.9 L85.9 35.1 Z" fill="none" stroke="#ced4da" stroke-width=".9"/>`
-      + `<path d="M155.4 50.4 L146.7 50.4 L146.7 52.6 L154.3 54.7 Q155.4 53.8 155.4 51.9 Z M17.8 50.9 L5.1 50.9 Q4.5 52.6 5.4 54.7 L17.8 54.7 Z" fill="#dee2e6" stroke="${ink}" stroke-width=".6"/>`
-      + `<ellipse cx="153" cy="40.6" rx="1.6" ry="2.8" fill="#fff3bf" stroke="#ced4da" stroke-width=".9"/><path d="M154.2 45 V49.5" stroke="#dee2e6" stroke-width="1.4"/>`
-      + `<rect x="7.3" y="44.6" width="2" height="5" fill="#e03131"/><path d="M51.3 54.2 L125.1 54.2" stroke="#dee2e6" stroke-width="1.2"/>`,
+    davor: (lack, ink) => `<path d="M74.0 35 L74.0 23.9 Q73.9 22.8 73.1 22.8 L21.8 22.5 Q20.4 22.8 20.1 24 L18.2 34.3 Q18.1 35 19.2 35 Z" fill="#e64980"/>`
+      + Array.from({ length: 13 }, (_, i) => `<path d="M${(22.5 + i * 4.08).toFixed(1)} 23 V34.8" stroke="#a61e4d" stroke-width=".8"/>`).join("")
+      + `<path d="M20.5 23.6 H73.9" stroke="#c2255c" stroke-width="1.2"/>`
+      + `<path d="M74.5 35.4 L74.5 23.1 Q74.3 21.8 73.4 21.8 L21.3 21.5 Q19.5 21.8 19.1 23.4 L17.2 34.5 Q17.0 35.4 18.4 35.4 ZM98.3 35.1 L97.6 28.1 Q96.3 25.9 93.4 25.9 L79.9 25.9 L79.9 35.1 Z" fill="none" stroke="#ced4da" stroke-width=".9"/>`
+      + `<path d="M149.4 50.4 L140.7 50.4 L140.7 52.6 L148.3 54.7 Q149.4 53.8 149.4 51.9 ZM23.8 50.9 L11.1 50.9 Q10.5 52.6 11.4 54.7 L23.8 54.7 Z" fill="#dee2e6" stroke="${ink}" stroke-width=".6"/>`
+      + `<ellipse cx="147" cy="40.6" rx="1.6" ry="2.8" fill="#fff3bf" stroke="#ced4da" stroke-width=".9"/><path d="M148.2 45 V49.5" stroke="#dee2e6" stroke-width="1.4"/>`
+      + `<rect x="13.3" y="44.6" width="2" height="5" fill="#e03131"/><path d="M57.3 54.2 L119.1 54.2" stroke="#dee2e6" stroke-width="1.2"/>`,
     kotfluegel: () => "",
   };
 
