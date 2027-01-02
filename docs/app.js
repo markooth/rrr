@@ -129,11 +129,15 @@ function fuehrende(d, rr) {
   return liste.sort((a, b) => a.rang[ref] - b.rang[ref]).slice(0, 3);
 }
 function zeigeTop3(d, rr) {
+  zeigeSpitze(fuehrende(d, rr).map(p => ({ id: p.id, name: anzeigeName(p) })));
+}
+/* Die drei Autos auf der Rennstrecke im Kopf: [{id, name}] in Reihenfolge Platz 1 bis 3 */
+function zeigeSpitze(liste) {
   const g = $("#top3");
   if (!g) return;
   const x = [640, 450, 260];
-  g.innerHTML = fuehrende(d, rr).map((p, i) =>
-    `<a href="#/${state.saison}/spieler/${esc(p.id)}"><title>Platz ${i + 1}: ${esc(anzeigeName(p))}</title><g transform="translate(${x[i]} 24)">${AUTO.svg(p.id, { name: anzeigeName(p), nummer: i + 1, flamme: i === 0, staub: true, klasse: "fahrt f" + i, variante: autoVariante(p.id) })}</g></a>`).reverse().join("");
+  g.innerHTML = liste.slice(0, 3).map((p, i) =>
+    `<a href="#/${state.saison}/spieler/${esc(p.id)}"><title>Platz ${i + 1}: ${esc(p.name)}</title><g transform="translate(${x[i]} 24)">${AUTO.svg(p.id, { name: p.name, nummer: i + 1, flamme: i === 0, staub: true, klasse: "fahrt f" + i, variante: autoVariante(p.id) })}</g></a>`).reverse().join("");
 }
 
 function runden(d) {
@@ -871,6 +875,8 @@ function renderAllzeit(el) {
     <p class="erklaerung"><b>Ø Platz</b> durchschnittlicher RAQ-Platz am Saisonende · Saisonspalten zeigen den End-RAQ, Mouseover den Platz.</p>
     <p class="hinweis" style="font-size:13px;margin-top:10px">Wer war insgesamt am erfolgreichsten im Managerspiel, unabhängig von der Rückrunde? <a href="#/${state.saison}/kicker">→ Kicker-All-Time-Ranking mit den echten Endplatzierungen</a></p>
   </section>`;
+  // Rennstrecke im Kopf: die ersten drei dieses Rankings
+  zeigeSpitze(liste.map(g => ({ id: g.id, name: g.name })));
   el.querySelectorAll("[data-modus]").forEach(b => b.addEventListener("click", () => { state.allzeit.modus = b.dataset.modus; renderAllzeit(el); }));
 }
 
@@ -931,6 +937,7 @@ function renderKickerAllzeit(el) {
       </tr>`).join("")}</tbody></table></div>
     <p class="erklaerung">Saisonspalten: Kicker-Gesamtrang nach dem 34. Spieltag (Mouseover: Punkte) · Farben: dunkelgrün Top 1.000, grün Top 5.000, hellgrün Top 10.000 / 25.000, grau bis 50.000, rot dahinter</p>
   </section>`;
+  zeigeSpitze(liste.map(g => ({ id: g.id, name: g.name })));
   el.querySelectorAll("[data-ks]").forEach(b => b.addEventListener("click", () => { state.kickerSort = b.dataset.ks; renderKickerAllzeit(el); }));
 }
 
