@@ -443,6 +443,29 @@ const AUTO = (() => {
       + `<circle cx="${x}" cy="52.6" r="6.8" fill="none" stroke="#adb5bd" stroke-width=".8"/><circle cx="${x}" cy="52.6" r="1.8" fill="#f8f9fa" stroke="${ink}" stroke-width=".5"/>`).join(""),
   };
 
+  const RTW = {
+    // Rettungswagen mit Kofferaufbau (eigener Entwurf): weiß, leuchtrote Bänder, Blaulicht, ohne Rotes Kreuz
+    body: "M8 54 L8 3 Q8 0 11 0 L106 0 Q109 0 109 3 L109 9 L127.5 9 Q131.5 9 133.5 12 L145 28.5 Q152.5 30.5 154.3 36 L155 54 Z",
+    fenster: ["M113 13 L127.5 13 Q129.6 13 131 15 L139.5 28 L113 28 Z", "M132.6 12.4 L135.4 12.4 L146.4 28.6 L142.4 28.6 Z"],
+    glanz: "M118 13.5 L121.5 13.5 L117.5 27.5 L114 27.5 Z",
+    raeder: [30, 132], r: 10.5, cy: 53.5, schatten: [82, 76], oben: -12,
+    licht: [150, 38], name: [58, 28.5], nummer: [117, 42.5], band: 36, front: 155, heck: 8,
+    muster: (a1) => `<rect x="-10" y="33.5" width="180" height="6" fill="${a1}"/><rect x="-10" y="40.6" width="180" height="1.4" fill="${a1}"/>`
+      + `<rect x="-10" y="2.6" width="119" height="3.2" fill="${a1}"/>`
+      + [30, 132].map(x => `<circle cx="${x}" cy="53.5" r="12.6" fill="#1d1f22"/>`).join("")
+      + `<path d="M109 9 V54 M112 30 V54 M74 7 V54 M98 7 V54" fill="none" stroke="#868e96" stroke-width=".6"/>`
+      + `<rect x="79" y="9" width="14" height="10" rx="1.2" fill="#dee2e6" stroke="#868e96" stroke-width=".6"/>`
+      + `<path d="M104 44 L108 44 M125 31.5 L129 31.5" stroke="#868e96" stroke-width="1.1" stroke-linecap="round"/>`,
+    // Blaulichter, Scheinwerfer, Stoßfänger, Trittstufe
+    davor: (lack, ink) => `<rect x="99" y="-3.4" width="9" height="3.6" rx="1.2" fill="#339af0" stroke="${ink}" stroke-width=".7"/>`
+      + `<rect x="9" y="-3.4" width="6" height="3.6" rx="1.2" fill="#339af0" stroke="${ink}" stroke-width=".7"/>`
+      + `<rect x="113" y="5.6" width="14" height="3.6" rx="1.2" fill="#339af0" stroke="${ink}" stroke-width=".7"/><rect x="115" y="6.3" width="4" height="1.4" rx=".6" fill="#d0ebff"/>`
+      + `<rect x="149.5" y="37" width="5" height="3" rx="1" fill="#fff3bf" stroke="${ink}" stroke-width=".5"/><rect x="152" y="41.2" width="2.4" height="2" fill="#ff922b"/>`
+      + `<rect x="145" y="48.5" width="11" height="5.5" rx="1.4" fill="#343a40"/><rect x="6" y="49" width="7" height="5" rx="1" fill="#343a40"/>`
+      + `<rect x="8.5" y="8" width="2" height="6" fill="#e03131"/><rect x="62" y="54" width="14" height="1.6" fill="#495057"/>`,
+    kotfluegel: () => "",
+  };
+
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
     // moorhead: VW Bulli T1 hellblau/weiß mit Dachflügel. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
@@ -472,6 +495,9 @@ const AUTO = (() => {
     // Benni007: Aston-Martin-DB5-Stil in Silber (Wunsch von Markus). Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
     // Variante 0 = "coupe", Lack petrol #0c8599, Akzente orange #ff922b/gelb #ffd43b, Muster "schraeg", Felgen #f2c14e, ohne Flügel, Hutze, Zusatzscheinwerfer
     "5f48cf104b9b885cbed93e0f": { formName: "db5", f: DB5, lack: "#bfc3c7", a1: "#bfc3c7", a2: "#1d1f22", felge: "#dee2e6", keinLicht: true },
+    // NoLimitFan112: Rettungswagen (Wunsch von Markus, passend zur 112). Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
+    // Variante 0 = "klassik", Lack grün #2f9e44, Akzente hellgrau #f1f3f5/gelb #ffd43b, Muster "dach", Felgen #ff922b, ohne Flügel
+    "5f49024e4b9b885cbedf5c1e": { formName: "rtw", f: RTW, lack: "#f8f9fa", a1: "#f03e3e", a2: "#f8f9fa", nameGrund: "#f8f9fa", felge: "#ced4da", keinLicht: true },
     "65db47f2219ff333ea1bf1cb": { formName: "bulli", f: BULLI, lack: "#fffdf7", a1: "#8a1220", a2: "#e9ecef", felge: "#f1f3f5" }, // Frau J
     // Fazer: eigenes Coupé mit 70, Dachgriff, Antenne, Hutzen. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
     // Variante 0 = "coupe", Lack orange #f76707, Akzente #f1f3f5/#ffd43b, Muster "zweifarbig", Felgen #ff922b, schwarzer Heckflügel
