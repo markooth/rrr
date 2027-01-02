@@ -439,6 +439,9 @@ def main():
             "extra": (not in_liga) and bool(s) and s["extra"].strip().lower() == "ja",
         }
 
+    # Spieler, die Markus aus der Wertung genommen hat (config.json "ausgeschlossen"). Ihre Rohdaten bleiben im Zwischenspeicher.
+    ausgeschlossen = sorted(cfg.get("ausgeschlossen", []))
+
     index = []
     for sz in cfg["saisons"]:
         saison, ref, name = sz["id"], int(sz["referenz_spieltag"]), sz["name"]
@@ -450,7 +453,9 @@ def main():
             alt = json.loads(path.read_text(encoding="utf-8"))
             bekannt = set(alt.get("geprueft", [])) | {p["id"] for p in alt["spieler"]}
             # ... oder wenn sich der Referenzspieltag in config.json geändert hat
-            if alt.get("referenz_spieltag") == ref and all(s["kicker_id"] in bekannt for s in spieler):
+            # ... oder wenn sich die Liste der aus der Wertung genommenen Spieler geändert hat
+            if (alt.get("referenz_spieltag") == ref and all(s["kicker_id"] in bekannt for s in spieler)
+                    and alt.get("ausgeschlossen", []) == ausgeschlossen):
                 continue
 
         akt, liga_entries = latest_round(saison, liga_id)
@@ -498,6 +503,7 @@ def main():
             ids = list(dict.fromkeys(list(liga_ids) + [s["kicker_id"] for s in spieler]))
             teilnehmer = [eintrag(uid, liga_ids.get(uid, ""), uid in liga_ids) for uid in ids]
 
+        teilnehmer = [t for t in teilnehmer if t["id"] not in ausgeschlossen]
         RUNDENPUNKTE.clear()
         cache_laden(saison, akt, fest=not ist_aktuell and akt == 34)
         players = baue_saison(saison, ref, akt, teilnehmer, liga_id)
@@ -545,6 +551,7 @@ def main():
             "spieler": players,
             "fussballer": fussballer,
             "geprueft": sorted(s["kicker_id"] for s in spieler),
+            "ausgeschlossen": ausgeschlossen,
         })
 
     # Namen in bereits berechneten Saisons auf den aktuellen Stand der Namensliste bringen
