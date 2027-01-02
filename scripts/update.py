@@ -9,9 +9,16 @@ Ablauf:
 5. Vergangene Saisons (laut data/config.json) einmalig berechnen.
    Mit ALLE_SAISONS=1 werden sie neu berechnet.
 
+Zwischenspeicher: Die Rohdaten je Spieler und Saison (Verlauf und Kader) liegen in data/cache/saison-JJJJ.json.gz.
+Bei einem Lauf wird beim Kicker nur abgefragt, was fehlt oder seit dem letzten Abruf neu ist
+(neuer Spieler, neuer Spieltag). Abgeschlossene Saisons werden nie erneut abgefragt.
+Alles Berechnete (RAQ, Plätze, geschätzte Ränge, Hin-/Rückrunde der Fußballer) entsteht weiter bei jedem Lauf neu
+aus den Rohdaten. Mit NEU_LADEN=1 wird der Zwischenspeicher ignoriert und alles frisch geholt.
+
 Nur Standardbibliothek, keine Zugangsdaten nötig.
 """
 import csv
+import gzip
 import json
 import math
 import os
@@ -26,6 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "data" / "config.json"
 SPIELER = ROOT / "data" / "spieler.csv"
 OUT_DIR = ROOT / "docs" / "data"
+CACHE_DIR = ROOT / "data" / "cache"
 
 API = "https://www.kicker-libero.de/api/ranking/v1"
 UA = "Mozilla/5.0 (RRR-Dashboard; +https://github.com/markooth/rrr)"
@@ -109,8 +117,59 @@ def latest_round(saison, liga_id):
     return None, []
 
 
+# Zwischenspeicher der aktuell bearbeiteten Saison: {"daten": {uid: {...}}, "akt": n, "fest": bool, "geaendert": bool, "abrufe": n}
+CACHE = {"daten": {}, "akt": 0, "fest": False, "geaendert": False, "abrufe": 0}
+NEU_LADEN = os.environ.get("NEU_LADEN") == "1"
+
+
+def cache_pfad(saison):
+    return CACHE_DIR / f"saison-{saison[-4:]}.json.gz"
+
+
+def cache_laden(saison, akt, fest):
+    daten = {}
+    pfad = cache_pfad(saison)
+    if pfad.exists() and not NEU_LADEN:
+        daten = json.loads(gzip.decompress(pfad.read_bytes()).decode("utf-8"))
+    CACHE.update(daten=daten, akt=akt, fest=fest, geaendert=False, abrufe=0)
+
+
+def cache_speichern(saison):
+    if not CACHE["geaendert"]:
+        return
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    roh = json.dumps(CACHE["daten"], ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode("utf-8")
+    cache_pfad(saison).write_bytes(gzip.compress(roh, mtime=0))
+    print(f"Zwischenspeicher geschrieben: {cache_pfad(saison).name} ({CACHE['abrufe']} Abrufe beim Kicker)")
+
+
+def roh(uid, art, url, kuerzen):
+    """Rohdaten eines Spielers aus dem Zwischenspeicher oder beim Kicker.
+    Gültig, wenn sie mindestens bis zum aktuellen Spieltag abgerufen wurden; in abgeschlossenen Saisons immer."""
+    e = CACHE["daten"].get(uid, {}).get(art)
+    if e is not None and (CACHE["fest"] or e["stand"] >= CACHE["akt"]):
+        return e["daten"]
+    daten = kuerzen(get_json(url) or {})
+    CACHE["daten"].setdefault(uid, {})[art] = {"stand": CACHE["akt"], "daten": daten}
+    CACHE["geaendert"] = True
+    CACHE["abrufe"] += 1
+    time.sleep(0.3)
+    return daten
+
+
+def _verlauf_kuerzen(d):
+    return {"seasonEntries": [{k: e.get(k) for k in ("roundId", "rank", "score")} for e in d.get("seasonEntries", [])],
+            "roundEntries": [{k: e.get(k) for k in ("roundId", "score")} for e in d.get("roundEntries", [])]}
+
+
+def _kader_kuerzen(d):
+    return {"roundResults": [{"roundId": r["roundId"], "formationId": r.get("formationId"),
+                              "players": [{"id": pl.get("id"), "points": pl.get("points")} for pl in r.get("players", [])]}
+                             for r in d.get("roundResults", [])]}
+
+
 def verlauf(saison, uid, bis):
-    data = get_json(f"{API}/opponent-ranking/{saison}/{uid}.json") or {}
+    data = roh(uid, "verlauf", f"{API}/opponent-ranking/{saison}/{uid}.json", _verlauf_kuerzen)
     rang, punkte, st_punkte = {}, {}, {}
     for e in data.get("seasonEntries", []):
         nr = round_nr(e["roundId"])
@@ -143,7 +202,7 @@ STAMM_CACHE = {}
 def kader(saison, uid, runden):
     """Kader (22 Spieler, die ersten 11 = Startelf) für die gewünschten Runden,
     dazu alle Kaderwechsel der Saison (Herbst- und Winterwechsel)."""
-    data = get_json(f"{API.replace('/ranking/v1', '/gameloop/v1')}/results/{saison}/{uid}/other.json") or {}
+    data = roh(uid, "kader", f"{API.replace('/ranking/v1', '/gameloop/v1')}/results/{saison}/{uid}/other.json", _kader_kuerzen)
     out = {}
     folge = sorted(((round_nr(r["roundId"]), [pl.get("id") for pl in r.get("players", []) if pl.get("id")]) for r in data.get("roundResults", [])))
     wechsel = []
@@ -299,14 +358,12 @@ def baue_saison(saison, ref, akt, teilnehmer, liga_id=None):
     players = []
     for t in teilnehmer:
         rang, punkte, st_punkte = verlauf(saison, t["id"], akt)
-        time.sleep(0.3)
         if not rang:
             continue  # in dieser Saison nicht aktiv
         UID_AKTUELL[0] = t["id"]
         luecken = luecken_fuellen(saison, liga_id, rang, punkte, st_punkte, akt)
         ref_rank = rang.get(ref)
         kd, wechsel = kader(saison, t["id"], {ref, akt})
-        time.sleep(0.3)
         players.append({
             **t,
             "rang": {str(k): v for k, v in sorted(rang.items())},
@@ -442,6 +499,7 @@ def main():
             teilnehmer = [eintrag(uid, liga_ids.get(uid, ""), uid in liga_ids) for uid in ids]
 
         RUNDENPUNKTE.clear()
+        cache_laden(saison, akt, fest=not ist_aktuell and akt == 34)
         players = baue_saison(saison, ref, akt, teilnehmer, liga_id)
         print(f"{name}: {len(players)} Spieler mit Daten")
         stamm = spieler_stammdaten(saison)
@@ -467,8 +525,8 @@ def main():
                         fehlend.remove(pid)
             # Rest: Einzelabfrage beim Kicker (player-detail kennt auch Spieler, die die Liga verlassen haben)
             for pid in list(fehlend):
-                pd = get_json(f"{SPORTS}/player-detail/{saison}/{pid}.json") or {}
-                time.sleep(0.2)
+                pd = roh("fussballer:" + pid, "detail", f"{SPORTS}/player-detail/{saison}/{pid}.json",
+                         lambda d: {k: d.get(k) for k in ("id", "displayName", "lastName", "teamId", "position", "marketValue")})
                 if pd.get("id") != pid or not (pd.get("displayName") or pd.get("lastName")):
                     continue
                 rp = RUNDENPUNKTE.get(pid, {})
@@ -477,6 +535,7 @@ def main():
                                    sum(rp.values()) if rp else None, pd.get("marketValue"), hin, rueck, False]
                 fehlend.remove(pid)
             print(f"{name}: fehlende Fußballer ergänzt, noch ohne Namen: {fehlend}")
+        cache_speichern(saison)
         schreibe(path, {
             "saison": name,
             "saison_id": saison,

@@ -21,6 +21,10 @@ on:
         description: "Vergangene Saisons neu berechnen"
         type: boolean
         default: false
+      neu_laden:
+        description: "Zwischenspeicher ignorieren und alle Daten frisch beim Kicker holen"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -56,6 +60,7 @@ jobs:
         env:
           ALLE_SAISONS: ${{ inputs.alle_saisons && '1' || '0' }}
           NUR_WENN_NEU: ${{ github.event_name == 'schedule' && '1' || '0' }}
+          NEU_LADEN: ${{ inputs.neu_laden && '1' || '0' }}
       - name: Änderungen speichern
         if: steps.zeit.outputs.los == '1'
         run: |
