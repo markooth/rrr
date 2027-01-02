@@ -834,42 +834,48 @@ state.allzeit = { modus: "log", min: MIN_SAISONS };
 function renderAllzeit(el) {
   const bilanz = state.index.bilanz || [], namen = state.index.namen || {};
   const { modus, min } = state.allzeit;
-  const wert = r => modus === "log" ? logPunkte(r.raq) : (r.platz && r.platz <= 10 ? F1[r.platz - 1] : 0);
+  // "best": Rangfolge nach dem besten End-RAQ; die Punktespalten zeigen dann die Rallye-Punkte
+  const wert = r => modus !== "f1" ? logPunkte(r.raq) : (r.platz && r.platz <= 10 ? F1[r.platz - 1] : 0);
   const pro = {};
   bilanz.forEach(r => (pro[r.id] ||= { id: r.id, e: [] }).e.push(r));
-  const ohne = Object.values(pro).filter(g => g.e.length < min).length;
+  // Beim besten RAQ zählt eine einzige Saison, deshalb sind dort alle dabei
+  const mindest = modus === "best" ? 1 : min;
+  const ohne = Object.values(pro).filter(g => g.e.length < mindest).length;
   let liste = Object.values(pro).map(g => {
     const punkte = g.e.reduce((a, r) => a + wert(r), 0);
     const best = g.e.reduce((m, r) => !m || r.raq > m.raq ? r : m, null);
     return { ...g, name: namen[g.id] || g.id, n: g.e.length, punkte, schnitt: punkte / g.e.length, best,
       siege: g.e.filter(r => r.platz === 1).length, podien: g.e.filter(r => r.platz && r.platz <= 3).length,
       platzSchnitt: g.e.reduce((a, r) => a + r.platz, 0) / g.e.length };
-  }).filter(g => g.n >= min);
+  }).filter(g => g.n >= mindest);
   // Rangfolge nach Schnitt je gespielter Saison, damit wer weniger Saisons hat, nicht benachteiligt ist
-  liste.sort((a, b) => b.schnitt - a.schnitt || b.punkte - a.punkte);
+  if (modus === "best") liste.sort((a, b) => b.best.raq - a.best.raq || b.schnitt - a.schnitt);
+  else liste.sort((a, b) => b.schnitt - a.schnitt || b.punkte - a.punkte);
   const jahre = [...new Set(bilanz.map(r => r.saison))].sort();
   const seg = (gruppe, wert, text, an) => `<button data-${gruppe}="${wert}" class="${an ? "an" : ""}">${text}</button>`;
   el.innerHTML = `<section class="karte">${allzeitUmschalter("rrr")}
     <div class="spieler-kopf"><h2>RRR-All-Time-Ranking</h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <div class="segment" role="group" aria-label="Wertung">${seg("modus", "log", "Rallye-Punkte", modus === "log")}${seg("modus", "f1", "Platzierungspunkte", modus === "f1")}</div>
+        <div class="segment" role="group" aria-label="Wertung">${seg("modus", "log", "Rallye-Punkte", modus === "log")}${seg("modus", "f1", "Platzierungspunkte", modus === "f1")}${seg("modus", "best", "Bester RAQ", modus === "best")}</div>
       </div></div>
-    <p class="hinweis" style="font-size:13px;margin:4px 0 12px">${modus === "log"
+    <p class="hinweis" style="font-size:13px;margin:4px 0 12px">${modus === "best"
+      ? "Gereiht nach dem besten End-RAQ, den jemand in einer abgeschlossenen Rallye erreicht hat (Saison daneben). Hier zählt schon eine einzige Saison, deshalb sind alle dabei. Die Punktespalten zeigen die Rallye-Punkte."
+      : modus === "log"
       ? "Jede Saison zählt den Logarithmus des End-RAQ: RAQ 2 = 1 Punkt, 4 = 2, 10 = 3,3, 100 = 6,6. Ein negativer RAQ gibt Minuspunkte (−2 = −1). So zählt ein Ausreißer wie 107,9 doppelt so viel wie eine 10, aber nicht zehnmal so viel."
       : "Jede Saison zählt die Platzierung in der RAQ-Wertung wie in der Formel 1: Platz 1 = 25, 2 = 18, 3 = 15, 4 = 12, 5 = 10, 6 = 8, 7 = 6, 8 = 4, 9 = 2, 10 = 1. Wie hoch der RAQ war, spielt keine Rolle."}
-      Gewertet sind die abgeschlossenen Saisons ${esc(jahre[0] || "")} bis ${esc(jahre[jahre.length - 1] || "")}. Gereiht wird nach dem Schnitt je gespielter Saison. Eingeordnet wird, wer mindestens ${min} Saisons vorzuweisen hat${ohne ? ` (${ohne} Spieler noch nicht)` : ""}.</p>
+      Gewertet sind die abgeschlossenen Saisons ${esc(jahre[0] || "")} bis ${esc(jahre[jahre.length - 1] || "")}. ${modus === "best" ? "" : `Gereiht wird nach dem Schnitt je gespielter Saison. Eingeordnet wird, wer mindestens ${min} Saisons vorzuweisen hat${ohne ? ` (${ohne} Spieler noch nicht)` : ""}.`}</p>
     <div class="tabelle-rahmen"><table class="allzeit">
       <thead><tr><th>#</th><th class="name">Name</th><th>Saisons</th><th>Ø je Saison</th><th>Punkte gesamt</th><th>Siege</th><th>Podien</th><th>Ø Platz</th><th>Bester RAQ</th>${jahre.map(j => `<th title="Rallye über ${esc(rallyeText(j))}">${esc(j)}<span class="rallye-laenge">${esc(rallyeText(j, true))}</span></th>`).join("")}</tr></thead>
       <tbody>${liste.map((g, i) => `<tr class="${i < 3 ? "top" : ""}">
         <td>${i < 3 ? `<span class="podest p${i + 1}">${i + 1}</span>` : i + 1}</td>
         <td class="name" title="${esc(g.name)}"><div class="name-zelle"><a href="#/${state.saison}/spieler/${esc(g.id)}">${AUTO.mini(g.id, autoVariante(g.id))}${esc(g.name)}</a>${sterne(g.id)}</div></td>
         <td>${g.n}</td>
-        <td><b>${punkteText(g.schnitt)}</b></td>
-        <td>${modus === "log" ? punkteText(g.punkte) : zahl(g.punkte)}</td>
+        <td>${modus === "best" ? punkteText(g.schnitt) : `<b>${punkteText(g.schnitt)}</b>`}</td>
+        <td>${modus !== "f1" ? punkteText(g.punkte) : zahl(g.punkte)}</td>
         <td>${g.siege || ""}</td>
         <td>${g.podien || ""}</td>
         <td>${g.platzSchnitt.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</td>
-        <td><span class="zelle-raq" style="${raqStil(g.best.raq)}">${raqText(g.best.raq)}</span> <span class="hinweis" style="font-size:11px">${esc(g.best.saison)}</span></td>
+        <td><span class="zelle-raq" style="${raqStil(g.best.raq)}">${modus === "best" ? `<b>${raqText(g.best.raq)}</b>` : raqText(g.best.raq)}</span> <span class="hinweis" style="font-size:11px">${esc(g.best.saison)}</span></td>
         ${jahre.map(j => { const r = g.e.find(x => x.saison === j); return r ? `<td class="raq" style="${raqStil(r.raq)}" title="Platz ${r.platz} von ${r.feld}">${raqText(r.raq)}</td>` : '<td class="raq leer"></td>'; }).join("")}
       </tr>`).join("")}</tbody></table></div>
     <p class="erklaerung"><b>Ø Platz</b> durchschnittlicher RAQ-Platz am Saisonende · Saisonspalten zeigen den End-RAQ, Mouseover den Platz.</p>
