@@ -420,6 +420,29 @@ const AUTO = (() => {
     kotfluegel: () => "",
   };
 
+  const DB5 = {
+    // Aston-Martin-DB5-Stil nach Seitenfoto (gespiegelt): lange Haube, Fließheck, Silbermetallic, Chromstoßstangen,
+    // Luftschlitz mit Chromleiste hinter dem Vorderrad, Speichenfelgen
+    body: "M152.6 55.7 L154.6 49.9 Q154.3 42.1 148.7 38.6 Q140.2 34.8 116.2 33.3 L101.8 32.6 L90.6 23 Q88.9 21 83.8 20.7 L58.4 20.4 Q50 21 44 23.8 Q30.2 30.2 23.2 33 Q10.5 34.4 9.1 36.8 L8.5 50.6 Q9.1 54.6 14.7 55.4 Z",
+    fenster: ["M100.2 32.4 L90.3 23.4 L88.9 23 L92 32.4 Z", "M90.6 33.3 L86.9 24.9 Q85.8 23.7 83.1 23.7 L61.7 23.7 L62.5 33.3 Z", "M60.2 33.3 L59.7 24.1 Q51.1 24.1 44.3 27.5 L39.5 32 Q39 33.3 40.4 33.3 Z"],
+    glanz: "M78.2 24.1 L75.1 24.1 L79 32.8 L82.1 32.8 Z",
+    raeder: [46.9, 130], r: 11.4, cy: 52.6, schatten: [82, 74],
+    licht: [152, 44], name: [78, 47.5], nummer: [110, 48.3], band: 40, front: 155, heck: 8,
+    muster: () => [46.9, 130].map(x => `<circle cx="${x}" cy="52.6" r="13.2" fill="#1d1f22"/>`).join("")
+      + `<path d="M100.7 33.7 L100.7 53.4 L60.5 52.9 L60.5 33.7" fill="none" stroke="#111" stroke-width=".6" opacity=".6"/>`
+      + `<path d="M114.8 40 L104.9 40 Q104.1 41 104.9 42.1 L114.8 42.1 Q115.7 41 114.8 40 Z" fill="#1d1f22"/><path d="M116 41 L101.6 41" stroke="#f1f3f5" stroke-width=".6"/>`
+      + `<path d="M67.4 36.6 L62.4 36.6" stroke="#f1f3f5" stroke-width="1.1" stroke-linecap="round"/>`,
+    // Chromstoßstangen, Rücklicht, Scheinwerfer, Schwellerleiste, Seitenspiegel
+    davor: (lack, ink) => `<path d="M155 50.6 L144.7 51.2 Q144.1 52.7 145 54.3 L154.3 54 Q155.4 52.3 155 50.6 Z M24.6 46.7 L6 46.4 Q4.8 48.1 6 50 L24.3 49.9 Q25.3 48.3 24.6 46.7 Z" fill="#e9ecef" stroke="${ink}" stroke-width=".6"/>`
+      + `<path d="M9.6 35.4 L8.2 35.4 L8.2 42.1 L9.3 42.1 Z" fill="#e03131"/><path d="M8.2 39.5 L9.4 39.5 L9.3 42.1 L8.2 42.1 Z" fill="#ff922b"/>`
+      + `<path d="M154.3 42.9 Q152.6 42.1 151.8 44.3 Q152.6 46.1 154.3 45.4 Z" fill="#fff3bf" stroke="${ink}" stroke-width=".5"/>`
+      + `<path d="M117.6 55.6 L59.1 55.6" stroke="#dee2e6" stroke-width="1"/><path d="M117.4 33 L116.2 30.6 Q114.1 29.7 113.4 31.6 L115.1 33.4 Z" fill="#dee2e6" stroke="${ink}" stroke-width=".5"/>`,
+    // Speichenfelgen über den Standardfelgen
+    kotfluegel: (lack, ink) => [46.9, 130].map(x => `<circle cx="${x}" cy="52.6" r="6.8" fill="#dee2e6"/>`
+      + Array.from({ length: 16 }, (_, i) => { const w = i * Math.PI / 8; return `<path d="M${x} 52.6 L${(x + 6.6 * Math.cos(w)).toFixed(1)} ${(52.6 + 6.6 * Math.sin(w)).toFixed(1)}" stroke="#868e96" stroke-width=".35"/>`; }).join("")
+      + `<circle cx="${x}" cy="52.6" r="6.8" fill="none" stroke="#adb5bd" stroke-width=".8"/><circle cx="${x}" cy="52.6" r="1.8" fill="#f8f9fa" stroke="${ink}" stroke-width=".5"/>`).join(""),
+  };
+
   const WUNSCHAUTOS = {
     "5f48d3cb07fda652fc3fec14": { formName: "traktor", f: TRAKTOR, lack: "#2f8f3a", a1: "#1f5f28", a2: "#ffd43b", felge: "#ffd43b" }, // Heinzvomstein
     // moorhead: VW Bulli T1 hellblau/weiß mit Dachflügel. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
@@ -446,6 +469,9 @@ const AUTO = (() => {
     // Der Lutz: VW ID. Buzz, silbergrau/grau mit gelben Felgen und gelber Linie (ohne Film-Emblem). Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
     // Variante 0 = "hatchback", Lack blau #1971c2, Akzente gelb #ffd43b/hellblau #74c0fc, Muster "streifen", Felgen #f2c14e, Heckflügel schwarz, Hutze, Zusatzscheinwerfer
     "5f48ceff4b9b885cbed9367c": { formName: "idbuzz", f: IDBUZZ, lack: "#c3c7cc", a1: "#8a9098", a2: "#fcc419", nameGrund: "#c3c7cc", felge: "#fcc419", keinLicht: true },
+    // Benni007: Aston-Martin-DB5-Stil in Silber (Wunsch von Markus). Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
+    // Variante 0 = "coupe", Lack petrol #0c8599, Akzente orange #ff922b/gelb #ffd43b, Muster "schraeg", Felgen #f2c14e, ohne Flügel, Hutze, Zusatzscheinwerfer
+    "5f48cf104b9b885cbed93e0f": { formName: "db5", f: DB5, lack: "#bfc3c7", a1: "#bfc3c7", a2: "#1d1f22", felge: "#dee2e6", keinLicht: true },
     "65db47f2219ff333ea1bf1cb": { formName: "bulli", f: BULLI, lack: "#fffdf7", a1: "#8a1220", a2: "#e9ecef", felge: "#f1f3f5" }, // Frau J
     // Fazer: eigenes Coupé mit 70, Dachgriff, Antenne, Hutzen. Bisheriger Wagen (zum Zurückwechseln diese Zeile löschen):
     // Variante 0 = "coupe", Lack orange #f76707, Akzente #f1f3f5/#ffd43b, Muster "zweifarbig", Felgen #ff922b, schwarzer Heckflügel
