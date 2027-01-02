@@ -365,10 +365,9 @@ const AUTO = (() => {
       + `<path d="M151 35.6 L19.3 35.2" stroke="#111" stroke-width="1"/><path d="M151 36.5 L19.3 36.1" stroke="#adb5bd" stroke-width=".7"/>`
       + `<path d="M109.2 29.5 L108.8 52.8 M66.5 15.1 L66.9 51 M93.5 15.1 L95.4 29.8" fill="none" stroke="#111" stroke-width=".6" opacity=".7"/>`
       + `<path d="M75.6 32.6 L69.2 32.6" stroke="#adb5bd" stroke-width="1.3" stroke-linecap="round"/><circle cx="32.3" cy="33.1" r="1.5" fill="none" stroke="#111" stroke-width=".5"/>`,
-    // Stoßstangen, Blinker, Rücklicht, Schweller, Auspuff
+    // Stoßstangen, Rücklicht, Schweller, Auspuff
     davor: (lack, ink) => `<path d="M155 44.1 L138.9 44.1 L139.1 46.4 L155 46.4 Z" fill="#1d1f22"/><path d="M154.8 46.4 L139.1 46.4 L140.1 48.7 L152.9 48.7 Z" fill="#adb5bd" stroke="${ink}" stroke-width=".4"/>`
       + `<path d="M26 44.1 L14.7 44.1 L14.5 46.4 L26 46.4 Z" fill="#1d1f22"/><path d="M26 46.4 L14.5 46.4 L15.3 48.7 L25 48.7 Z" fill="#adb5bd" stroke="${ink}" stroke-width=".4"/>`
-      + `<rect x="143.2" y="37.9" width="4.3" height="2.2" fill="#ff6b00" stroke="${ink}" stroke-width=".3"/><rect x="22.4" y="36.9" width="4.4" height="2.1" fill="#ff6b00" stroke="${ink}" stroke-width=".3"/>`
       + `<rect x="17.2" y="35.8" width="2" height="4.9" fill="#e03131"/><rect x="151" y="36.6" width="1.2" height="3.2" fill="#ffe066"/>`
       + `<rect x="52.4" y="53.1" width="61.2" height="1.5" fill="#111"/><rect x="18.5" y="52" width="6" height="1.4" rx=".6" fill="#868e96"/>`,
     kotfluegel: (lack, ink) => [38.3, 126.8].map(x => `<path d="M${x - 12.6} 53.4 A12.6 12.6 0 0 1 ${x + 12.6} 53.4" fill="none" stroke="${ink}" stroke-width="1.1"/>`).join(""),
